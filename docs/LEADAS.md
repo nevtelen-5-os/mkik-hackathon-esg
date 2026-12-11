@@ -55,7 +55,7 @@ Ellenőrzés: `python3 tools/feltolt.py --lista`.
 
 ## 6. E-mail (E, Peti küldi; A adja hozzá a fájlokat)
 
-Címzett: a szervezők által megadott leadási cím. Tárgy: `MKIK ESG hackathon – <csapatnév> – leadás`.
+Címzett: katona.david@mkik.hu (hackx.hu → Résztvevők). Határidő: 22:00, enélkül kizárás. Tárgy: `MKIK ESG hackathon – <csapatnév> – leadás`.
 
 - Git-tár: https://github.com/nevtelen-5-os/mkik-hackathon-esg (a tároló PRIVÁT: leadás előtt publikussá kell tenni, vagy a zsűrit hozzá kell adni olvasóként)
 - Videó: <link, E>
