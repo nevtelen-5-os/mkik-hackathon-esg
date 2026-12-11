@@ -6,6 +6,7 @@ Szabály: itt NINCS számolás (nincs átváltás, összegzés, időarányosít�
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 from ..models import Beolvasas, FajlInfo
@@ -20,18 +21,39 @@ def cegadatok_beolvas(ceg_mappa: str | Path) -> dict:
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
 
 
+SOROZAT = re.compile(r"^(?P<alap>.+?)[_\- ]?(?P<n>\d+)\.?\s*oldal\.(?P<ext>\w+)$", re.I)
+
+
+def _sorozatok(fajlok: list[Path]) -> dict[Path, list[Path]]:
+    """Oldalanként külön képbe szkennelt dokumentum (…_1.oldal.jpg, …_2.oldal.jpg): az első oldal -> az összes oldal."""
+    csop: dict = {}
+    for ut in fajlok:
+        m = SOROZAT.match(ut.name)
+        if m and ut.suffix.lower() in KEPEK:
+            csop.setdefault((ut.parent, m.group("alap"), m.group("ext").lower()), []).append((int(m.group("n")), ut))
+    out = {}
+    for lista in csop.values():
+        lista.sort()
+        out[lista[0][1]] = [u for _, u in lista]
+        for _, u in lista[1:]:
+            out[u] = []
+    return out
+
+
 def beolvas(ceg_mappa: str | Path) -> Beolvasas:
     """A cégmappa összes dokumentumát beolvassa.
 
     - PDF  -> pdf.pdf_tetelek()   (szöveges PDF; ha nincs szövegréteg -> ocr)
-    - JPG/PNG -> ocr.kep_tetelek() (szkennelt; Tetel.szkennelt=True)
+    - JPG/PNG/TIFF -> ocr.kep_tetelek() (szkennelt; Tetel.szkennelt=True); a több fájlba szkennelt oldalak együtt
     - XLSX -> xlsx.xlsx_tablazatok() (nyers sorok; a napelem-kimutatásból tételek is jöhetnek)
-    Hibás fájl nem állítja meg a futást: FajlInfo.hiba + figyelmeztetesek.
+    Hibás fájl nem állítja meg a futást: FajlInfo.hiba + figyelmeztetesek. A hiányzó OCR hangos hiba (nem csendes 0).
     """
     mappa = Path(ceg_mappa)
-    ocr.VEGOSSZEG.clear()
+    ocr.FIGYELMEZTETES.clear()
     b = Beolvasas(ceg_mappa=str(mappa), cegadatok=cegadatok_beolvas(mappa))
-    for ut in sorted(p for p in mappa.rglob("*") if p.is_file()):
+    fajlok = sorted(p for p in mappa.rglob("*") if p.is_file())
+    sorozat = _sorozatok(fajlok)
+    for ut in fajlok:
         rel = ut.relative_to(mappa).as_posix()
         if ut.name in KIHAGY or ut.name.startswith("."):
             continue
@@ -44,39 +66,33 @@ def beolvas(ceg_mappa: str | Path) -> Beolvasas:
                 info.szkennelt = szkennelt
             elif ext in KEPEK:
                 info.szkennelt = True
-                tetelek = ocr.kep_tetelek(ut, rel)
+                if ut in sorozat:
+                    if sorozat[ut]:  # a sorozat első oldala viszi az egész dokumentumot
+                        tetelek = ocr.kep_sorozat_tetelek(sorozat[ut], [u.relative_to(mappa).as_posix()
+                                                                         for u in sorozat[ut]])
+                else:
+                    tetelek = ocr.kep_tetelek(ut, rel)
             elif ext in (".xlsx", ".xlsm"):
                 b.tablazatok += xlsx.xlsx_tablazatok(ut, rel)
             else:
                 info.feldolgozva = False
             b.tetelek += tetelek
-            if info.feldolgozva and ext in (".pdf", *KEPEK) and not tetelek:
+            sorozat_tag = ut in sorozat and not sorozat[ut]
+            if info.feldolgozva and ext in (".pdf", *KEPEK) and not tetelek and not sorozat_tag:
                 info.hiba = "nem találtunk benne mennyiségi tételt (ismeretlen dokumentumtípus vagy címke?)"
                 b.figyelmeztetesek.append(f"{rel}: {info.hiba} – kézzel ellenőrizni kell")
-            for t in tetelek:
-                if t.szkennelt and t.ocr_bizonyossag is not None and t.ocr_bizonyossag < ocr.ALACSONY_HATAR:
-                    b.figyelmeztetesek.append(f"{rel} ({t.forras.oldal}. oldal): bizonytalan OCR-sor – {t.megjegyzes} "
-                                              f"[{t.forras.szoveg}]")
+        except ocr.OCRHiba as e:
+            info.feldolgozva = False
+            info.hiba = f"OCR NEM FUTOTT: {e}"
+            b.figyelmeztetesek.append(f"{rel}: SZKENNELT DOKUMENTUM NEM OLVASHATÓ – {e} A dokumentum adatai "
+                                      f"HIÁNYOZNAK a kimenetből, kézzel kell rögzíteni.")
         except Exception as e:  # noqa: BLE001 – egy rossz fájl ne állítsa meg a futást
             info.feldolgozva = False
             info.hiba = f"{type(e).__name__}: {e}"
             b.figyelmeztetesek.append(f"{rel}: {info.hiba}")
         b.fajlok.append(info)
-    _vegosszeg_ellenorzes(b)
+    for rel, lista in ocr.FIGYELMEZTETES.items():
+        for f in lista:
+            if f not in b.figyelmeztetesek:
+                b.figyelmeztetesek.append(f)
     return b
-
-
-def _vegosszeg_ellenorzes(b: Beolvasas) -> None:
-    """Szkennelt kivonat: a soronként olvasott összegek Σ-ja vs. a kivonat végösszege (ugyanabban a sorozatban)."""
-    import re
-    for rel, veg in list(ocr.VEGOSSZEG.items()):
-        alap = re.sub(r"[_\-]?\d+\.?\s*oldal\.\w+$", "", rel)
-        sorok = [t for t in b.tetelek if t.szkennelt and t.forras.fajl.startswith(alap)]
-        if not sorok:
-            continue
-        ossz = sum(t.osszeg_ft or 0 for t in sorok)
-        hianyzik = sum(1 for t in sorok if t.osszeg_ft is None)
-        if hianyzik or abs(ossz - veg) > max(5.0, len(sorok) * 1.0):
-            b.figyelmeztetesek.append(
-                f"{alap}: a szkennelt sorok összege {ossz:,.0f} Ft ({hianyzik} olvasatlan sor), a kivonat végösszege "
-                f"{veg:,.0f} Ft – az OCR-tételeket kézzel ellenőrizni kell.".replace(",", " "))
