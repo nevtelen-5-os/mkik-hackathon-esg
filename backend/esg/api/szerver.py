@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import uuid
 from pathlib import Path, PurePosixPath
@@ -32,11 +33,27 @@ _FUTASOK: dict[str, tuple[Beolvasas, Kimenet]] = {}
 
 
 def _biztonsagos_ut(nev: str) -> PurePosixPath:
-    p = PurePosixPath(nev.replace("\\", "/"))
-    reszek = [r for r in p.parts if r not in ("", ".", "..", "/")]
-    if not reszek:
+    """Feltöltött fájlnév -> relatív út (mappa-feltöltésnél megmarad a szerkezet); abszolút út, '..', NUL nem."""
+    reszek = [r for r in nev.replace("\\", "/").split("/") if r not in ("", ".", "..")]
+    if not reszek or any("\0" in r for r in reszek):
         raise HTTPException(400, f"Érvénytelen fájlnév: {nev!r}")
     return PurePosixPath(*reszek)
+
+
+def _mappan_belul(gyoker: Path, rel: PurePosixPath) -> Path:
+    cel = (gyoker / rel).resolve()
+    if not cel.is_relative_to(gyoker.resolve()) or cel == gyoker.resolve():
+        raise HTTPException(400, f"Érvénytelen út: {str(rel)!r}")
+    return cel
+
+
+FID_MINTA = re.compile(r"[0-9a-f]{12}")
+
+
+def _futtatas_mappa(fid: str) -> Path:
+    if not FID_MINTA.fullmatch(fid):
+        raise HTTPException(404, "Nincs ilyen futtatás")
+    return _mappan_belul(FELTOLTES, PurePosixPath(fid))
 
 
 def _ceg_gyoker(mappa: Path) -> Path:
@@ -66,6 +83,7 @@ def _valasz(fid: str) -> dict:
 
 
 def _lekér(fid: str) -> tuple[Beolvasas, Kimenet]:
+    _futtatas_mappa(fid)
     if fid not in _FUTASOK:
         raise HTTPException(404, "Nincs ilyen futtatás")
     return _FUTASOK[fid]
@@ -86,13 +104,20 @@ def mezok_lista() -> dict:
 async def futtatas(fajlok: list[UploadFile] = File(...), valaszok: Optional[str] = Form(None)) -> dict:
     """Több fájl (mappa-feltöltésnél a fájlnév a relatív út, pl. szamlak/viz/x.pdf) + opcionális válaszok JSON."""
     fid = uuid.uuid4().hex[:12]
-    mappa = FELTOLTES / fid
+    mappa = _futtatas_mappa(fid)
     mappa.mkdir(parents=True)
-    for f in fajlok:
-        cel = mappa / _biztonsagos_ut(f.filename or "fajl")
-        cel.parent.mkdir(parents=True, exist_ok=True)
-        with cel.open("wb") as ki:
-            shutil.copyfileobj(f.file, ki)
+    try:
+        for f in fajlok:
+            cel = _mappan_belul(mappa, _biztonsagos_ut(f.filename or "fajl"))
+            cel.parent.mkdir(parents=True, exist_ok=True)
+            with cel.open("wb") as ki:
+                shutil.copyfileobj(f.file, ki)
+    except HTTPException:
+        shutil.rmtree(mappa, ignore_errors=True)
+        raise
+    except OSError as e:
+        shutil.rmtree(mappa, ignore_errors=True)
+        raise HTTPException(400, f"A fájl nem menthető ({f.filename!r}): {e.strerror}") from e
     try:
         v = Valaszok.model_validate_json(valaszok) if valaszok else None
     except ValueError as e:
@@ -162,8 +187,9 @@ def letolt_csv(fid: str) -> PlainTextResponse:
 @app.delete("/api/futtatas/{fid}")
 def torles(fid: str) -> dict:
     """Feltöltött dokumentumok törlése (adatvédelem)."""
+    mappa = _futtatas_mappa(fid)
     _FUTASOK.pop(fid, None)
-    shutil.rmtree(FELTOLTES / _biztonsagos_ut(fid), ignore_errors=True)
+    shutil.rmtree(mappa, ignore_errors=True)
     return {"torolve": fid}
 
 
