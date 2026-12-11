@@ -154,16 +154,19 @@ def ervenyes_szamlak(tetelek: list[Tetel]) -> list[Tetel]:
     Ugyanaz a számla kétszer (azonos számlaszám és típus) csak egyszer számít.
     """
     tetelek = egyedi(tetelek)
-    helyesbitett = {szamlaszam_kulcs(t.helyesbitett_szamlaszam) for t in tetelek if t.helyesbitett_szamlaszam}
+    helyesbitett = {szamlaszam_kulcs(t.helyesbitett_szamlaszam) for t in tetelek
+                    if t.helyesbitett_szamlaszam
+                    and szamlaszam_kulcs(t.helyesbitett_szamlaszam) != szamlaszam_kulcs(t.szamlaszam)}
     out, latott = [], set()
     for t in tetelek:
         k = szamlaszam_kulcs(t.szamlaszam)
         if k and k in helyesbitett:
             continue
-        if k:
-            if (t.tipus, k) in latott:
+        if k:  # ugyanaz a számla kétszer: azonos szám, időszak és mennyiség (a gyűjtőszámla tételei megmaradnak)
+            kulcs = (t.tipus, k, t.idoszak_tol, t.idoszak_ig, t.mennyiseg, t.egyseg)
+            if kulcs in latott:
                 continue
-            latott.add((t.tipus, k))
+            latott.add(kulcs)
         out.append(t)
     return out
 

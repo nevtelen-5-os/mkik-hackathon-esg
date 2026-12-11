@@ -9,6 +9,7 @@ Szabályok: modszertan.md „Energia” és „Üvegházhatású gázok”; tén
 """
 from __future__ import annotations
 
+import math
 import re
 from dataclasses import dataclass, field
 from datetime import date, timedelta
@@ -187,7 +188,7 @@ def sorozat(tetelek: list[Tetel], nev: str, rovid: str = "", egyeb: Optional[dic
         if ar != 1:
             kep += f" × {ar:.6g} (tárgyévre eső napok aránya)"
         szomszed = [zold(szamlak[i]) for i in (elo, kov) if i >= 0]
-        s.sorok.append(Sor(e * ar, fr, kep, min(szomszed) if szomszed else 0.0))
+        s.sorok.append(Sor(e * ar, fr, kep, min(szomszed) if szomszed and fr.fajl != "cégvezetői válasz" else 0.0))
         s.potolt.append(leiras)
     return s
 
@@ -206,7 +207,7 @@ def valasz_szam(egyeb: Optional[dict], kulcs: str, viz: bool = False) -> Optiona
         return float(v) if v >= 0 else None
     m = re.fullmatch(r"\s*([\d\s  .,]+?)\s*(kwh|mwh|mj|gj|m3|m³)?\s*", str(v), re.I)
     x = szam(m.group(1)) if m else None
-    if x is None or x < 0:
+    if x is None or x < 0 or not math.isfinite(x) or x > 1e12:
         return None
     e = (m.group(2) or "").lower()
     if e in ("m3", "m³"):
