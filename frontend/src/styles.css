@@ -1,0 +1,16 @@
+:root { font-family: system-ui, sans-serif; color: #1d2433; background: #f6f7f9; }
+main { max-width: 1200px; margin: 0 auto; padding: 16px; }
+header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+h1 { font-size: 1.4rem; margin: 0 0 12px; }
+h2 { font-size: 1.1rem; margin: 20px 0 8px; }
+section { background: #fff; border: 1px solid #dde1e7; border-radius: 6px; padding: 12px; margin-bottom: 12px; }
+.feltoltes, .osszegzes { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+.rendszer { font-size: 0.85rem; color: #5a6473; }
+.hiba { color: #a4161a; }
+.allapot { color: #5a6473; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th, td { text-align: left; padding: 4px 6px; border-bottom: 1px solid #eef0f3; vertical-align: top; }
+td.szam { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.nincs td { color: #9aa3af; }
+.kerdes { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; }
+button { padding: 6px 12px; margin-top: 8px; }
