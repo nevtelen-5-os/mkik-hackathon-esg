@@ -15,16 +15,16 @@ hiba() { printf '\n*** %s\n' "$*" >&2; exit 1; }
 
 # --- Python 3.10+
 py_jo() { "$1" -c 'import sys; sys.exit(0 if sys.version_info[:2] >= (3, 10) else 1)' >/dev/null 2>&1; }
-BOOT=""
-for c in ${PYTHON:-} python3 python3.13 python3.12 python3.11 python3.10 python; do
-  if command -v "$c" >/dev/null 2>&1 && py_jo "$c"; then BOOT=$c; break; fi
-done
-[ -n "$BOOT" ] || hiba "Nincs Python 3.10+. Telepítés: macOS: brew install python@3.12 · Debian/Ubuntu: sudo apt install python3 python3-venv · Fedora: sudo dnf install python3"
+PY="$GYOKER/.venv/bin/python"
+if [ -x "$PY" ] && ! py_jo "$PY"; then echo "A .venv hibás vagy túl régi Pythonnal készült – újra."; rm -rf .venv; fi
 
 # --- virtuális környezet + csomagok (újratelepítés csak ha a requirements.txt változott)
-PY="$GYOKER/.venv/bin/python"
-if [ -x "$PY" ] && ! py_jo "$PY"; then echo "A .venv túl régi Pythonnal készült – újra."; rm -rf .venv; fi
 if [ ! -x "$PY" ]; then
+  BOOT=""
+  for c in ${PYTHON:-} python3 python3.13 python3.12 python3.11 python3.10 python; do
+    if command -v "$c" >/dev/null 2>&1 && py_jo "$c"; then BOOT=$c; break; fi
+  done
+  [ -n "$BOOT" ] || hiba "Nincs Python 3.10+. Telepítés: macOS: brew install python@3.12 · Debian/Ubuntu: sudo apt install python3 python3-venv · Fedora: sudo dnf install python3"
   echo "Virtuális környezet: .venv ($BOOT)"
   "$BOOT" -m venv .venv || hiba "A venv nem jött létre. Debian/Ubuntu: sudo apt install python3-venv"
 fi
