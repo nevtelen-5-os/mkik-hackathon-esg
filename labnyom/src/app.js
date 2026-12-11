@@ -51,6 +51,9 @@
     if (typeof v === 'number') return v.toLocaleString('hu-HU', { maximumFractionDigits: 3 });
     return v == null ? '' : String(v);
   }
+  // on-screen row names where the official field name reads badly; exports keep the official names
+  var ROWNAME = { E07: 'PB-gáz (LPG)', C01: 'Korrupció miatti elítélések', C02: 'Korrupció miatti bírságok', P04: 'Etikai kódex' };
+  function rowName(f) { return ROWNAME[f.id] || f.megnevezes; }
   function unit(id) { var u = (FIELD[id] || {}).mertekegyseg; return u && u !== '–' ? u : ''; }
 
   // ------------------------------------------------------------ network guard (detect · signal · prevent)
@@ -374,7 +377,7 @@
   function process(root, entries) {
     S.root = root || ''; S.stats = { docs: 0, pages: 0, ocrPages: 0, t_ocr: 0 }; S.bad = []; S.files = entries; S.statements = []; S.review = null; S.blobs = {}; S.docs = []; S.docByPath = {}; S.ref = S.ref || null; pdfCache = {};
     var m = /^(\d{2})[_\s-]/.exec(S.root); S.cegId = m ? m[1] : null;
-    S.result = null; S.extractDone = false; S.prevDisp = {}; S.flash = {}; S.ocrPending = 0; S.qcur = null;
+    S.result = null; S.extractDone = false; S.prevDisp = {}; S.flash = {}; S.ocrPending = 0; S.qcur = null; S.skipped = {};
     setStep('proc');
     $('proc-bar').classList.remove('done'); $('files').innerHTML = ''; $('filelist').hidden = false; $('filelist').open = false;
     $('proc-what').textContent = summaryText(entries).text;
@@ -500,19 +503,51 @@
   // a question "lives" in a field row when it sets exactly that field
   function fieldQ(id) { return questions().find(function (q) { return q.id === id && FIELD[id] && (q.mezok || [id]).indexOf(id) >= 0; }) || null; }
   function extraQs() { return questions().filter(function (q) { return !(FIELD[q.id] && (q.mezok || [q.id]).indexOf(q.id) >= 0); }); }
-  function qOrder() { var ex = extraQs(); return ex.concat(MEZOK.map(function (f) { return fieldQ(f.id); }).filter(Boolean)); }
+  // plain-language wording for the fixed owner questions (the engine's own text is the fallback for the rest)
+  var QTEXT = {
+    P01: { q: 'Van a cégednek írásos környezetvédelmi szabályzata?' },
+    P02: { q: 'Van a cégednek ISO 14001 tanúsítványa?', sub: 'Tanúsított környezetirányítási rendszer.' },
+    P03: { q: 'Van a cégednek írásos munkavédelmi szabályzata?' },
+    P04: { q: 'Van a cégednek etikai kódexe?', sub: 'A korrupcióellenes szabályzat is annak számít.' },
+    P05: { q: 'Be tudják jelenteni a dolgozók a visszaéléseket?', sub: 'Erre kijelölt csatornán, például névtelen űrlapon vagy külön e-mail-címen.' },
+    P06: { q: 'Adtál a beszállítóidnak magatartási kódexet?', sub: 'Írásos elvárások arról, hogyan működjenek.' },
+    C01: { q: 'Hányszor ítélték el a céget korrupció vagy vesztegetés miatt?', zero: 'Egyszer sem' },
+    C02: { q: 'Mennyi bírságot kapott a cég korrupció vagy vesztegetés miatt?', unit: 'Ft', zero: 'Nem kapott' },
+    T03: { q: 'Van védett természeti terület a telephely 1 km-es körzetében?', sub: 'Például Natura 2000 terület vagy nemzeti park.' }
+  };
+  function qText(q) { return (QTEXT[q.id] || {}).q || q.kerdes; }
+  function answerText(q) {
+    var v = S.answers[q.id]; if (v === undefined || v === null || v === '') return '–';
+    var o = (choiceOptions(q) || []).find(function (x) { return x.v === v; });
+    return o ? o.l : fmtAny(v);
+  }
+  // the order they are asked in: the required ones first, each group in report order
+  function qOrder() {
+    var all = MEZOK.map(function (f) { return fieldQ(f.id); }).filter(Boolean).concat(extraQs());
+    return all.filter(function (q) { return q.kotelezo; }).concat(all.filter(function (q) { return !q.kotelezo; }));
+  }
+  function isPending(q) { return !isAnswered(q) && !(S.skipped || {})[q.id]; }
   function focusNextQuestion(fromId) {
-    var qs = qOrder(); if (!qs.length) { S.qcur = null; return; }
-    var start = fromId ? qs.findIndex(function (q) { return q.id === fromId; }) + 1 : 0;
-    var nx = null, i, q;
-    for (i = 0; i < qs.length && !nx; i++) { q = qs[(start + i) % qs.length]; if (!isAnswered(q) && q.kotelezo) nx = q; }
-    for (i = 0; i < qs.length && !nx && !fromId; i++) { q = qs[i]; if (!isAnswered(q)) nx = q; }
+    var all = qOrder(), nx = null, i, q;
+    var start = fromId ? all.findIndex(function (x) { return x.id === fromId; }) + 1 : 0;
+    for (i = 0; i < all.length && !nx; i++) { q = all[(start + i) % all.length]; if (isPending(q)) nx = q; }
     S.qcur = nx ? nx.id : null;
     renderDoc();
-    if (nx) {
-      var row = document.querySelector('[data-q="' + cssEsc(nx.id) + '"]');
-      if (row) { row.scrollIntoView({ block: 'center', behavior: 'smooth' }); var inp = row.querySelector('input'); if (inp) setTimeout(function () { inp.focus(); }, 30); }
-    }
+    showQMode();
+  }
+  function openQuestion(id) {
+    if (S.skipped) delete S.skipped[id];
+    S.qcur = id; renderDoc(); showQMode();
+  }
+  function skipQuestion(q) {
+    if (!q.kotelezo) { S.skipped = S.skipped || {}; S.skipped[q.id] = true; }
+    focusNextQuestion(q.id);
+  }
+  function showQMode() {
+    var el = $('qmode'); if (el.hidden) return;
+    var r = el.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > window.innerHeight) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    var inp = el.querySelector('input'); if (inp) setTimeout(function () { inp.focus({ preventScroll: true }); inp.select(); }, 30);
   }
   function cssEsc(s) { return String(s).replace(/["\\]/g, '\\$&'); }
   function gotoQuestionsOrResult() {
@@ -528,38 +563,56 @@
   }
   function renderQuestions() { renderDoc(); }
   function finishQuestions() { recompute(); setStep('result'); renderDoc(); }
-  function qControl(q) {
-    var cur = S.answers[q.id];
-    var opts = choiceOptions(q);
-    if (opts) return h('span', { class: 'tog' }, opts.map(function (o, oi) {
-      return h('button', { type: 'button', class: cur === o.v ? 'sel' : '', title: String(oi + 1), onclick: function (e) { e.stopPropagation(); S.qcur = q.id; answer(q, o.v); } }, [o.l]);
-    }));
-    if (q.tipus === 'igen_nem') return h('span', { class: 'tog' }, [
-      h('button', { type: 'button', class: cur === true ? 'sel' : '', onclick: function (e) { e.stopPropagation(); S.qcur = q.id; answer(q, true); } }, [h('u', { text: 'i' }), 'gen']),
-      h('button', { type: 'button', class: cur === false ? 'sel' : '', onclick: function (e) { e.stopPropagation(); S.qcur = q.id; answer(q, false); } }, [h('u', { text: 'n' }), 'em'])
-    ]);
-    var val0 = cur != null ? cur : (q.alapertelmezett != null ? q.alapertelmezett : '');
-    var inp = h('input', { class: q.tipus === 'szam' ? 'num' : 'txt', inputmode: q.tipus === 'szam' ? 'decimal' : 'text', value: val0 === '' ? '' : String(val0).replace('.', ','), placeholder: q.tipus === 'szam' ? '0' : 'írd ide…' });
-    function commit() {
-      var raw = inp.value.trim(); if (raw === '') return false;
-      if (q.tipus === 'szam') { var n = parseFloat(raw.replace(/\s/g, '').replace(',', '.')); if (isNaN(n)) return false; if (S.answers[q.id] === n) return true; saveAnswer(q, n); }
-      else { if (S.answers[q.id] === raw) return true; saveAnswer(q, raw); }
-      return true;
+  // question mode: one question at a time, in full sentences, above the report
+  var qmKey = '';
+  function renderQMode() {
+    var box = $('qmode'), all = qOrder();
+    var q = S.result && S.extractDone && S.qcur && S.step !== 'start' ? all.find(function (x) { return x.id === S.qcur; }) : null;
+    if (!q) { box.hidden = true; box.innerHTML = ''; qmKey = ''; return; }
+    var cur = S.answers[q.id], idx = all.indexOf(q);
+    var key = q.id + '|' + JSON.stringify(cur === undefined ? null : cur) + '|' + idx + '/' + all.length;
+    if (key === qmKey && !box.hidden) return;
+    qmKey = key; box.hidden = false; box.innerHTML = '';
+    var t = QTEXT[q.id] || {}, opts = choiceOptions(q), sub = t.q ? t.sub : q.ok;
+    box.appendChild(h('div', { class: 'qm-count', text: (idx + 1) + ' / ' + all.length }));
+    box.appendChild(h('h2', { class: 'qm-q', text: qText(q) }));
+    if (sub) box.appendChild(h('p', { class: 'qm-sub', text: sub }));
+    var ctl = h('div', { class: 'qm-ctl' });
+    function choice(label, v) { return h('button', { type: 'button', class: 'qm-btn' + (cur === v ? ' sel' : ''), text: label, onclick: function () { answer(q, v); } }); }
+    if (opts) opts.forEach(function (o) { ctl.appendChild(choice(o.l, o.v)); });
+    else if (q.tipus === 'igen_nem') { ctl.appendChild(choice('Igen', true)); ctl.appendChild(choice('Nem', false)); }
+    else {
+      var num = q.tipus === 'szam';
+      var val0 = cur != null ? cur : (q.alapertelmezett != null ? q.alapertelmezett : '');
+      var inp = h('input', { class: 'qm-in' + (num ? ' num' : ''), inputmode: num ? 'decimal' : 'text', autocomplete: 'off', 'aria-label': qText(q), value: val0 === '' ? '' : (num ? String(val0).replace('.', ',') : String(val0)) });
+      var submit = function () {
+        var raw = inp.value.trim();
+        if (raw === '') { if (q.kotelezo) inp.focus(); else skipQuestion(q); return; }
+        if (!num) { answer(q, raw); return; }
+        var n = parseFloat(raw.replace(/\s/g, '').replace(',', '.'));
+        if (isNaN(n)) { inp.classList.add('bad'); inp.focus(); return; }
+        answer(q, n);
+      };
+      inp.addEventListener('input', function () { inp.classList.remove('bad'); });
+      inp.addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); submit(); } });
+      ctl.appendChild(inp);
+      var u = t.unit || (num && FIELD[q.id] && !t.q ? unit(q.id) : '');
+      if (u) ctl.appendChild(h('span', { class: 'qm-unit', text: u }));
+      ctl.appendChild(h('button', { type: 'button', class: 'qm-btn go', text: 'Tovább', onclick: submit }));
+      if (t.zero) ctl.appendChild(choice(t.zero, 0));
     }
-    inp.addEventListener('click', function (e) { e.stopPropagation(); });
-    inp.addEventListener('focus', function () { if (S.qcur !== q.id) { S.qcur = q.id; Array.prototype.forEach.call(document.querySelectorAll('[data-q]'), function (r) { r.classList.toggle('cur', r.dataset.q === q.id); }); } });
-    inp.addEventListener('keydown', function (e) {
-      e.stopPropagation();
-      if (e.key === 'Enter') { e.preventDefault(); if (commit() || !q.kotelezo) { recompute(); focusNextQuestion(q.id); } }
-    });
-    inp.addEventListener('change', function () { if (commit()) { recompute(); renderDoc(); } });
-    return inp;
+    box.appendChild(ctl);
+    var nav = h('div', { class: 'qm-nav' });
+    if (idx > 0) nav.appendChild(h('button', { type: 'button', class: 'link', text: 'Vissza', onclick: function () { openQuestion(all[idx - 1].id); } }));
+    if (!q.kotelezo) nav.appendChild(h('button', { type: 'button', class: 'link', id: 'qm-skip', text: 'Kihagyom', onclick: function () { skipQuestion(q); } }));
+    if (nav.firstChild) box.appendChild(nav);
   }
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') { closeDrawer(); $('netpanel').hidden = true; return; }
     if (S.step === 'start' || S.step === 'review' || e.metaKey || e.ctrlKey || e.altKey) return;
     if (/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '')) return;
     if ($('drawer').classList.contains('open')) return;
+    if (e.key === 'Enter' && (document.activeElement || {}).tagName === 'BUTTON') return;
     var q = S.qcur ? questions().find(function (x) { return x.id === S.qcur; }) : null;
     if (!q) return;
     var k = e.key.toLowerCase(), co = choiceOptions(q);
@@ -569,7 +622,7 @@
     if (k === 'enter') {
       e.preventDefault();
       if (!isAnswered(q) && q.alapertelmezett != null) { answer(q, q.alapertelmezett); return; }
-      focusNextQuestion(q.id);
+      skipQuestion(q);
     }
   });
 
@@ -631,9 +684,9 @@
       xq.appendChild(h('h2', { text: 'Kérdések' }));
       var tq = h('table', { class: 'doc qs' });
       ex.forEach(function (q) {
-        tq.appendChild(h('tr', { class: 'q' + (S.qcur === q.id ? ' cur' : '') + (isAnswered(q) ? ' done' : ''), 'data-q': q.id, onclick: function () { S.qcur = q.id; renderDoc(); } }, [
-          h('td', { class: 'qtext' }, [h('span', { text: q.kerdes }), q.ok ? h('span', { class: 'why', text: q.ok }) : null]),
-          h('td', { class: 'ctl' }, [qControl(q)])
+        tq.appendChild(h('tr', { class: 'f q' + (S.qcur === q.id ? ' cur' : ''), 'data-q': q.id, onclick: function () { openQuestion(q.id); } }, [
+          h('td', { class: 'qtext', text: qText(q) }),
+          h('td', { class: 'v' + (isAnswered(q) ? '' : ' empty'), text: answerText(q) })
         ]));
       });
       xq.appendChild(tq);
@@ -650,6 +703,7 @@
       MEZOK.filter(function (f) { return f.id[0] === g[0]; }).forEach(function (f) {
         var q = r && S.extractDone ? fieldQ(f.id) : null;
         var v = shownValue(f.id);
+        if (q && !isAnswered(q) && q.alapertelmezett == null) v = null;
         var disp = v == null ? '–' : fmtField(f.id, v);
         newDisp[f.id] = disp;
         var changed = S.prevDisp && S.prevDisp[f.id] !== undefined && S.prevDisp[f.id] !== disp && disp !== '–';
@@ -658,14 +712,14 @@
         var src = (r && r.forrasok || {})[f.id] || '';
         var srcCell;
         if (ocrMsg && OCR_FIELDS.indexOf(f.id) >= 0) srcCell = h('td', { class: 'src wait', text: ocrMsg });
-        else if (q) srcCell = h('td', { class: 'src', text: isAnswered(q) ? 'a te válaszod' : '' });
+        else if (q) srcCell = h('td', { class: 'src', text: isAnswered(q) ? 'a te válaszod' : 'válaszra vár' });
         else if (fl) srcCell = h('td', { class: 'src new', text: fl.file });
         else if (pend && /^(E05|E06|G01)$/.test(f.id)) srcCell = h('td', { class: 'src rev' }, [h('button', { class: 'link amber', type: 'button', onclick: function (e) { e.stopPropagation(); openReview(); }, text: pend + ' szkennelt sor ellenőrzése' })]);
                 else srcCell = h('td', { class: 'src', title: src, text: v == null ? '' : src });
-        var valCell = q ? h('td', { class: 'v ctl' }, [qControl(q)]) : h('td', { class: 'v' + (v == null ? ' empty' : '') + (fl ? ' new' : '') + (ocrMsg && OCR_FIELDS.indexOf(f.id) >= 0 ? ' waitv' : ''), text: disp });
-        var tr = h('tr', { class: 'f' + (fl && !q ? ' flash' : '') + (q ? ' q' : '') + (q && S.qcur === q.id ? ' cur' : '') + (q && !isAnswered(q) ? ' open' : ''), 'data-id': f.id, 'data-q': q ? q.id : null, onclick: function () { if (r) { if (q) { S.qcur = q.id; } openDrawer(f.id); } } }, [
+        var valCell = h('td', { class: 'v' + (v == null ? ' empty' : '') + (fl ? ' new' : '') + (ocrMsg && OCR_FIELDS.indexOf(f.id) >= 0 ? ' waitv' : ''), text: disp });
+        var tr = h('tr', { class: 'f' + (fl && !q ? ' flash' : '') + (q ? ' q' : '') + (q && S.qcur === q.id ? ' cur' : ''), 'data-id': f.id, 'data-q': q ? q.id : null, onclick: function () { if (!r) return; if (q) openQuestion(q.id); else openDrawer(f.id); } }, [
           h('td', { class: 'id', text: f.id }),
-          h('td', { class: 'nm', text: f.megnevezes }),
+          h('td', { class: 'nm', text: rowName(f) }),
           valCell,
           h('td', { class: 'u', text: unit(f.id) }),
           srcCell
@@ -677,6 +731,7 @@
     S.prevDisp = newDisp;
     if (Object.keys(S.flash || {}).some(function (k) { return Date.now() - S.flash[k].t < 1400; })) { clearTimeout(S.flashT); S.flashT = setTimeout(function () { renderDoc(); }, 1450); }
     if (r && S.extractDone) { renderAnoms(); renderWhatIf(); } else { $('anoms').innerHTML = ''; $('whatif').innerHTML = ''; }
+    renderQMode();
     renderNotes();
   }
   function renderNotes() {
@@ -684,7 +739,7 @@
     if (!S.result || !S.extractDone) return;
     var mr = missingRequired(), open = questions().filter(function (q) { return !isAnswered(q); }).length;
     ['btn-json', 'btn-csv', 'btn-pdf'].forEach(function (b) { $(b).classList.toggle('blocked', mr.length > 0); $(b).title = mr.length ? mr.length + ' kötelező kérdés vár válaszra' : ''; });
-    if (mr.length) n.appendChild(h('div', { class: 'note' }, [h('span', { text: mr.length + ' kérdés vár válaszra' }), h('button', { class: 'link', type: 'button', text: 'Mutasd', onclick: function () { focusNextQuestion(); } })]));
+    if (mr.length && !S.qcur) n.appendChild(h('div', { class: 'note' }, [h('span', { text: mr.length + ' kérdés vár válaszra' }), h('button', { class: 'link', type: 'button', text: 'Mutasd', onclick: function () { focusNextQuestion(); } })]));
     if (S.ocrPending) n.appendChild(h('div', { class: 'note' }, [h('span', { text: 'Szkennelt oldalak olvasása ' + Math.min((S.ocrDone || 0) + 1, S.ocrTotal) + ' / ' + S.ocrTotal })]));
     var pend = pendingReview();
     if (pend) n.appendChild(h('div', { class: 'note amber' }, [h('span', { text: pend + ' szkennelt sor bizonytalan' + (S.review.gapOpen ? ', a végösszeg nem egyezik' : ', a végösszeg egyezik') }), h('button', { class: 'link', type: 'button', text: 'Ellenőrzöm', onclick: openReview })]));
@@ -910,7 +965,7 @@
     S.lastDrawer = id;
     Array.prototype.forEach.call(document.querySelectorAll('tr.f'), function (x) { x.classList.toggle('sel', x.dataset.id === id); });
     $('dr-id').textContent = id + (f.hivatkozas ? ' · ' + f.hivatkozas : '');
-    $('dr-title').textContent = f.megnevezes;
+    $('dr-title').textContent = f.id ? rowName(f) : f.megnevezes;
     $('dr-value').innerHTML = esc(fmtField(id, val(id))) + '<small>' + esc(unit(id)) + '</small>' + (answeredField(id) ? '<span class="tag">a te válaszod</span>' : '');
     $('dr-formula').textContent = tr.keplet || (r.forrasok || {})[id] || 'Nincs részletezett levezetés.';
     var t = $('dr-items'); t.innerHTML = '';

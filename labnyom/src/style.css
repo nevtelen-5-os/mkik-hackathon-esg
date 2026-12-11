@@ -25,7 +25,7 @@ button{font:inherit;color:inherit}
 .btn.primary:hover{background:var(--brand)}
 .btn.small{min-height:32px;padding:0 12px;font-size:13px;border-radius:8px}
 .btn.icon{background:var(--fill);width:32px;min-height:32px;padding:0;border-radius:50%;font-size:18px;line-height:1}
-.btn:focus-visible,.link:focus-visible,.tog button:focus-visible,.key:focus-visible,.card:focus-visible{outline:3px solid rgba(31,122,69,.45);outline-offset:2px}
+.btn:focus-visible,.link:focus-visible,.qm-btn:focus-visible,.key:focus-visible,.card:focus-visible{outline:3px solid rgba(31,122,69,.45);outline-offset:2px}
 .btn.blocked{opacity:.45}
 .link{border:0;background:none;padding:0;cursor:pointer;color:var(--accent);font-weight:500}
 .link:hover{color:var(--brand)}
@@ -76,6 +76,24 @@ main{padding-bottom:40px}
 .note.good b{font-variant-numeric:tabular-nums;font-size:17px;margin-right:10px}
 .note .link{color:inherit;font-weight:700;white-space:nowrap}
 
+/* question mode */
+.qmode{background:var(--sub);border-radius:20px;padding:36px 40px 34px;margin:20px 0 0}
+.qm-count{font-size:13px;font-weight:600;color:var(--text2);font-variant-numeric:tabular-nums}
+.qm-q{font:700 32px/1.15 var(--display);letter-spacing:-.025em;margin:8px 0 0;max-width:24em}
+.qm-sub{font-size:17px;line-height:1.4;color:var(--text2);margin:10px 0 0;max-width:40em}
+.qm-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:28px}
+.qm-btn{min-width:132px;min-height:52px;padding:0 24px;border:0;border-radius:14px;background:#fff;font-size:17px;font-weight:600;cursor:pointer;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.06);transition:background .15s var(--ease),transform .1s var(--ease)}
+.qm-btn:hover{background:#fafafa}
+.qm-btn:active{transform:scale(.97)}
+.qm-btn.sel,.qm-btn.go{background:var(--accent);color:#fff;box-shadow:none}
+.qm-btn.sel:hover,.qm-btn.go:hover{background:var(--brand)}
+.qm-in{font:600 20px/1 var(--font);min-height:52px;width:420px;max-width:100%;border:0;border-radius:14px;background:#fff;padding:0 16px;outline:none;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.qm-in.num{width:200px;text-align:right;font-variant-numeric:tabular-nums}
+.qm-in:focus{box-shadow:0 0 0 3px rgba(31,122,69,.4)}
+.qm-in.bad{box-shadow:0 0 0 3px rgba(179,0,15,.5)}
+.qm-unit{font-size:17px;color:var(--text2);margin-right:6px}
+.qm-nav{display:flex;gap:22px;margin-top:22px}
+
 /* the report */
 table{border-collapse:collapse;width:100%}
 #doc{table-layout:fixed}
@@ -100,21 +118,12 @@ table{border-collapse:collapse;width:100%}
 .doc .src.new{color:var(--accent);font-weight:500}
 .doc .chk{text-align:center;font-weight:700}
 .chk.ok{color:var(--accent)} .chk.bad{color:var(--bad)}
-.doc.qs tr.cur td{background:var(--accent-soft)}
-.doc.qs tr.cur td:first-child{box-shadow:-12px 0 0 var(--accent-soft)}
-.doc.qs tr.cur td:last-child{box-shadow:12px 0 0 var(--accent-soft)}
 .doc .ctl{text-align:right;white-space:nowrap}
-.tog{display:inline-flex;gap:2px;background:var(--fill);border-radius:9px;padding:2px}
-.tog button{border:0;background:transparent;padding:0 14px;cursor:pointer;font-size:14px;font-weight:500;min-height:28px;border-radius:7px}
-.tog button.sel{background:#fff;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.14),0 0 0 .5px rgba(0,0,0,.04)}
-.tog u{text-decoration:none}
-.doc input,.rv input{font:inherit;font-variant-numeric:tabular-nums;border:0;border-radius:8px;background:var(--fill);padding:6px 10px;outline:none}
-.doc input.num{width:130px;text-align:right}
-.doc input.txt{width:300px}
-.doc input:focus,.rv input:focus{background:#fff;box-shadow:0 0 0 3px rgba(31,122,69,.35)}
+.rv input{font:inherit;font-variant-numeric:tabular-nums;border:0;border-radius:8px;background:var(--fill);padding:6px 10px;outline:none}
+.rv input:focus{background:#fff;box-shadow:0 0 0 3px rgba(31,122,69,.35)}
 #xq h2,.docsec h2{font-size:22px;letter-spacing:-.018em;margin:44px 0 0;padding:0 0 10px;border-bottom:1px solid var(--line)}
-.doc.qs td{border-bottom:1px solid var(--line);padding:12px 8px;vertical-align:middle}
-.doc.qs .why{color:var(--text2);font-size:13px;display:block}
+.doc.qs td{padding:12px 8px}
+.doc.qs .v{width:40%;white-space:normal}
 .doc.wi td{border-bottom:1px solid var(--line);padding:12px 8px}
 .doc.wi .act{color:var(--text2);font-size:13px}
 .doc.wi .v{width:110px}.doc.wi .u{width:130px}
@@ -222,7 +231,7 @@ table{border-collapse:collapse;width:100%}
   .keys{grid-template-columns:repeat(2,1fr)}
   #doc col.c-src{width:0}.doc .src{display:none}#doc col.c-id{width:44px}#doc col.c-u{width:66px}#doc col.c-v{width:112px}.doc .u{white-space:normal}
   .cards{grid-template-columns:1fr}.files{columns:1}.netpanel{left:12px;right:12px;width:auto}
-  .doc input.txt{width:160px}
+  .qmode{padding:24px 20px 22px;border-radius:16px}.qm-q{font-size:24px}.qm-sub{font-size:15px}.qm-ctl{margin-top:22px}.qm-btn{flex:1;min-width:0}.qm-in,.qm-in.num{width:100%;flex-basis:100%}
   .items td:nth-child(2),.items th:nth-child(2){display:none}.items .fn{max-width:none}
   .drawer-head,.drawer-body{padding-left:16px;padding-right:16px}
 }

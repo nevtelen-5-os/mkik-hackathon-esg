@@ -16,20 +16,20 @@ const refDir = path.join(__dirname, '../../csomag/MKIK_ESG_versenyzoi_csomag/fej
   await shot('filling');
   await page.waitForFunction(() => window.__labnyom.state.extractDone, null, { timeout: 60000 });
   await page.waitForTimeout(300);
-  await page.evaluate(() => { const r = document.querySelector('tr[data-id="C01"]') || document.querySelector('tr.cur'); if (r) r.scrollIntoView({ block: 'start' }); window.scrollBy(0, -60); });
+  await page.evaluate(() => document.getElementById('qmode').scrollIntoView({ block: 'center' }));
   await page.waitForTimeout(300); await shot('questions');
   const ans = JSON.parse(fs.readFileSync(path.join(__dirname, '../test/answers_' + C.slice(0, 2) + '.json')));
-  for (let i = 0; i < 30; i++) {
-    const q = await page.evaluate(() => { const S = window.__labnyom.state; const q = S.qcur && S.result.kerdesek.find(x => x.id === S.qcur); return q ? { id: q.id, t: q.tipus } : null; });
-    if (!q) break;
-    const w = ans[q.id];
-    if (q.t === 'igen_nem') await page.keyboard.press(w === true ? 'i' : w === false ? 'n' : 'Enter');
-    else { const inp = await page.$('tr.cur input'); if (inp && w != null) { await inp.fill(String(w)); await inp.press('Enter'); } else if (inp) await inp.press('Enter'); else await page.keyboard.press('Enter'); }
+  // walk the question mode like an owner would: I / N on the keyboard, typed values + Enter, Enter to skip
+  for (let i = 0; i < 40; i++) {
+    const id = await page.evaluate(() => window.__labnyom.state.qcur);
+    if (!id) break;
+    const w = ans[id], inp = await page.$('#qmode input');
+    if (inp && w != null) { await inp.fill(String(w)); await inp.press('Enter'); }
+    else if (inp) { await inp.fill(''); await inp.press('Enter'); }
+    else if (typeof w === 'boolean') await page.keyboard.press(w ? 'i' : 'n');
+    else await page.keyboard.press('Enter');
     await page.waitForTimeout(120);
   }
-  // optional (text) questions the keyboard walk skipped: type the owner's answer into the row, like a user would
-  const opt = await page.evaluate(a => window.__labnyom.state.result.kerdesek.filter(q => !window.__labnyom.state.answers[q.id] && a[q.id] != null).map(q => q.id), ans);
-  for (const id of opt) { const inp = await page.$('tr[data-q="' + id + '"] input'); if (inp) { await inp.fill(String(ans[id])); await inp.press('Enter'); await page.waitForTimeout(120); } }
   await page.waitForFunction(() => !window.__labnyom.state.ocrPending, null, { timeout: 300000 });
   const refF = fs.readdirSync(refDir).find(f => f.startsWith(C.slice(0, 2)));
   await page.evaluate(j => window.__labnyom.setRef(j), JSON.parse(fs.readFileSync(path.join(refDir, refF))));
