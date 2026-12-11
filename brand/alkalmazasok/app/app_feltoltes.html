@@ -1,0 +1,35 @@
+<!doctype html><html lang="hu"><head><meta charset="utf-8"><title>Kamara ESG · Feltöltés</title><link rel="stylesheet" href="alap.css">
+<style>
+body{width:1440px;height:900px;overflow:hidden}
+main{height:836px;display:grid;place-items:center;padding-bottom:24px}
+.zona{width:880px;height:440px;background:var(--feher);border-radius:20px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.zona::before{content:"";position:absolute;inset:12px;border:1.5px dashed #C9D0CE;border-radius:12px;pointer-events:none}
+.ikon{width:56px;height:56px;border-radius:14px;background:var(--zold-tint);display:grid;place-items:center;color:var(--zold)}
+.ikon svg{width:24px;height:24px}
+h1{margin-top:28px;font-size:24px;font-weight:600;letter-spacing:-.02em}
+.gombsor{margin-top:28px;display:flex;gap:8px}
+.gombsor .gomb{height:40px;padding:0 20px;min-width:104px}
+.formatumok{margin-top:32px;font-size:12px;color:var(--ko);letter-spacing:.04em}
+</style></head><body>
+<header class="fej">
+  <img class="lockup" src="../../logo/kamaraesg_lockup.svg" alt="Kamara ESG">
+  <nav class="lepesek">
+    <span class="lepes aktiv"><i>1</i>Feltöltés</span><span class="lepes-vonal"></span>
+    <span class="lepes"><i>2</i>Kérdések</span><span class="lepes-vonal"></span>
+    <span class="lepes"><i>3</i>Letöltés</span>
+  </nav>
+  <div class="fej-jobb"><span class="chip"><span class="pont"></span>Helyi feldolgozás · 0 Ft</span></div>
+</header>
+<main>
+  <section class="zona">
+    <div class="ikon"><svg viewBox="0 0 24 24"><path d="M12 15V4m0 0-4.5 4.5M12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h1>Húzd ide a cég mappáját</h1>
+    <div class="gombsor">
+      <button class="gomb fo">Mappa</button>
+      <button class="gomb">Fájlok</button>
+      <button class="gomb">Fotó</button>
+    </div>
+    <div class="formatumok mono">PDF · JPG · PNG · XLSX · JSON · ZIP</div>
+  </section>
+</main>
+</body></html>

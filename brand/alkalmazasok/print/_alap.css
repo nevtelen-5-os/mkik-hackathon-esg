@@ -1,0 +1,12 @@
+@font-face { font-family: Geist; src: url(../../fonts/Geist-latin-hu.woff2) format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Geist Mono"; src: url(../../fonts/GeistMono-latin-hu.woff2) format("woff2"); font-weight: 100 900; }
+:root {
+  --tinta: #12181A; --grafit: #4A5358; --ko: #667074; --vonal: #E1E5E4; --papir: #F4F6F5;
+  --zold: #1B7F54; --zold-mely: #0F5A3A; --zold-vil: #5DB47C; --zold-tint: #E6F2EB;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { overflow: hidden; }
+body { font-family: Geist, sans-serif; color: var(--tinta); background: #fff;
+  -webkit-font-smoothing: antialiased; font-feature-settings: "tnum" 1; }
+.mono { font-family: "Geist Mono", monospace; }
+img { display: block; }
