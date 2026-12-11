@@ -44,17 +44,6 @@ python3 ../tools/osszevet.py kimenet.json <referencia.json>      # mezőnkénti 
 ```
 `make minta` – a 3 mintacég kimenete a `kimenet/` mappába · `make ellenoriz` – ellenorzo.py a referenciákkal · `make test` – pytest.
 `tools/pontok.sh` – pontszám-táblázat a 01–03-ra · `python3 tools/fusteszt.py` – füstteszt a futó szolgáltatás ellen (felület, feltöltés, kimenet, törlés).
-
-### Fejlesztési javaslatok, támogatások, évek összevetése
-
-```
-../.venv/bin/python -m esg.bonusz <ceg_mappa> --valaszok v.json [--elozo elozo_kimenet.json] -o bonusz.json --csv javaslatok.csv
-```
-API: `GET /api/futtatas/{id}/bonusz`, `GET /api/futtatas/{id}/bonusz.csv`, `POST /api/futtatas/{id}/bonusz/elozo` (előző évi kimenet-JSON).
-Szabályok, küszöbök: `backend/esg/adatok/javaslatok.json`; támogatások forrás-URL-lel és állapottal: `backend/esg/adatok/tamogatasok.json`.
-Javaslatonként: kiváltó mező, érték, küszöb, forrásfájlok; becsült hatás = a cég saját értéke × a csomag emissziós tényezője.
-A PDF/HTML jelentésben külön szakasz; az 54 mezős beadandó nem változik.
-
 CI (`.github/workflows/ci.yml`): pytest, 01–03 + ellenorzo.py, frontend build, Docker build + füstteszt.
 
 ## Mappák és felelősök
@@ -67,8 +56,7 @@ CI (`.github/workflows/ci.yml`): pytest, 01–03 + ellenorzo.py, frontend build,
 | `backend/esg/api/`, `pipeline.py`, `__main__.py`, `jelentes.py` | FastAPI, CLI, VSME/kérdőív összeállítás | A |
 | `frontend/` | React + Vite, magyar felület | D |
 | `backend/esg/llm/`, `docs/` | LLM-konfiguráció, EU-végpont ellenőrzés, dokumentáció | E |
-| `backend/esg/bonusz/` | javaslatok, támogatások, évek összevetése, havi bontás | E |
-| `backend/esg/adatok/` | mezőkatalógus, emissziós tényezők, kérdőív, javaslat-szabályok, támogatások (cserélhető) | – |
+| `backend/esg/adatok/` | mezőkatalógus, emissziós tényezők, kérdőív (cserélhető) | – |
 | `peldak/valaszok/` | a mintacégek cégvezetői válaszai (`Valaszok` JSON) | – |
 | `tools/` | `osszevet.py` (pontszám), `feltolt.py` (hackx.hu feltöltés) | – |
 | `csomag/` | versenyzői csomag – nem módosítjuk | – |
