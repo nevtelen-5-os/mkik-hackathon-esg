@@ -14,7 +14,6 @@ from typing import Optional
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, Response
-from fastapi.staticfiles import StaticFiles
 
 from .. import jelentes, jelentes_pdf, kimenet, llm
 from ..katalogus import anomalia_kodok, mezok
@@ -168,10 +167,23 @@ def torles(fid: str) -> dict:
     return {"torolve": fid}
 
 
-# Buildelt frontend kiszolgálása (no-Docker útvonal: egy port, egy parancs)
-if (FRONTEND_DIST / "index.html").exists():
-    app.mount("/assets", StaticFiles(directory=FRONTEND_DIST / "assets"), name="assets")
+# Buildelt frontend kiszolgálása (egy port: Docker, make run): dist/ fájljai (assets/, public/ -> pl. demo/), különben index.html
+def _frontend_fajl(ut: str) -> Optional[Path]:
+    gyoker = FRONTEND_DIST.resolve()
+    index = gyoker / "index.html"
+    if not index.is_file():
+        return None
+    f = (gyoker / ut).resolve()
+    if ut and f.is_file() and f.is_relative_to(gyoker):
+        return f
+    return None if "." in PurePosixPath(ut).name else index
 
-    @app.get("/{_ut:path}", include_in_schema=False)
-    def spa(_ut: str) -> FileResponse:
-        return FileResponse(FRONTEND_DIST / "index.html")
+
+@app.get("/{_ut:path}", include_in_schema=False)
+def spa(_ut: str) -> FileResponse:
+    if _ut == "api" or _ut.startswith("api/"):
+        raise HTTPException(404, "Nincs ilyen végpont")
+    f = _frontend_fajl(_ut)
+    if f is None:
+        raise HTTPException(404, "Nem található")
+    return FileResponse(f)
