@@ -112,6 +112,8 @@ make test         # pytest (backend/tests)
 make minta        # a 3 mintacég kimenete a kimenet/ mappába
 make ellenoriz    # make minta + ellenorzo.py a fejlesztési referenciákkal (formátum + automatikus pont)
 tools/pontok.sh   # pontszám-táblázat a 01–03-ra
+make tesztcegek   # 40 generált fiktív cég helyes megoldással, futtatás + pontozás -> kimenet/tesztcegek/EREDMENY.md
+                  # (a generáláshoz: poppler, brew install poppler / apt install poppler-utils)
 python3 tools/fusteszt.py --url http://127.0.0.1:8000    # füstteszt a futó szolgáltatás ellen
 ```
 CI (`.github/workflows/ci.yml`, minden push és PR): pytest, 01–03 kimenet + egyezés a referenciával, frontend build,
@@ -149,6 +151,7 @@ Docker compose build + füstteszt (felület, feltöltés, kimenet, `ellenorzo.py
 | `backend/esg/adatok/` | mezőkatalógus, emissziós tényezők, kérdőív (cserélhető) | – |
 | `peldak/valaszok/` | a mintacégek cégvezetői válaszai (`Valaszok` JSON) + sablon | – |
 | `tools/` | `osszevet.py` (pontszám), `pontok.sh`, `fusteszt.py`, `feltolt.py` (hackx.hu feltöltés) | A |
+| `tools/tesztcegek/`, `tesztcegek/ESETEK.md` | 40 tesztcég generátora, futtató, esetlista | A |
 | `csomag/` | versenyzői csomag, változatlanul | – |
 
 ## Licenc
