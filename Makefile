@@ -38,7 +38,7 @@ ceg:
 	@test -n "$(CEG)" || { echo "Használat: make ceg CEG=<cégmappa> [VALASZOK=<valaszok.json>] [AZON=04]"; exit 2; }
 	@test -d "$(CEG)" || { echo "Nincs ilyen mappa: $(CEG)"; exit 2; }
 	mkdir -p kimenet
-	cd backend && ../$(PY) -m esg futtat "$(abspath $(CEG))" --ceg $(AZON) \
+	cd backend && $(PY) -m esg futtat "$(abspath $(CEG))" --ceg $(AZON) \
 	  -o ../kimenet/kimenet_$(AZON).json --csv ../kimenet/kimenet_$(AZON).csv \
 	  --reszletes ../kimenet/reszletes_$(AZON).json --jelentes ../kimenet \
 	  $(if $(VALASZOK),--valaszok "$(abspath $(VALASZOK))")
