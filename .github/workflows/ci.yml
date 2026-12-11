@@ -15,8 +15,8 @@ jobs:
     name: Backend – pytest + mintacégek pontszáma
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
@@ -38,7 +38,7 @@ jobs:
             python3 tools/osszevet.py kimenet/kimenet_$n.json csomag/MKIK_ESG_versenyzoi_csomag/fejlesztesi_referencia/${n}_*_referencia.json --csak-hibas || true
             echo "::endgroup::"
           done
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: kimenet-minta
           path: kimenet/
@@ -47,8 +47,8 @@ jobs:
     name: Frontend – build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: "22"
           cache: npm
@@ -62,7 +62,7 @@ jobs:
     name: Docker – compose build + füstteszt
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: docker compose build
         run: docker compose build
       - name: docker compose up
