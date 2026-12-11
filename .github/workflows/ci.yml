@@ -38,7 +38,7 @@ jobs:
             python3 tools/osszevet.py kimenet/kimenet_$n.json csomag/MKIK_ESG_versenyzoi_csomag/fejlesztesi_referencia/${n}_*_referencia.json --csak-hibas || true
             echo "::endgroup::"
           done
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v6
         with:
           name: kimenet-minta
           path: kimenet/
