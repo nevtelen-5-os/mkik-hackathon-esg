@@ -27,7 +27,3 @@ Mit ad vissza az oldal (és a `--json`):
 - Formátumhibánál (`elfogadva: false`, `hibak`): pl. `E01: szám kell, kapott: "78.512"`, `T03: logikai érték kell (true/false), kapott: "igen"`, `Ismeretlen mező: X99`, `Ismeretlen anomáliakód: …`. Ilyenkor a feltöltés nem kerül a listába.
 
 A referenciamegoldás (01) eredménye: 30/30 pont, 54/54 mező, 2/2 anomália.
-
-## pdf.sh
-
-`tools/pdf.sh be.html ki.pdf`: HTML → PDF headless Chrome/Chromiummal (`CHROME=` felülírja). A `make ceg` ezzel készíti a `jelentes_04.pdf`-et.

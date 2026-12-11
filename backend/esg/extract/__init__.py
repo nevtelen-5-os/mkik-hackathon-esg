@@ -17,7 +17,13 @@ KEPEK = {".jpg", ".jpeg", ".png", ".tif", ".tiff"}
 
 def cegadatok_beolvas(ceg_mappa: str | Path) -> dict:
     p = Path(ceg_mappa) / "00_cegadatok.json"
-    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+    if not p.exists():
+        return {}
+    try:  # utf-8-sig: Windows-os BOM is jó; sérült JSON ne állítsa le a futást (pipeline figyelmeztet)
+        d = json.loads(p.read_text(encoding="utf-8-sig"))
+    except (ValueError, OSError):
+        return {}
+    return d if isinstance(d, dict) else {}
 
 
 def beolvas(ceg_mappa: str | Path) -> Beolvasas:

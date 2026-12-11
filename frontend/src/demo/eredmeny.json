@@ -1,0 +1,990 @@
+{
+ "id": "demo-01",
+ "ceg": "01",
+ "cegadatok": {
+  "cegnev": "Kovászos Kenyér Kft.",
+  "szekhely": "6000 Kecskemét, Sütőház utca 14.",
+  "adoszam": "99100071-2-03 (fiktív)",
+  "jogi_forma": "Korlátolt felelősségű társaság",
+  "alapitas_datuma": "2009-04-15",
+  "fo_tevekenyseg_teaor08": "1071 – Kenyér; friss pékáru gyártása",
+  "orszag": "Magyarország",
+  "targyev": 2025,
+  "netto_arbevetel_mft": 312.4,
+  "merlegfoosszeg_mft": 188.0,
+  "telephelyek": [
+   {
+    "cim": "6000 Kecskemét, Sütőház utca 14.",
+    "tipus": "székhely és telephely",
+    "osszterulet_m2": 1850,
+    "burkolt_beepitett_terulet_m2": 1420
+   }
+  ],
+  "megjegyzes": "Fiktív cég, kizárólag az MKIK AI hackaton céljára."
+ },
+ "ertekek": {
+  "E01": 78.512,
+  "E02": 0.0,
+  "E03": 402.44,
+  "E04": 0.0,
+  "E05": 96.0685,
+  "E06": 10.353069999999999,
+  "E07": 0.0,
+  "E08": 587.37357,
+  "E09": 0.0,
+  "E10": 587.37357,
+  "E11": 0.0,
+  "G01": 109.475188,
+  "G02": 18.057760000000002,
+  "G03": 127.532948,
+  "G04": 0.4082360691421255,
+  "T01": 1850,
+  "T02": 1420,
+  "T03": false,
+  "V01": 733,
+  "H01": 19.432,
+  "H02": 0.0,
+  "H03": 19.432,
+  "H04": 13.254,
+  "H05": 0.0,
+  "H06": 6.178,
+  "H07": 68.20708110333472,
+  "M01": 18,
+  "M02": 12,
+  "M03": 6,
+  "M04": 33.33333333333333,
+  "M05": 14,
+  "M06": 4,
+  "M07": 17,
+  "M08": 1,
+  "M09": 3,
+  "M10": 16.216216216216218,
+  "S01": 1,
+  "S02": 0,
+  "S03": 34227,
+  "S04": 29.21670026587197,
+  "J01": true,
+  "J02": 11.004482136547063,
+  "J03": 0.0,
+  "J04": 15.666666666666666,
+  "J05": 13.333333333333334,
+  "J06": 14.88888888888889,
+  "C01": 0,
+  "C02": 0,
+  "P01": false,
+  "P02": false,
+  "P03": true,
+  "P04": false,
+  "P05": false,
+  "P06": false
+ },
+ "anomaliak": [
+  {
+   "kod": "HIANYZO_SZAMLA",
+   "jelentes": "Egy időszak számlája hiányzik",
+   "cim": "Hiányzik a májusi villanyszámla",
+   "leiras": "11 villanyszámla van, a május nincs meg. A júniusi számla nyitó mérőállásából pótoltuk: 6 276 kWh.",
+   "mezok": [
+    "E01",
+    "E08",
+    "G02"
+   ],
+   "forras": {
+    "fajl": "szamlak/villamos_energia/2025-06_villamos_energia_szamla.pdf",
+    "oldal": 1,
+    "kiemeles": "247 476 kWh"
+   },
+   "sulyossag": "figyelem"
+  },
+  {
+   "kod": "HELYESBITO_SZAMLA",
+   "jelentes": "Helyesbítő számla – nem szabad kétszer beszámítani",
+   "cim": "Helyesbített márciusi gázszámla",
+   "leiras": "A márciusi gázszámlát utólag javították: 4 475 m³ helyett 3 625 m³. Csak a helyes mennyiséget számoltuk.",
+   "mezok": [
+    "E03",
+    "E08",
+    "G01"
+   ],
+   "forras": {
+    "fajl": "szamlak/foldgaz/2025-03_foldgaz_HELYESBITO_szamla.pdf",
+    "oldal": 1,
+    "kiemeles": "−850 m³ / −8 092 kWh"
+   },
+   "sulyossag": "info"
+  }
+ ],
+ "reszletek": {
+  "E01": {
+   "keplet": "11 villanyszámla elszámolt kWh + május pótolva a júniusi nyitó mérőállásból, ÷ 1000",
+   "forrasok": [
+    {
+     "fajl": "szamlak/villamos_energia/2025-01_villamos_energia_szamla.pdf",
+     "oldal": 1,
+     "kiemeles": "6 694 kWh",
+     "ertek": "6 694 kWh"
+    },
+    {
+     "fajl": "szamlak/villamos_energia/2025-02_villamos_energia_szamla.pdf",
+     "oldal": 1,
+     "kiemeles": "6 624 kWh",
+     "ertek": "6 624 kWh"
+    },
+    {
+     "fajl": "szamlak/villamos_energia/2025-03_villamos_energia_szamla.pdf",
+     "oldal": 1,
+     "kiemeles": "6 617 kWh",
+     "ertek": "6 617 kWh"
+    },
+    {
+     "fajl": "szamlak/villamos_energia/2025-04_villamos_energia_szamla.pdf",
+     "oldal": 1,
+     "kiemeles": "6 191 kWh",
+     "ertek": "6 191 kWh"
+    },
+    {
+     "fajl": "szamlak/villamos_energia/2025-06_villamos_energia_szamla.pdf",
+     "oldal": 1,
+     "kiemeles": "6 703 kWh",
+     "ertek": "6 703 kWh"
+    },
+    {
+     "fajl": "szamlak/villamos_energia/2025-07_villamos_energia_szamla.pdf",
+     "oldal": 1,
+     "kiemeles": "6 862 kWh",
+     "ertek": "6 862 kWh"
+    },
+    {
+     "fajl": "szamlak/villamos_energia/2025-08_villamos_energia_szamla.pdf",
+     "oldal": 1,
+     "kiemeles": "6 983 kWh",
+     "ertek": "6 983 kWh"
+    },
+    {
+     "fajl": "szamlak/villamos_energia/2025-09_villamos_energia_szamla.pdf",
+     "oldal": 1,
+     "kiemeles": "6 337 kWh",
+     "ertek": "6 337 kWh"
+    },
+    {
+     "fajl": "szamlak/villamos_energia/2025-10_villamos_energia_szamla.pdf",
+     "oldal": 1,
+     "kiemeles": "6 419 kWh",
+     "ertek": "6 419 kWh"
+    },
+    {
+     "fajl": "szamlak/villamos_energia/2025-11_villamos_energia_szamla.pdf",
+     "oldal": 1,
+     "kiemeles": "6 192 kWh",
+     "ertek": "6 192 kWh"
+    },
+    {
+     "fajl": "szamlak/villamos_energia/2025-12_villamos_energia_szamla.pdf",
+     "oldal": 1,
+     "kiemeles": "6 614 kWh",
+     "ertek": "6 614 kWh"
+    }
+   ],
+   "lepesek": [
+    {
+     "cimke": "11 számla összesen",
+     "ertek": "72 236 kWh"
+    },
+    {
+     "cimke": "Május (pótolva: jún. nyitó − ápr. záró)",
+     "ertek": "6 276 kWh"
+    },
+    {
+     "cimke": "Összesen",
+     "ertek": "78,512 MWh"
+    }
+   ],
+   "gyanus": {
+    "kod": "HIANYZO_SZAMLA",
+    "szoveg": "A májusi villanyszámla hiányzik. A júniusi nyitó mérőállásból pótoltuk."
+   }
+  },
+  "E02": {
+   "keplet": "Nincs napelemes termelés a számlák alapján",
+   "forrasok": []
+  },
+  "E03": {
+   "keplet": "12 gázszámla elszámolt kWh + márciusi helyesbítő (−8 092 kWh), ÷ 1000",
+   "forrasok": [
+    {
+     "fajl": "szamlak/foldgaz/2025-01_foldgaz_szamla.pdf",
+     "oldal": 1,
+     "kiemeles": "41 948 kWh",
+     "ertek": "41 948 kWh"
+    },
+    {
+     "fajl": "szamlak/foldgaz/2025-02_foldgaz_szamla.pdf",
+     "oldal": 1,
+     "kiemeles": "38 894 kWh",
+     "ertek": "38 894 kWh"
+    },
+    {
+     "fajl": "szamlak/foldgaz/2025-03_foldgaz_HELYESBITO_szamla.pdf",
+     "oldal": 1,
+     "kiemeles": "−8 092 kWh",
+     "ertek": "−8 092 kWh"
+    },
+    {
+     "fajl": "szamlak/foldgaz/2025-03_foldgaz_szamla.pdf",
+     "oldal": 1,
+     "kiemeles": "42 600 kWh",
+     "ertek": "42 600 kWh"
+    },
+    {
+     "fajl": "szamlak/foldgaz/2025-04_foldgaz_szamla.pdf",
+     "oldal": 1,
+     "kiemeles": "31 497 kWh",
+     "ertek": "31 497 kWh"
+    },
+    {
+     "fajl": "szamlak/foldgaz/2025-05_foldgaz_szamla.pdf",
+     "oldal": 1,
+     "kiemeles": "29 002 kWh",
+     "ertek": "29 002 kWh"
+    },
+    {
+     "fajl": "szamlak/foldgaz/2025-06_foldgaz_szamla.pdf",
+     "oldal": 1,
+     "kiemeles": "28 442 kWh",
+     "ertek": "28 442 kWh"
+    },
+    {
+     "fajl": "szamlak/foldgaz/2025-07_foldgaz_szamla.pdf",
+     "oldal": 1,
+     "kiemeles": "29 188 kWh",
+     "ertek": "29 188 kWh"
+    },
+    {
+     "fajl": "szamlak/foldgaz/2025-08_foldgaz_szamla.pdf",
+     "oldal": 1,
+     "kiemeles": "28 608 kWh",
+     "ertek": "28 608 kWh"
+    },
+    {
+     "fajl": "szamlak/foldgaz/2025-09_foldgaz_szamla.pdf",
+     "oldal": 1,
+     "kiemeles": "29 895 kWh",
+     "ertek": "29 895 kWh"
+    },
+    {
+     "fajl": "szamlak/foldgaz/2025-10_foldgaz_szamla.pdf",
+     "oldal": 1,
+     "kiemeles": "32 139 kWh",
+     "ertek": "32 139 kWh"
+    },
+    {
+     "fajl": "szamlak/foldgaz/2025-11_foldgaz_szamla.pdf",
+     "oldal": 1,
+     "kiemeles": "38 313 kWh",
+     "ertek": "38 313 kWh"
+    },
+    {
+     "fajl": "szamlak/foldgaz/2025-12_foldgaz_szamla.pdf",
+     "oldal": 1,
+     "kiemeles": "40 006 kWh",
+     "ertek": "40 006 kWh"
+    }
+   ],
+   "gyanus": {
+    "kod": "HELYESBITO_SZAMLA",
+    "szoveg": "A márciusi gázszámlát helyesbítették (−850 m³). Csak a helyes értéket számoltuk."
+   }
+  },
+  "E04": {
+   "keplet": "Nincs távhőszámla",
+   "forrasok": []
+  },
+  "E05": {
+   "keplet": "9 606,85 l gázolaj × 0,845 kg/l × 43,0 MJ/kg ÷ 3600",
+   "forrasok": [
+    {
+     "fajl": "szamlak/uzemanyag/2025-01_uzemanyagkartya_kivonat.pdf",
+     "oldal": 1,
+     "kiemeles": "Gázolaj",
+     "gazolaj_l": 793.9,
+     "benzin_l": 91.32
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-02_uzemanyagkartya_kivonat.pdf",
+     "oldal": 1,
+     "kiemeles": "Gázolaj",
+     "gazolaj_l": 785.56,
+     "benzin_l": 109.12
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-03_uzemanyagkartya_kivonat.pdf",
+     "oldal": 1,
+     "kiemeles": "Gázolaj",
+     "gazolaj_l": 831.37,
+     "benzin_l": 104.93
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-04_uzemanyagkartya_kivonat.pdf",
+     "oldal": 1,
+     "kiemeles": "Gázolaj",
+     "gazolaj_l": 921.43,
+     "benzin_l": 108.38
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-05_uzemanyagkartya_kivonat.pdf",
+     "oldal": 1,
+     "kiemeles": "Gázolaj",
+     "gazolaj_l": 869.46,
+     "benzin_l": 99.99
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-06_uzemanyagkartya_kivonat.pdf",
+     "oldal": 1,
+     "kiemeles": "Gázolaj",
+     "gazolaj_l": 809.2,
+     "benzin_l": 99.14
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-07_uzemanyagkartya_kivonat.pdf",
+     "oldal": 1,
+     "kiemeles": "Gázolaj",
+     "gazolaj_l": 872.5,
+     "benzin_l": 81.64
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-08_uzemanyagkartya_kivonat.pdf",
+     "oldal": 1,
+     "kiemeles": "Gázolaj",
+     "gazolaj_l": 589.06,
+     "benzin_l": 81.71
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-09_uzemanyagkartya_kivonat.pdf",
+     "oldal": 1,
+     "kiemeles": "Gázolaj",
+     "gazolaj_l": 862.86,
+     "benzin_l": 97.49
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-10_uzemanyagkartya_kivonat.pdf",
+     "oldal": 1,
+     "kiemeles": "Gázolaj",
+     "gazolaj_l": 796.18,
+     "benzin_l": 98.24
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-11_uzemanyagkartya_kivonat.pdf",
+     "oldal": 1,
+     "kiemeles": "Gázolaj",
+     "gazolaj_l": 790.01,
+     "benzin_l": 86.97
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-12_uzemanyagkartya_kivonat.pdf",
+     "oldal": 1,
+     "kiemeles": "Gázolaj",
+     "gazolaj_l": 685.32,
+     "benzin_l": 78.77
+    }
+   ]
+  },
+  "E06": {
+   "keplet": "1 137,70 l benzin × 0,745 kg/l × 43,2 MJ/kg ÷ 3600",
+   "forrasok": [
+    {
+     "fajl": "szamlak/uzemanyag/2025-01_uzemanyagkartya_kivonat.pdf",
+     "oldal": 1,
+     "kiemeles": "Gázolaj",
+     "gazolaj_l": 793.9,
+     "benzin_l": 91.32
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-02_uzemanyagkartya_kivonat.pdf",
+     "oldal": 1,
+     "kiemeles": "Gázolaj",
+     "gazolaj_l": 785.56,
+     "benzin_l": 109.12
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-03_uzemanyagkartya_kivonat.pdf",
+     "oldal": 1,
+     "kiemeles": "Gázolaj",
+     "gazolaj_l": 831.37,
+     "benzin_l": 104.93
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-04_uzemanyagkartya_kivonat.pdf",
+     "oldal": 1,
+     "kiemeles": "Gázolaj",
+     "gazolaj_l": 921.43,
+     "benzin_l": 108.38
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-05_uzemanyagkartya_kivonat.pdf",
+     "oldal": 1,
+     "kiemeles": "Gázolaj",
+     "gazolaj_l": 869.46,
+     "benzin_l": 99.99
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-06_uzemanyagkartya_kivonat.pdf",
+     "oldal": 1,
+     "kiemeles": "Gázolaj",
+     "gazolaj_l": 809.2,
+     "benzin_l": 99.14
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-07_uzemanyagkartya_kivonat.pdf",
+     "oldal": 1,
+     "kiemeles": "Gázolaj",
+     "gazolaj_l": 872.5,
+     "benzin_l": 81.64
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-08_uzemanyagkartya_kivonat.pdf",
+     "oldal": 1,
+     "kiemeles": "Gázolaj",
+     "gazolaj_l": 589.06,
+     "benzin_l": 81.71
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-09_uzemanyagkartya_kivonat.pdf",
+     "oldal": 1,
+     "kiemeles": "Gázolaj",
+     "gazolaj_l": 862.86,
+     "benzin_l": 97.49
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-10_uzemanyagkartya_kivonat.pdf",
+     "oldal": 1,
+     "kiemeles": "Gázolaj",
+     "gazolaj_l": 796.18,
+     "benzin_l": 98.24
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-11_uzemanyagkartya_kivonat.pdf",
+     "oldal": 1,
+     "kiemeles": "Gázolaj",
+     "gazolaj_l": 790.01,
+     "benzin_l": 86.97
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-12_uzemanyagkartya_kivonat.pdf",
+     "oldal": 1,
+     "kiemeles": "Gázolaj",
+     "gazolaj_l": 685.32,
+     "benzin_l": 78.77
+    }
+   ]
+  },
+  "E07": {
+   "keplet": "Nincs PB-gáz számla",
+   "forrasok": []
+  },
+  "E08": {
+   "keplet": "E01 + E02 + E03 + E04 + E05 + E06 + E07",
+   "forrasok": []
+  },
+  "E09": {
+   "keplet": "E02 (saját napelem) + zöldáram-tanúsítvány szerinti rész",
+   "forrasok": []
+  },
+  "E10": {
+   "keplet": "E08 − E09",
+   "forrasok": []
+  },
+  "E11": {
+   "keplet": "E09 ÷ E08 × 100",
+   "forrasok": []
+  },
+  "G01": {
+   "keplet": "Földgáz, gázolaj és benzin × emissziós tényező (verseny-konvenció)",
+   "forrasok": []
+  },
+  "G02": {
+   "keplet": "E01 × 0,230 tCO2e/MWh (hazai hálózati átlag)",
+   "forrasok": []
+  },
+  "G03": {
+   "keplet": "G01 + G02",
+   "forrasok": []
+  },
+  "G04": {
+   "keplet": "G03 ÷ 312,4 M Ft nettó árbevétel",
+   "forrasok": [
+    {
+     "fajl": "00_cegadatok.json",
+     "kiemeles": null
+    }
+   ]
+  },
+  "T01": {
+   "keplet": "Cégadatok: telephely összterülete",
+   "forrasok": [
+    {
+     "fajl": "00_cegadatok.json",
+     "kiemeles": null
+    }
+   ]
+  },
+  "T02": {
+   "keplet": "Cégadatok: beépített/burkolt terület",
+   "forrasok": [
+    {
+     "fajl": "00_cegadatok.json",
+     "kiemeles": null
+    }
+   ]
+  },
+  "T03": {
+   "keplet": "Cégvezető válasza",
+   "forrasok": [
+    {
+     "fajl": "Cégvezető válasza",
+     "valasz": "Belterületi ipari övezet, védett terület nincs a közelben."
+    }
+   ]
+  },
+  "V01": {
+   "keplet": "4 negyedéves vízszámla vízfogyasztása összesen",
+   "forrasok": [
+    {
+     "fajl": "szamlak/viz/2025-Q1_viz_csatorna_szamla.pdf",
+     "oldal": 1,
+     "kiemeles": "180 m³",
+     "ertek": "180 m³"
+    },
+    {
+     "fajl": "szamlak/viz/2025-Q2_viz_csatorna_szamla.pdf",
+     "oldal": 1,
+     "kiemeles": "175 m³",
+     "ertek": "175 m³"
+    },
+    {
+     "fajl": "szamlak/viz/2025-Q3_viz_csatorna_szamla.pdf",
+     "oldal": 1,
+     "kiemeles": "192 m³",
+     "ertek": "192 m³"
+    },
+    {
+     "fajl": "szamlak/viz/2025-Q4_viz_csatorna_szamla.pdf",
+     "oldal": 1,
+     "kiemeles": "186 m³",
+     "ertek": "186 m³"
+    }
+   ]
+  },
+  "H01": {
+   "keplet": "Összes átadott tétel tömege",
+   "forrasok": [
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx"
+    }
+   ]
+  },
+  "H02": {
+   "keplet": "Veszélyes (*-os EWC kód) tételek",
+   "forrasok": [
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx"
+    }
+   ]
+  },
+  "H03": {
+   "keplet": "H01 − H02",
+   "forrasok": []
+  },
+  "H04": {
+   "keplet": "R2–R11 kezelési kódú tételek",
+   "forrasok": [
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx"
+    }
+   ]
+  },
+  "H05": {
+   "keplet": "R1 kezelési kódú tételek",
+   "forrasok": [
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx"
+    }
+   ]
+  },
+  "H06": {
+   "keplet": "D kezelési kódú tételek",
+   "forrasok": [
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx"
+    }
+   ]
+  },
+  "H07": {
+   "keplet": "H04 ÷ H01 × 100",
+   "forrasok": []
+  },
+  "M01": {
+   "keplet": "Dec. 31-i állomány sorai",
+   "forrasok": [
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "lap": "Létszám"
+    }
+   ]
+  },
+  "M02": {
+   "keplet": "Nem = férfi",
+   "forrasok": [
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "lap": "Létszám"
+    }
+   ]
+  },
+  "M03": {
+   "keplet": "Nem = nő",
+   "forrasok": [
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "lap": "Létszám"
+    }
+   ]
+  },
+  "M04": {
+   "keplet": "M03 ÷ M01 × 100",
+   "forrasok": []
+  },
+  "M05": {
+   "keplet": "Szerződés = határozatlan",
+   "forrasok": [
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "lap": "Létszám"
+    }
+   ]
+  },
+  "M06": {
+   "keplet": "Szerződés = határozott",
+   "forrasok": [
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "lap": "Létszám"
+    }
+   ]
+  },
+  "M07": {
+   "keplet": "Munkaidő = teljes",
+   "forrasok": [
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "lap": "Létszám"
+    }
+   ]
+  },
+  "M08": {
+   "keplet": "Munkaidő = rész",
+   "forrasok": [
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "lap": "Létszám"
+    }
+   ]
+  },
+  "M09": {
+   "keplet": "Kilépés dátuma 2025-ben",
+   "forrasok": [
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "lap": "Létszám"
+    }
+   ]
+  },
+  "M10": {
+   "keplet": "M09 ÷ átlagos állomány × 100",
+   "forrasok": [
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "lap": "Létszám"
+    }
+   ]
+  },
+  "S03": {
+   "keplet": "Ledolgozott órák összesen",
+   "forrasok": [
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "lap": "Létszám"
+    }
+   ]
+  },
+  "J01": {
+   "keplet": "Minden alapbér ≥ 290 800 Ft",
+   "forrasok": [
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "lap": "Létszám"
+    }
+   ]
+  },
+  "J02": {
+   "keplet": "(férfi átlagbér − női átlagbér) ÷ férfi átlagbér × 100",
+   "forrasok": [
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "lap": "Létszám"
+    }
+   ]
+  },
+  "J03": {
+   "keplet": "Kollektív szerződés hatálya alá tartozók aránya",
+   "forrasok": [
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "lap": "Létszám"
+    }
+   ]
+  },
+  "J04": {
+   "keplet": "Férfiak képzési órái ÷ férfi létszám",
+   "forrasok": [
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "lap": "Létszám"
+    }
+   ]
+  },
+  "J05": {
+   "keplet": "Nők képzési órái ÷ női létszám",
+   "forrasok": [
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "lap": "Létszám"
+    }
+   ]
+  },
+  "J06": {
+   "keplet": "Összes képzési óra ÷ létszám",
+   "forrasok": [
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "lap": "Létszám"
+    }
+   ]
+  },
+  "S01": {
+   "keplet": "Munkabaleseti nyilvántartás sorai",
+   "forrasok": [
+    {
+     "fajl": "hr/munkabaleseti_nyilvantartas_2025.xlsx"
+    }
+   ]
+  },
+  "S02": {
+   "keplet": "Halálos kimenetelű sorok",
+   "forrasok": [
+    {
+     "fajl": "hr/munkabaleseti_nyilvantartas_2025.xlsx"
+    }
+   ]
+  },
+  "S04": {
+   "keplet": "S01 ÷ S03 × 1 000 000",
+   "forrasok": []
+  },
+  "C01": {
+   "keplet": "Cégvezető válasza",
+   "forrasok": [
+    {
+     "fajl": "Cégvezető válasza",
+     "valasz": "Nem, egyik sem (0 eset, 0 Ft)."
+    }
+   ]
+  },
+  "C02": {
+   "keplet": "Cégvezető válasza",
+   "forrasok": [
+    {
+     "fajl": "Cégvezető válasza",
+     "valasz": "Nem, egyik sem (0 eset, 0 Ft)."
+    }
+   ]
+  },
+  "P01": {
+   "keplet": "Cégvezető válasza",
+   "forrasok": [
+    {
+     "fajl": "Cégvezető válasza",
+     "valasz": "Nem."
+    }
+   ]
+  },
+  "P02": {
+   "keplet": "Cégvezető válasza",
+   "forrasok": [
+    {
+     "fajl": "Cégvezető válasza",
+     "valasz": "Nem. Egyéb tanúsítványok: IFS Food."
+    }
+   ]
+  },
+  "P03": {
+   "keplet": "Cégvezető válasza",
+   "forrasok": [
+    {
+     "fajl": "Cégvezető válasza",
+     "valasz": "Igen."
+    }
+   ]
+  },
+  "P04": {
+   "keplet": "Cégvezető válasza",
+   "forrasok": [
+    {
+     "fajl": "Cégvezető válasza",
+     "valasz": "Nem."
+    }
+   ]
+  },
+  "P05": {
+   "keplet": "Cégvezető válasza",
+   "forrasok": [
+    {
+     "fajl": "Cégvezető válasza",
+     "valasz": "Nem. (50 fő alatt nem kötelező.)"
+    }
+   ]
+  },
+  "P06": {
+   "keplet": "Cégvezető válasza",
+   "forrasok": [
+    {
+     "fajl": "Cégvezető válasza",
+     "valasz": "Nem."
+    }
+   ]
+  }
+ },
+ "kerdesek": [
+  {
+   "kulcs": "kornyezetvedelmi_szabalyzat",
+   "mezo": "P01",
+   "kerdes": "Van írásos környezetvédelmi szabályzatuk?",
+   "tipus": "igen_nem",
+   "valasz": false
+  },
+  {
+   "kulcs": "iso14001",
+   "mezo": "P02",
+   "kerdes": "Van ISO 14001 tanúsításuk?",
+   "tipus": "igen_nem",
+   "valasz": false
+  },
+  {
+   "kulcs": "munkavedelmi_szabalyzat",
+   "mezo": "P03",
+   "kerdes": "Van írásos munkavédelmi szabályzatuk?",
+   "tipus": "igen_nem",
+   "valasz": true
+  },
+  {
+   "kulcs": "etikai_kodex",
+   "mezo": "P04",
+   "kerdes": "Van etikai kódexük vagy korrupcióellenes szabályzatuk?",
+   "tipus": "igen_nem",
+   "valasz": false
+  },
+  {
+   "kulcs": "visszaeles_bejelentes",
+   "mezo": "P05",
+   "kerdes": "Működtetnek visszaélés-bejelentési rendszert?",
+   "tipus": "igen_nem",
+   "valasz": false
+  },
+  {
+   "kulcs": "beszallitoi_kodex",
+   "mezo": "P06",
+   "kerdes": "Van beszállítói magatartási kódexük?",
+   "tipus": "igen_nem",
+   "valasz": false
+  },
+  {
+   "kulcs": "vedett_terulet",
+   "mezo": "T03",
+   "kerdes": "A telephely 1 km-en belül van védett természeti területhez (pl. Natura 2000)?",
+   "tipus": "igen_nem",
+   "valasz": false
+  },
+  {
+   "kulcs": "korrupcio_eset",
+   "mezo": "C01",
+   "kerdes": "Volt korrupció vagy vesztegetés miatti elítélés az elmúlt években?",
+   "tipus": "szam",
+   "egyseg": "db",
+   "valasz": 0
+  },
+  {
+   "kulcs": "korrupcio_birsag",
+   "mezo": "C02",
+   "kerdes": "Mennyi korrupció miatti bírságot fizettek?",
+   "tipus": "szam",
+   "egyseg": "Ft",
+   "valasz": 0
+  },
+  {
+   "kulcs": "majus_villany",
+   "mezo": "E01",
+   "kerdes": "Hiányzik a májusi villanyszámla. Pótolhatjuk a júniusi számla nyitó mérőállásából?",
+   "tipus": "igen_nem",
+   "valasz": true,
+   "anomalia": "HIANYZO_SZAMLA"
+  }
+ ],
+ "fajlok": [
+  "00_cegadatok.json",
+  "flotta/flottalista_2025.xlsx",
+  "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+  "hr/munkabaleseti_nyilvantartas_2025.xlsx",
+  "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+  "szamlak/foldgaz/2025-01_foldgaz_szamla.pdf",
+  "szamlak/foldgaz/2025-02_foldgaz_szamla.pdf",
+  "szamlak/foldgaz/2025-03_foldgaz_HELYESBITO_szamla.pdf",
+  "szamlak/foldgaz/2025-03_foldgaz_szamla.pdf",
+  "szamlak/foldgaz/2025-04_foldgaz_szamla.pdf",
+  "szamlak/foldgaz/2025-05_foldgaz_szamla.pdf",
+  "szamlak/foldgaz/2025-06_foldgaz_szamla.pdf",
+  "szamlak/foldgaz/2025-07_foldgaz_szamla.pdf",
+  "szamlak/foldgaz/2025-08_foldgaz_szamla.pdf",
+  "szamlak/foldgaz/2025-09_foldgaz_szamla.pdf",
+  "szamlak/foldgaz/2025-10_foldgaz_szamla.pdf",
+  "szamlak/foldgaz/2025-11_foldgaz_szamla.pdf",
+  "szamlak/foldgaz/2025-12_foldgaz_szamla.pdf",
+  "szamlak/uzemanyag/2025-01_uzemanyagkartya_kivonat.pdf",
+  "szamlak/uzemanyag/2025-02_uzemanyagkartya_kivonat.pdf",
+  "szamlak/uzemanyag/2025-03_uzemanyagkartya_kivonat.pdf",
+  "szamlak/uzemanyag/2025-04_uzemanyagkartya_kivonat.pdf",
+  "szamlak/uzemanyag/2025-05_uzemanyagkartya_kivonat.pdf",
+  "szamlak/uzemanyag/2025-06_uzemanyagkartya_kivonat.pdf",
+  "szamlak/uzemanyag/2025-07_uzemanyagkartya_kivonat.pdf",
+  "szamlak/uzemanyag/2025-08_uzemanyagkartya_kivonat.pdf",
+  "szamlak/uzemanyag/2025-09_uzemanyagkartya_kivonat.pdf",
+  "szamlak/uzemanyag/2025-10_uzemanyagkartya_kivonat.pdf",
+  "szamlak/uzemanyag/2025-11_uzemanyagkartya_kivonat.pdf",
+  "szamlak/uzemanyag/2025-12_uzemanyagkartya_kivonat.pdf",
+  "szamlak/villamos_energia/2025-01_villamos_energia_szamla.pdf",
+  "szamlak/villamos_energia/2025-02_villamos_energia_szamla.pdf",
+  "szamlak/villamos_energia/2025-03_villamos_energia_szamla.pdf",
+  "szamlak/villamos_energia/2025-04_villamos_energia_szamla.pdf",
+  "szamlak/villamos_energia/2025-06_villamos_energia_szamla.pdf",
+  "szamlak/villamos_energia/2025-07_villamos_energia_szamla.pdf",
+  "szamlak/villamos_energia/2025-08_villamos_energia_szamla.pdf",
+  "szamlak/villamos_energia/2025-09_villamos_energia_szamla.pdf",
+  "szamlak/villamos_energia/2025-10_villamos_energia_szamla.pdf",
+  "szamlak/villamos_energia/2025-11_villamos_energia_szamla.pdf",
+  "szamlak/villamos_energia/2025-12_villamos_energia_szamla.pdf",
+  "szamlak/viz/2025-Q1_viz_csatorna_szamla.pdf",
+  "szamlak/viz/2025-Q2_viz_csatorna_szamla.pdf",
+  "szamlak/viz/2025-Q3_viz_csatorna_szamla.pdf",
+  "szamlak/viz/2025-Q4_viz_csatorna_szamla.pdf"
+ ],
+ "figyelmeztetesek": [],
+ "tetelek_szama": 268
+}

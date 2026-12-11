@@ -1,4 +1,4 @@
-# docker compose up --build  ->  http://localhost:8000 (felület + API, /docs)
+# docker compose up  ->  http://localhost:8000 (felület + API, /docs); más port: PORT=8010 docker compose up
 services:
   app:
     build: .
@@ -9,7 +9,7 @@ services:
     volumes:
       - feltoltesek:/data/feltoltesek
     ports:
-      - "127.0.0.1:8000:8000"
+      - "127.0.0.1:${PORT:-8000}:8000"
     extra_hosts:
       - "host.docker.internal:host-gateway"
     restart: unless-stopped

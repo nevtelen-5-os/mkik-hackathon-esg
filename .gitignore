@@ -15,3 +15,8 @@ feltoltesek/
 
 # rejtett cég csomagja (21:50) – nem kerül a tárolóba
 rejtett/
+
+# generált tesztcégek (make tesztcegek-general) – csak az ESETEK.md kerül a tárolóba
+tesztcegek/cegek/
+tesztcegek/referencia/
+tesztcegek/valaszok/

@@ -13,10 +13,10 @@ from typing import Optional
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, Response
 from fastapi.staticfiles import StaticFiles
 
-from .. import jelentes, kimenet, llm
+from .. import jelentes, jelentes_pdf, kimenet, llm
 from ..katalogus import anomalia_kodok, mezok
 from ..models import Beolvasas, Kimenet, Valaszok
 from ..pipeline import futtat
@@ -94,7 +94,11 @@ async def futtatas(fajlok: list[UploadFile] = File(...), valaszok: Optional[str]
         cel.parent.mkdir(parents=True, exist_ok=True)
         with cel.open("wb") as ki:
             shutil.copyfileobj(f.file, ki)
-    v = Valaszok.model_validate_json(valaszok) if valaszok else None
+    try:
+        v = Valaszok.model_validate_json(valaszok) if valaszok else None
+    except ValueError as e:
+        shutil.rmtree(mappa, ignore_errors=True)
+        raise HTTPException(422, f"Hibás válaszok JSON: {e}") from e
     _FUTASOK[fid] = futtat(_ceg_gyoker(mappa), v)
     return _valasz(fid)
 
@@ -124,6 +128,22 @@ def tetelek(fid: str) -> dict:
 def vsme(fid: str) -> dict:
     b, k = _lekér(fid)
     return {"vsme": jelentes.vsme_jelentes(k, b.cegadatok), "kerdoiv": jelentes.kerdoiv_valaszok(k)}
+
+
+@app.get("/api/futtatas/{fid}/jelentes.pdf")
+@app.get("/api/futtatas/{fid}/kimenet.pdf", include_in_schema=False)  # letoltesUrl(id, 'pdf') a frontendben
+def letolt_pdf(fid: str) -> Response:
+    """VSME B1–B11 + anomáliák + beszállítói kérdőív PDF-ben (fpdf2, böngésző nélkül)."""
+    b, k = _lekér(fid)
+    return Response(jelentes_pdf.pdf_jelentes(k, b.cegadatok, b.fajlok, b.figyelmeztetesek),
+                    media_type="application/pdf",
+                    headers={"Content-Disposition": f'attachment; filename="jelentes_{k.ceg}.pdf"'})
+
+
+@app.get("/api/futtatas/{fid}/jelentes.html")
+def jelentes_html(fid: str) -> HTMLResponse:
+    b, k = _lekér(fid)
+    return HTMLResponse(jelentes.html_jelentes(k, b.cegadatok, b.fajlok, b.figyelmeztetesek))
 
 
 @app.get("/api/futtatas/{fid}/kimenet.json")
