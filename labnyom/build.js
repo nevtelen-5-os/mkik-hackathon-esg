@@ -55,7 +55,7 @@ const data = [
 
 let html = read(P('src/index.html'));
 // A Kamara logója (assets/mkik-logo.png, az mkik.hu-ról) data URI-ként – a CSP csak data: képet enged
-const LOGO = 'data:image/svg+xml;base64,' + fs.readFileSync(P('assets/kamaraesg-logo.svg')).toString('base64');
+const LOGO = 'data:image/png;base64,' + fs.readFileSync(P('assets/mkik-logo.png')).toString('base64');
 // Kamara ESG arculat: Geist betű beágyazva (font-src data:), így minden gépen ugyanúgy néz ki
 const FONT = (f) => 'data:font/woff2;base64,' + fs.readFileSync(P('assets/' + f)).toString('base64');
 const FONTS = `@font-face{font-family:"Geist";src:url(${FONT('Geist-latin-hu.woff2')}) format("woff2");font-weight:100 900;font-display:swap}\n@font-face{font-family:"Geist Mono";src:url(${FONT('GeistMono-latin-hu.woff2')}) format("woff2");font-weight:100 900;font-display:swap}`;
