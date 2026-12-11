@@ -17,6 +17,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, Response
 
 from .. import jelentes, jelentes_pdf, kimenet, llm
+from ..bonusz.api import router as bonusz_router
 from ..katalogus import anomalia_kodok, mezok
 from ..models import Beolvasas, Kimenet, Valaszok
 from ..pipeline import futtat
@@ -30,6 +31,7 @@ app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http
 
 # futtatás-id -> (Beolvasas, Kimenet); egyfelhasználós, memóriában (újraindításkor a mappából újraszámolható)
 _FUTASOK: dict[str, tuple[Beolvasas, Kimenet]] = {}
+app.include_router(bonusz_router)  # bónusz: javaslatok, támogatások, évek összevetése
 
 
 def _biztonsagos_ut(nev: str) -> PurePosixPath:

@@ -1,0 +1,110 @@
+{
+  "_megjegyzes": "Kurált lista (esg/bonusz). Határidőt és összeget szándékosan nem tartalmaz; a pontos feltételek a forrás-URL-en ellenőrizendők. 'url_ellenorizve': az URL betöltött az adott napon.",
+  "tamogatasok": [
+    {
+      "id": "SZKP_MAX",
+      "nev": "Széchenyi Kártya Program MAX+ (beruházási, likviditási, lízing- és mikrohitel)",
+      "kiiro": "KAVOSZ Zrt. (alapítók: MKIK, VOSZ); ügyintézés a területi kereskedelmi és iparkamarákon keresztül",
+      "forras_url": "https://www.kavosz.hu",
+      "mire": "Kamattámogatott hitel beruházásra (pl. napelem, fűtéskorszerűsítés, járműcsere) és működésre",
+      "kinek": "mikro-, kis- és középvállalkozás",
+      "meret": ["mikro", "kis", "kozep"],
+      "cimkek": ["beruhazas", "flotta"],
+      "kamarai": true,
+      "allapot": "aktív program; zöld termékváltozat és aktuális feltételek ellenőrizendők",
+      "url_ellenorizve": "2026-12-11"
+    },
+    {
+      "id": "KEHOP_4_1_6",
+      "nev": "KEHOP Plusz-4.1.6-25 – Vállalkozások energiahatékonysági fejlesztéseit elősegítő hitelkonstrukció",
+      "kiiro": "MFB Magyar Fejlesztési Bank, MFB Pont Plusz hálózat",
+      "forras_url": "https://www.otpbank.hu/portal/hu/mfb-pont-plusz/kehop-plusz-4-1-6-25",
+      "mire": "Kedvezményes hitel energiahatékonysági fejlesztésre",
+      "kinek": "mikro-, kis- és középvállalkozás",
+      "meret": ["mikro", "kis", "kozep"],
+      "cimkek": ["energiahatekonysag"],
+      "kamarai": false,
+      "allapot": "ellenőrizendő (nyitva állás a forráson)",
+      "url_ellenorizve": "2026-12-11"
+    },
+    {
+      "id": "GINOP_1_4_3",
+      "nev": "GINOP Plusz-1.4.3-24 – KKV Technológia Plusz Hitelprogram",
+      "kiiro": "Gazdaságfejlesztési és Innovációs Operatív Program Plusz; MFB Pont Plusz",
+      "forras_url": "https://www.palyazat.gov.hu",
+      "mire": "Kedvezményes hitel technológiai korszerűsítésre, beleértve a megújuló energiát hasznosító energiahatékonysági beruházást",
+      "kinek": "mikro-, kis- és középvállalkozás",
+      "meret": ["mikro", "kis", "kozep"],
+      "cimkek": ["beruhazas", "megujulo"],
+      "kamarai": false,
+      "allapot": "ellenőrizendő (felhívás a palyazat.gov.hu Széchenyi Terv Plusz oldalán)",
+      "url_ellenorizve": "2026-12-11"
+    },
+    {
+      "id": "JEDLIK_KKV",
+      "nev": "Jedlik Ányos Energetikai Program – megújuló alapú energiatermelés és -tárolás vállalkozásoknak (2025/MA/KKV/01)",
+      "kiiro": "Nemzeti Energetikai Ügynökség (Modernizációs Alap)",
+      "forras_url": "https://www.pwc.com/hu/hu/sajtoszoba/2025/uj_megujulo_energiatermelest_es_tarolast_tamogato_palyazat.html",
+      "mire": "Vissza nem térítendő támogatás napelemes rendszerre és energiatárolóra",
+      "kinek": "vállalkozások, köztük KKV-k",
+      "meret": ["mikro", "kis", "kozep"],
+      "cimkek": ["megujulo"],
+      "kamarai": false,
+      "allapot": "ellenőrizendő (a 2025-ös kör állapota és új kör; forrás másodlagos)",
+      "url_ellenorizve": null
+    },
+    {
+      "id": "EKR",
+      "nev": "Energiahatékonysági Kötelezettségi Rendszer (EKR)",
+      "kiiro": "Magyar Energetikai és Közmű-szabályozási Hivatal (MEKH)",
+      "forras_url": "https://www.mekh.hu/energiahatekonysagi-kotelezettsegi-rendszer",
+      "mire": "Az energiamegtakarítás elszámolható és a kötelezett energiakereskedőknek értékesíthető; nem pályázat",
+      "kinek": "bármely vállalkozás, közvetve",
+      "meret": ["mikro", "kis", "kozep"],
+      "cimkek": ["energiahatekonysag"],
+      "kamarai": false,
+      "allapot": "működő rendszer; részletek ellenőrizendők",
+      "url_ellenorizve": null
+    },
+    {
+      "id": "MMK_ENERGETIKA",
+      "nev": "Ingyenes energetikai tanácsadás",
+      "kiiro": "Magyar Mérnöki Kamara",
+      "forras_url": "https://www.mmk.hu",
+      "mire": "Energetikai tanácsadás, megtakarítási lehetőségek felmérése",
+      "kinek": "vállalkozások",
+      "meret": ["mikro", "kis", "kozep"],
+      "cimkek": ["energia_tanacsadas"],
+      "kamarai": true,
+      "allapot": "ellenőrizendő",
+      "url_ellenorizve": null
+    },
+    {
+      "id": "MKIK_ESG",
+      "nev": "MKIK és területi kamarák ESG-felkészítése, ESG-eszköztár KKV-knak",
+      "kiiro": "Magyar Kereskedelmi és Iparkamara, területi kereskedelmi és iparkamarák (pl. BKIK, HBKIK)",
+      "forras_url": "https://mkik.hu",
+      "forras_url_2": "https://hbkik.hu/en/new-esg-toolkit-for-smes/",
+      "mire": "ESG-felkészítés, sablonok, szabályzatminták, tanácsadás",
+      "kinek": "KKV-k, kamarai tagok",
+      "meret": ["mikro", "kis", "kozep"],
+      "cimkek": ["szabalyzat", "tanacsadas", "munkavedelem", "korforgas", "energia_tanacsadas"],
+      "kamarai": true,
+      "allapot": "ellenőrizendő (aktuális kamarai szolgáltatás)",
+      "url_ellenorizve": null
+    },
+    {
+      "id": "EU_LIFE",
+      "nev": "LIFE program (környezetvédelem, körforgásos gazdaság, természetvédelem, tiszta energia)",
+      "kiiro": "Európai Bizottság – CINEA",
+      "forras_url": "https://cinea.ec.europa.eu/programmes/life_en",
+      "mire": "Környezetvédelmi, körforgásos és természetvédelmi projektek uniós támogatása (gyakran konzorciumban)",
+      "kinek": "vállalkozások, köztük KKV-k",
+      "meret": ["mikro", "kis", "kozep"],
+      "cimkek": ["korforgas", "biodiverzitas"],
+      "kamarai": false,
+      "allapot": "ellenőrizendő (aktuális felhívások a forráson)",
+      "url_ellenorizve": "2026-12-11"
+    }
+  ]
+}

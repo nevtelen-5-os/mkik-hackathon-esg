@@ -1,0 +1,157 @@
+{
+  "_megjegyzes": "Szabályalapú fejlesztési javaslatok (esg/bonusz). A küszöbök és a feltételezett arányok belső, módosítható paraméterek, nem jogszabályi értékek, kivéve ahol a 'forras' mást mond. Emissziós tényezők: emisszios_tenyezok_verseny_konvencio.json.",
+  "cegmeret": {
+    "forras": "Az Európai Bizottság 2003/361/EK ajánlása (KKV-definíció); 2004. évi XXXIV. törvény 3. §",
+    "eur_huf": 400,
+    "eur_huf_allapot": "feltételezett árfolyam, ellenőrizendő (MNB)",
+    "kategoriak": [
+      {"id": "mikro", "megnevezes": "mikrovállalkozás", "letszam_alatt": 10, "arbevetel_meur": 2, "merleg_meur": 2},
+      {"id": "kis", "megnevezes": "kisvállalkozás", "letszam_alatt": 50, "arbevetel_meur": 10, "merleg_meur": 10},
+      {"id": "kozep", "megnevezes": "középvállalkozás", "letszam_alatt": 250, "arbevetel_meur": 50, "merleg_meur": 43}
+    ]
+  },
+  "szarmaztatott": [
+    {"id": "villamos_arany", "megnevezes": "Hálózati villamos energia aránya a teljes energiában", "szamlalo": ["E01"], "nevezo": ["E08"], "szorzo": 100, "mertekegyseg": "%"},
+    {"id": "foldgaz_arany", "megnevezes": "Földgáz aránya a teljes energiában", "szamlalo": ["E03"], "nevezo": ["E08"], "szorzo": 100, "mertekegyseg": "%"},
+    {"id": "uzemanyag_arany", "megnevezes": "Üzemanyagok (gázolaj, benzin, LPG) aránya a teljes energiában", "szamlalo": ["E05", "E06", "E07"], "nevezo": ["E08"], "szorzo": 100, "mertekegyseg": "%"},
+    {"id": "napelem_fedezet", "megnevezes": "Saját napelemes villamos energia aránya a villamosenergia-felhasználásban", "szamlalo": ["E02"], "nevezo": ["E01", "E02"], "szorzo": 100, "mertekegyseg": "%"},
+    {"id": "artalmatlanitott_arany", "megnevezes": "Ártalmatlanított (D) hulladék aránya", "szamlalo": ["H06"], "nevezo": ["H01"], "szorzo": 100, "mertekegyseg": "%"}
+  ],
+  "szabalyok": [
+    {
+      "id": "NAPELEM",
+      "cim": "Tetőre szerelt napelemes rendszer",
+      "terulet": "Energia (B3)",
+      "feltetelek": [
+        {"mezo": "E02", "op": "==", "kuszob": 0},
+        {"mezo": "E01", "op": ">=", "kuszob": 20},
+        {"mezo": "villamos_arany", "op": ">=", "kuszob": 10}
+      ],
+      "hatas": {"tipus": "kivaltas", "alap": ["E01"], "alap_szorzo": 1000, "egyseg": "kWh/év", "arany": 0.3,
+                "tenyezo": "villamos_halozat", "ar": {"tipus": "villamos_energia", "egyseg": "kWh"},
+                "feltetelezes": "a hálózati vételezés 30%-át fedezi"},
+      "cimkek": ["megujulo", "beruhazas"]
+    },
+    {
+      "id": "NAPELEM_BOVITES",
+      "cim": "Meglévő napelemes rendszer bővítése",
+      "terulet": "Energia (B3)",
+      "feltetelek": [
+        {"mezo": "E02", "op": ">", "kuszob": 0},
+        {"mezo": "napelem_fedezet", "op": "<", "kuszob": 25},
+        {"mezo": "E01", "op": ">=", "kuszob": 50}
+      ],
+      "hatas": {"tipus": "kivaltas", "alap": ["E01"], "alap_szorzo": 1000, "egyseg": "kWh/év", "arany": 0.15,
+                "tenyezo": "villamos_halozat", "ar": {"tipus": "villamos_energia", "egyseg": "kWh"},
+                "feltetelezes": "a hálózati vételezés további 15%-át fedezi"},
+      "cimkek": ["megujulo", "beruhazas"]
+    },
+    {
+      "id": "ZOLDARAM",
+      "cim": "Származási garanciával igazolt megújuló villamos energia vásárlása",
+      "terulet": "Energia (B3)",
+      "feltetelek": [
+        {"mezo": "E11", "op": "<", "kuszob": 10},
+        {"mezo": "E01", "op": ">", "kuszob": 0}
+      ],
+      "hatas": {"tipus": "megujulo_arany", "feltetelezes": "a teljes hálózati villamos energia igazoltan megújuló; a helyalapú Scope 2 (G02) nem változik (modszertan.md)"},
+      "cimkek": []
+    },
+    {
+      "id": "HOTECHNIKA",
+      "cim": "Hővisszanyerés, fűtéskorszerűsítés, épületszigetelés",
+      "terulet": "Energia (B3)",
+      "feltetelek": [
+        {"mezo": "foldgaz_arany", "op": ">=", "kuszob": 25},
+        {"mezo": "E03", "op": ">=", "kuszob": 100}
+      ],
+      "hatas": {"tipus": "kivaltas", "alap": ["E03"], "alap_szorzo": 1000, "egyseg": "kWh/év", "arany": 0.15,
+                "tenyezo": "foldgaz", "ar": {"tipus": "foldgaz", "egyseg": "kWh"},
+                "feltetelezes": "15% földgáz-megtakarítás"},
+      "cimkek": ["energiahatekonysag", "beruhazas"]
+    },
+    {
+      "id": "FLOTTA",
+      "cim": "Flotta-üzemanyag csökkentése (telematika, vezetéstechnikai képzés, útvonaltervezés, járműcsere)",
+      "terulet": "Energia (B3)",
+      "feltetelek": [
+        {"mezo": "uzemanyag_arany", "op": ">=", "kuszob": 15},
+        {"mezo": "E05", "op": ">=", "kuszob": 50}
+      ],
+      "hatas": {"tipus": "uzemanyag", "uzemanyagok": [["E05", "gazolaj"], ["E06", "benzin"]], "arany": 0.05,
+                "egyseg": "l/év", "feltetelezes": "5% üzemanyag-megtakarítás"},
+      "cimkek": ["flotta", "energia_tanacsadas"]
+    },
+    {
+      "id": "ENERGIA_AUDIT",
+      "cim": "Energetikai audit / energetikai szakreferens",
+      "terulet": "Energia (B3)",
+      "feltetelek": [
+        {"mezo": "G04", "op": ">=", "kuszob": 0.4}
+      ],
+      "hatas": null,
+      "cimkek": ["energia_tanacsadas"]
+    },
+    {
+      "id": "HULLADEK_UJRAHASZNOSITAS",
+      "cim": "Szelektív gyűjtés bővítése, újrahasznosító átvevő",
+      "terulet": "Hulladék (B7)",
+      "feltetelek": [
+        {"mezo": "H01", "op": ">", "kuszob": 0},
+        {"mezo": "H07", "op": "<", "kuszob": 70}
+      ],
+      "hatas": {"tipus": "hulladek_cel", "cel_szazalek": 70, "feltetelezes": "70%-os újrahasznosítási arány elérése"},
+      "cimkek": ["korforgas"]
+    },
+    {
+      "id": "HULLADEK_ARTALMATLANITAS",
+      "cim": "Ártalmatlanításra (D) átadott hulladék csökkentése",
+      "terulet": "Hulladék (B7)",
+      "feltetelek": [
+        {"mezo": "H01", "op": ">", "kuszob": 0},
+        {"mezo": "artalmatlanitott_arany", "op": ">=", "kuszob": 20}
+      ],
+      "hatas": {"tipus": "arany_csokkentes", "alap": ["H06"], "arany": 0.5, "egyseg": "t/év", "feltetelezes": "a D-kódos mennyiség fele hasznosításra kerül"},
+      "cimkek": ["korforgas"]
+    },
+    {
+      "id": "VEDETT_TERULET",
+      "cim": "Biodiverzitás-kezelési terv a védett terület közelében",
+      "terulet": "Biodiverzitás (B5)",
+      "feltetelek": [{"mezo": "T03", "op": "==", "kuszob": true}],
+      "hatas": null,
+      "cimkek": ["biodiverzitas"]
+    },
+    {
+      "id": "MUNKABALESET",
+      "cim": "Munkavédelmi kockázatértékelés felülvizsgálata",
+      "terulet": "Munkaerő (B9)",
+      "feltetelek": [{"mezo": "S04", "op": ">=", "kuszob": 20}],
+      "hatas": null,
+      "cimkek": ["munkavedelem"]
+    },
+    {
+      "id": "BERSZAKADEK",
+      "cim": "Nemek közötti bérkülönbség elemzése",
+      "terulet": "Munkaerő (B10)",
+      "forras": "(EU) 2023/970 irányelv (bérátláthatóság), 9–10. cikk: 5%-os küszöb",
+      "feltetelek": [{"mezo": "J02", "op": ">=", "kuszob": 5}],
+      "hatas": null,
+      "cimkek": ["tanacsadas"]
+    },
+    {"id": "SZABALYZAT_P01", "cim": "Írásos környezetvédelmi szabályzat elkészítése", "terulet": "Szabályzatok (B2)",
+     "feltetelek": [{"mezo": "P01", "op": "==", "kuszob": false}], "hatas": {"tipus": "kerdoiv", "kerdes": "K01"}, "cimkek": ["szabalyzat"]},
+    {"id": "SZABALYZAT_P02", "cim": "Környezetirányítási rendszer (ISO 14001) bevezetése", "terulet": "Szabályzatok (B2)",
+     "feltetelek": [{"mezo": "P02", "op": "==", "kuszob": false}], "hatas": {"tipus": "kerdoiv", "kerdes": "K02"}, "cimkek": ["szabalyzat"]},
+    {"id": "SZABALYZAT_P03", "cim": "Írásos munkavédelmi szabályzat elkészítése", "terulet": "Szabályzatok (B2)",
+     "feltetelek": [{"mezo": "P03", "op": "==", "kuszob": false}], "hatas": {"tipus": "kerdoiv", "kerdes": "K16"}, "cimkek": ["szabalyzat", "munkavedelem"]},
+    {"id": "SZABALYZAT_P04", "cim": "Etikai kódex / korrupcióellenes szabályzat elkészítése", "terulet": "Szabályzatok (B2)",
+     "feltetelek": [{"mezo": "P04", "op": "==", "kuszob": false}], "hatas": {"tipus": "kerdoiv", "kerdes": "K19"}, "cimkek": ["szabalyzat"]},
+    {"id": "SZABALYZAT_P05", "cim": "Visszaélés-bejelentési rendszer kialakítása", "terulet": "Szabályzatok (B2)",
+     "forras": "2023. évi XXV. törvény (panaszok, közérdekű bejelentések, visszaélések bejelentése): 50 fő felett kötelező",
+     "feltetelek": [{"mezo": "P05", "op": "==", "kuszob": false}], "hatas": {"tipus": "kerdoiv", "kerdes": "K21"}, "cimkek": ["szabalyzat"]},
+    {"id": "SZABALYZAT_P06", "cim": "Beszállítói magatartási kódex elkészítése", "terulet": "Szabályzatok (B2)",
+     "feltetelek": [{"mezo": "P06", "op": "==", "kuszob": false}], "hatas": {"tipus": "kerdoiv", "kerdes": "K22"}, "cimkek": ["szabalyzat"]}
+  ],
+  "osszevetes_mezok": ["E01", "E02", "E03", "E04", "E05", "E06", "E07", "E08", "E11", "G01", "G02", "G03", "G04", "V01", "H01", "H02", "H04", "H07"]
+}
