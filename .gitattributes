@@ -1,0 +1,4 @@
+# Windows-on a .bat CRLF-fel, a shell-scriptek LF-fel kell (core.autocrlf mellett is)
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.sh text eol=lf
