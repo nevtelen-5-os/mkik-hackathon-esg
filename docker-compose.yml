@@ -6,6 +6,9 @@ services:
     env_file:
       - path: .env
         required: false
+    environment:
+      # .env localhost-os LLM-címe a konténerből a gazdagép Ollamáját éri el
+      LLM_LOCALHOST_CSERE: host.docker.internal
     volumes:
       - feltoltesek:/data/feltoltesek
     ports:

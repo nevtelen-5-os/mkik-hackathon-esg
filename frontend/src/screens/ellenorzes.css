@@ -45,6 +45,9 @@
 }
 .ell-lista .ell-kerdes + .ell-kerdes { border-top: 1px solid var(--line); }
 .ell-kerdes-szoveg { font-size: 16px; }
+.ell-kerdes-fej { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ell-ai { align-self: flex-start; font-size: 12px; line-height: 1.4; color: var(--text-2); background: var(--bg-sub);
+  border-radius: 6px; padding: 1px 7px; }
 .ell-kerdes-valasz { justify-self: end; }
 
 .ell-pipa {

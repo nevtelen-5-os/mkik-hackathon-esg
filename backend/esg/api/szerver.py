@@ -18,6 +18,7 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTex
 
 from .. import jelentes, jelentes_pdf, kimenet, llm
 from ..katalogus import anomalia_kodok, mezok
+from ..llm.api import router as llm_router
 from ..models import Beolvasas, Kimenet, Valaszok
 from ..pipeline import futtat
 
@@ -27,6 +28,7 @@ FRONTEND_DIST = Path(os.getenv("FRONTEND_DIST", Path(__file__).resolve().parents
 app = FastAPI(title="KKV ESG-jelentés asszisztens", version="0.1.0")
 app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
                    allow_methods=["*"], allow_headers=["*"])
+app.include_router(llm_router)  # /api/llm, /api/futtatas/{fid}/kerdesek (E)
 
 # futtatás-id -> (Beolvasas, Kimenet); egyfelhasználós, memóriában (újraindításkor a mappából újraszámolható)
 _FUTASOK: dict[str, tuple[Beolvasas, Kimenet]] = {}
