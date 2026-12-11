@@ -60,9 +60,7 @@ export default function App() {
             </button>
           ))}
         </nav>
-        <div className="privacy" title="A dokumentumok ezen a gépen maradnak. Nincs külső MI-szolgáltatás.">
-          <span className="dot" /><span className="label">Helyi</span>
-        </div>
+        <div className="topbar-ur" aria-hidden="true" />
       </header>
 
       <section className="hero">

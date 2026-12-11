@@ -98,13 +98,10 @@ export default function Ellenorzes({ eredmeny, mezok, valaszok, onJavit, onValas
           </div>
           <div className="ell-kartyak">
             {anomaliak.map((a) => (
-              <article key={a.kod} className="ell-kartya">
+              <article key={a.kod} className={`ell-kartya ell-kartya-${a.sulyossag === 'figyelem' ? 'piros' : 'sarga'}`}
+                aria-label={a.sulyossag === 'figyelem' ? 'Figyelem' : 'Tájékoztatás'}>
                 <div className="ell-kartya-test">
-                  <h3>
-                    <span className={`ell-pont ell-pont-${a.sulyossag === 'figyelem' ? 'warn' : 'info'}`}
-                      aria-label={a.sulyossag === 'figyelem' ? 'Figyelem' : 'Tájékoztatás'} />
-                    {a.cim}
-                  </h3>
+                  <h3>{a.cim}</h3>
                   <button type="button" className="btn ell-forras-gomb"
                     onClick={() => onForras(a.mezok[0], a.forras)}>
                     Számla

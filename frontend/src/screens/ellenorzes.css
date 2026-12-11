@@ -21,9 +21,12 @@
   display: flex; align-items: center; gap: 10px;
 }
 .ell-kartya p { margin: 6px 0 0 18px; color: var(--text-2); }
-.ell-pont { width: 8px; height: 8px; border-radius: 50%; flex: none; }
-.ell-pont-warn { background: var(--warn); }
-.ell-pont-info { background: var(--accent); }
+.ell-kartya-piros { background: #fdf1f1; }
+.ell-kartya-piros h3 { color: #a8201a; }
+.ell-kartya-sarga { background: #fdf6ea; }
+.ell-kartya-sarga h3 { color: #8a5300; }
+.ell-kartya-piros .ell-kartya-kerdes { border-top-color: #f3dcdb; }
+.ell-kartya-sarga .ell-kartya-kerdes { border-top-color: #f1e4cc; }
 
 .ell-chipek { list-style: none; margin: 14px 0 0 18px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .ell-chipek li {
@@ -32,7 +35,7 @@
 }
 /* .ell előtag: a .btn felülírásához */
 
-.ell .ell-forras-gomb { margin: 16px 0 0 18px; background: var(--bg); color: var(--accent); border: 1px solid var(--line); }
+.ell .ell-forras-gomb { margin: 14px 0 0 0; background: var(--bg); color: var(--accent); border: 1px solid var(--line); }
 .ell .ell-forras-gomb:hover { background: var(--accent-soft); }
 .ell-kartya-kerdes { border-top: 1px solid var(--line); margin: 0 22px; }
 .ell-kartya-kerdes .ell-kerdes { padding: 14px 0 16px; }

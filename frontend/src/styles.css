@@ -63,6 +63,7 @@ a { color: var(--accent); text-decoration: none; }
   border-bottom: 1px solid var(--line);
   height: 64px;
 }
+.brand, .topbar-ur { flex: 1 1 0; }
 .brand { display: flex; align-items: center; gap: 14px; font: 700 15px/1 var(--display); color: var(--brand); letter-spacing: .01em; }
 .brand img { height: 40px; width: auto; display: block; }
 .brand .sep { width: 1px; height: 26px; background: var(--line); }
