@@ -1,0 +1,48 @@
+/* Egységes tipográfia — utoljára töltődik, felülírja a képernyők saját méreteit.
+   Skála: 40 / 22 / 17 / 15 / 13 / 12. Egy betűcsalád (rendszer: SF / Segoe), nincs mono. */
+body { font-family: var(--font); font-size: 15px; line-height: 1.47; letter-spacing: -.005em; }
+h1, h2, h3 { font-family: var(--display); color: inherit; }
+
+/* Fejléc */
+.brand { font: 600 15px/1 var(--display); letter-spacing: -.01em; color: var(--text); }
+.step { font-size: 13px; font-weight: 500; }
+.hero .kicker { font-size: 12px; font-weight: 600; letter-spacing: .06em; opacity: .75; }
+.hero h1 { font: 700 40px/1.1 var(--display); letter-spacing: -.028em; }
+.facts span { font-size: 12px; font-weight: 500; opacity: .75; }
+.facts b { font-size: 20px; font-weight: 600; letter-spacing: -.01em; }
+
+/* Szakaszcímek */
+.ell-blokk-fej h2, .jl-szakasz h2 { font-size: 22px; line-height: 1.25; font-weight: 700; letter-spacing: -.02em; }
+.jl-szakasz-kod { font-family: var(--font); font-size: 12px; font-weight: 500; letter-spacing: 0; color: var(--text-3); }
+.fe-cim { font-size: 32px; font-weight: 700; letter-spacing: -.025em; }
+.fe-allapot { font-size: 28px; font-weight: 700; letter-spacing: -.022em; }
+
+/* Kártyák, sorok */
+.ell-kartya h3 { font-size: 17px; font-weight: 600; letter-spacing: -.012em; }
+.ell-kerdes-szoveg { font-size: 15px; }
+.jl-sor-cim { font-size: 15px; font-weight: 500; letter-spacing: -.008em; }
+.jl-id, .jl-keplet code, .fp-dok-nev { font-family: var(--font); font-size: 12px; font-weight: 500; color: var(--text-3); letter-spacing: 0; }
+.jl-sor-ertek > .num { font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
+
+/* Kulcsszámok */
+.jl-kulcs-elem dt { font-size: 13px; font-weight: 500; color: var(--text-2); }
+.jl-kulcs-szam { font: 700 40px/1 var(--display); letter-spacing: -.03em; }
+.jl-kulcs-egyseg { font-size: 15px; font-weight: 500; }
+
+/* Forrás panel */
+.fp-fej h2 { font-size: 15px; font-weight: 500; color: var(--text-2); letter-spacing: -.005em; }
+.fp-ertek { font: 700 36px/1.1 var(--display); letter-spacing: -.03em; }
+.fp-ertek span { font-size: 17px; font-weight: 500; letter-spacing: 0; color: var(--text-2); }
+.fp-keplet { font-size: 13px; }
+.fp-elem-nev { font-size: 12px; }
+.fp-elem-ertek { font-size: 14px; font-weight: 600; }
+
+@media (max-width: 720px) {
+  .hero h1 { font-size: 30px; }
+  .jl-kulcs-szam { font-size: 32px; }
+  .fe-cim { font-size: 26px; }
+}
+
+/* jelentés: a cím a hero-ban van, ne maradjon üres sáv */
+.jl-fej { padding: 0 0 32px; }
+.jl-kulcs { margin-top: 0 !important; border-top: 0 !important; }
