@@ -70,48 +70,50 @@ A PDF/HTML-jelentésben külön szakasz; az 54 mezős beadandó nem változik.
 
 ## LLM (opcionális)
 
-LLM nélkül is teljes értékű: kinyerés, számolás, anomáliák, jelentés és kimenet nem függ tőle. Az LLM számot nem számol és mezőt nem ír;
-két feladata van: a hiányzó adatokra vonatkozó kérdések megfogalmazása (tartalék: rögzített sablon) és kinyerési segítség
-(szövegből mezőjelölt, amelyet determinisztikus kód ellenőriz). Állapot: `GET /api/llm`, illetve `/api/allapot` → `llm`.
+LLM nélkül is teljes értékű: kinyerés, számolás, anomáliák, jelentés és kimenet nem függ tőle. Az LLM számot nem számol és mezőt nem ír.
+Két feladata van: a hiányzó adatokra vonatkozó cégvezetői kérdések megfogalmazása (`GET /api/futtatas/{id}/kerdesek`; tartalék: rögzített sablon)
+és kinyerési segítség (szövegből mezőjelölt, amelyet a kód csak szó szerinti egyezésnél fogad el).
+Állapot: `GET /api/llm`, illetve `/api/allapot` → `llm`; a felület fejlécében címke (`LLM: helyi · qwen2.5:7b-instruct`, `LLM: ki`, `LLM: nem EU – letiltva`).
 
-| Változó | Jelentés |
-|---|---|
-| `LLM_BASE_URL` | OpenAI-kompatibilis végpont; üres = LLM kikapcsolva |
-| `LLM_MODEL` | modellnév; helyi alap: `qwen2.5:7b-instruct` |
-| `LLM_API_KEY` | API-kulcs (Ollamához nem kell) |
-| `LLM_NEM_EU_ENGEDELY` | `0` (alap): nem-EU végpontot nem hív; `1`: kifejezett engedély, figyelmeztetéssel |
+| Változó | Alap | Jelentés |
+|---|---|---|
+| `LLM_BASE_URL` | nincs megadva: `http://localhost:11434/v1`; üres: kikapcsolva | OpenAI-kompatibilis `/v1` URL |
+| `LLM_MODEL` | helyi: `qwen2.5:7b-instruct`; Mistral: `mistral-small-latest` | modellnév |
+| `LLM_API_KEY` | – | API-kulcs (Ollamához nem kell) |
+| `LLM_NEM_EU_ENGEDELY` | `0` | `1`: nem-EU végpont kifejezett engedélyezése, figyelmeztetéssel |
+| `LLM_REGIO` | – | Azure OpenAI régiója, ha a hostból nem derül ki |
+| `LLM_LOCALHOST_CSERE` | compose: `host.docker.internal` | konténerben a `localhost` helyett ez a host |
 
-Dockerrel a `.env` fájlból olvassa (`cp .env.example .env`); Docker nélkül környezeti változóként kell megadni (`set -a; . ./.env; set +a; make run`).
+Dockerrel a `.env` fájlból olvassa (`cp .env.example .env`). Docker nélkül környezeti változóként (`set -a; . ./.env; set +a; make run`);
+ha nincs megadva, a helyi Ollamát keresi. Ha az Ollama nem fut, az állapot „nem elérhető”, és a program LLM nélkül fut tovább.
 
-Helyi modell (Ollama, az adat nem hagyja el a gépet; kb. 4,7 GB letöltés):
+Helyi modell (Ollama, az adat nem hagyja el a gépet; 4,7 GB letöltés):
 ```
 brew install ollama                                  # macOS
 curl -fsSL https://ollama.com/install.sh | sh        # Linux
 ollama serve &                                       # ha nem fut szolgáltatásként
 ollama pull qwen2.5:7b-instruct
 ```
-```
-LLM_BASE_URL=http://localhost:11434/v1               # Dockerből: http://host.docker.internal:11434/v1
-LLM_MODEL=qwen2.5:7b-instruct
-```
-EU-s felhő (Mistral AI, Franciaország):
+Docker + Linux: a konténer a gazdagép Ollamáját `OLLAMA_HOST=0.0.0.0 ollama serve` mellett éri el (macOS/Windows Docker Desktopon alapból).
+
+EU-s felhő (Mistral AI, Franciaország), `.env`:
 ```
 LLM_BASE_URL=https://api.mistral.ai/v1
 LLM_MODEL=mistral-small-latest
 LLM_API_KEY=<kulcs>
 ```
-Ha az Ollama nem fut, az állapot „nem elérhető”, és a program LLM nélkül fut tovább.
+További EU-s végpontok (Scaleway, OVHcloud, IONOS, Azure OpenAI EU-régióval): [docs/ADATVEDELEM.md](docs/ADATVEDELEM.md).
 
 ## Adatvédelem
 
-A feltöltött fájlok a gépen maradnak; a beolvasás (pdfplumber, openpyxl, Tesseract OCR), a számolás és a PDF-készítés helyben fut, külső hívás nélkül.
-A szerver csak a 127.0.0.1-en figyel. Egy futtatás adatai törölhetők (`DELETE /api/futtatas/{id}`, illetve a felületről).
-LLM csak helyi vagy EU-s végponttal hívható; nem-EU végpontot a program felismer, jelez és letilt, helyette helyi vagy EU-s alternatívát ajánl.
-Részletek: [docs/ADATVEDELEM.md](docs/ADATVEDELEM.md).
+Alapból semmi nem hagyja el a gépet: beolvasás (pdfplumber, openpyxl, Tesseract OCR), számolás és PDF-készítés helyben fut.
+A szerver csak a 127.0.0.1-en figyel. Feltöltések: `backend/feltoltesek/<id>/`, Dockerrel a `feltoltesek` kötet; törlés: `DELETE /api/futtatas/{id}` vagy a felületről, Dockerrel mind: `docker compose down -v`.
+Az LLM-végpontot a program host alapján osztályozza (`helyi` / `eu` / `nem_eu`); nem-EU végpontot nem hív, a naplóban és a felületen jelzi, és helyi vagy EU-s alternatívát ajánl.
+A kérdés-megfogalmazáshoz csak a kérdés szövege megy át, számla és tétel nem. Részletek: [docs/ADATVEDELEM.md](docs/ADATVEDELEM.md).
 
 ## Költség és erőforrás
 
-Alapbeállítással 0 Ft: nincs fizetős szolgáltatás és külső API-hívás. Mistral használatakor a tokenalapú díj a Mistral árlistája szerint.
+Alapbeállítással 0 Ft: nincs fizetős szolgáltatás és külső API-hívás (az LLM alapból a helyi Ollama). Mistral használatakor a tokenalapú díj a Mistral árlistája szerint.
 Mérés (Apple M, colima, arm64): image 537 MB a lemezen (132 MB letöltés, `docker images`); memória üresjáratban 64 MiB (`docker stats`), csúcs 128 MiB (01-es cég API-feldolgozása + mind a 40 PDF szövegkinyerése, cgroup `memory.peak`).
 PDF-jelentés (VSME B1–B11 + kérdőív + anomáliák, 01-es cég, 6 oldal, 50 KB): 0,5 s a konténerben.
 `make install` friss klónban 16 s, `make test` 9,5 s, `make ellenoriz` (3 mintacég) 1,1 s (Apple M, Python 3.15).
@@ -146,7 +148,7 @@ Docker compose build + füstteszt (felület, feltöltés, kimenet, `ellenorzo.py
                                               ▼
               kimenet.py  JSON/CSV (MKIK-ESG-2026)   jelentes.py / jelentes_pdf.py  VSME B1–B11 + kérdőív (HTML/PDF)
 
- llm/ (opcionális oldalág): helyi Ollama vagy EU-s végpont → kérdés-megfogalmazás, mezőjelölt; számot nem ír
+ llm/ (opcionális oldalág): helyi Ollama vagy EU-s végpont → kérdés-megfogalmazás, mezőjelölt; számot nem ír; nem-EU tiltva
 ```
 
 | Mappa / fájl | Tartalom | Szerep |
