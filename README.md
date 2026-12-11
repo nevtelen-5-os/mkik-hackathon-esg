@@ -6,18 +6,22 @@ A számolás determinisztikus Python; az adatok a gépen maradnak (OCR helyben, 
 
 ## Futtatás Dockerrel
 
+Kell: Docker (Compose v2).
+
 ```
-cp .env.example .env        # opcionális (LLM, HACKX_KOD)
 docker compose up --build
 ```
-Felület: http://localhost:8080 · API: http://localhost:8000/docs
+Felület és API: http://localhost:8000 (API-leírás: `/docs`, állapot: `/api/allapot`).
+Egy image: a frontend buildelve, Python 3.12 + Tesseract magyar nyelvvel; a port csak a 127.0.0.1-en figyel.
+Beállítás (opcionális): `cp .env.example .env` – LLM-végpont; üresen az LLM ki van kapcsolva.
+A feltöltött fájlok a `feltoltesek` kötetben vannak; törlés: `docker compose down -v`.
 
 ## Futtatás Docker nélkül
 
-Kell: Python 3.10+, Node 18+, OCR-hez Tesseract magyar nyelvvel (`brew install tesseract tesseract-lang` / `apt install tesseract-ocr tesseract-ocr-hun`).
+Kell: Python 3.10+, Node 18+, Tesseract magyar nyelvvel (`brew install tesseract tesseract-lang` / `apt install tesseract-ocr tesseract-ocr-hun`).
 
 ```
-make install      # .venv + Python csomagok + frontend build
+make install      # .venv + Python csomagok + frontend build (frontend/dist)
 make run          # http://127.0.0.1:8000 (felület + API)
 make dev          # fejlesztés: backend :8000 + vite :5173
 ```
@@ -30,6 +34,8 @@ cd backend
 python3 ../tools/osszevet.py kimenet.json <referencia.json>      # mezőnkénti egyezés, pontszám
 ```
 `make minta` – a 3 mintacég kimenete a `kimenet/` mappába · `make ellenoriz` – ellenorzo.py a referenciákkal · `make test` – pytest.
+`tools/pontok.sh` – pontszám-táblázat a 01–03-ra · `python3 tools/fusteszt.py` – füstteszt a futó szolgáltatás ellen (felület, feltöltés, kimenet, törlés).
+CI (`.github/workflows/ci.yml`): pytest, 01–03 + ellenorzo.py, frontend build, Docker build + füstteszt.
 
 ## Mappák és felelősök
 
