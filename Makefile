@@ -1,0 +1,34 @@
+# Docker nélküli útvonal. Kell: python3 (3.10+), node (18+); OCR-hez tesseract + magyar nyelvi csomag.
+PY := .venv/bin/python
+CSOMAG := csomag/MKIK_ESG_versenyzoi_csomag
+CEGEK := 01_Kovaszos_Kenyer_Kft 02_Precizfem_Kft 03_Tiszaut_Trans_Kft
+
+.PHONY: install run dev test minta ellenoriz clean
+
+install:
+	python3 -m venv .venv
+	$(PY) -m pip install -q -r backend/requirements.txt
+	cd frontend && npm ci --no-audit --no-fund && npm run build
+
+run:  ## egy port: http://127.0.0.1:8000 (API + buildelt frontend)
+	cd backend && ../$(PY) -m uvicorn esg.api:app --host 127.0.0.1 --port 8000
+
+dev:  ## backend :8000 (reload) + vite :5173
+	cd backend && ../$(PY) -m uvicorn esg.api:app --reload --port 8000 & \
+	cd frontend && npm run dev
+
+test:
+	cd backend && ../$(PY) -m pytest -q -s tests
+
+minta:  ## 01-03 -> kimenet/kimenet_0X.json + .csv
+	mkdir -p kimenet
+	for c in $(CEGEK); do n=$${c%%_*}; \
+	  (cd backend && ../$(PY) -m esg futtat ../$(CSOMAG)/mintacegek/$$c -o ../kimenet/kimenet_$$n.json \
+	    --csv ../kimenet/kimenet_$$n.csv --valaszok ../peldak/valaszok/$$n.json); done
+
+ellenoriz: minta
+	for c in $(CEGEK); do n=$${c%%_*}; \
+	  python3 -I $(CSOMAG)/kimeneti_formatum/ellenorzo.py kimenet/kimenet_$$n.json $(CSOMAG)/fejlesztesi_referencia/$${c}_referencia.json | head -2; done
+
+clean:
+	rm -rf kimenet feltoltesek frontend/dist
