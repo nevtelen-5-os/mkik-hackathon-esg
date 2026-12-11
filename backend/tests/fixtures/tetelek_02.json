@@ -1,0 +1,3214 @@
+[
+ {
+  "forras": {
+   "fajl": "szamlak/foldgaz/2025-01_foldgaz_szamla.pdf",
+   "oldal": 1,
+   "szoveg": "Elszámolt hőmennyiség 35 313 kWh"
+  },
+  "szamlaszam": "KMG-2025-0202001",
+  "idoszak_tol": "2025-01-01",
+  "idoszak_ig": "2025-01-31",
+  "osszeg_ft": 893419.0,
+  "tipus": "foldgaz",
+  "mennyiseg": 35313.0,
+  "egyseg": "kWh"
+ },
+ {
+  "forras": {
+   "fajl": "szamlak/foldgaz/2025-02_foldgaz_szamla.pdf",
+   "oldal": 1,
+   "szoveg": "Elszámolt hőmennyiség 31 296 kWh"
+  },
+  "szamlaszam": "KMG-2025-0202002",
+  "idoszak_tol": "2025-02-01",
+  "idoszak_ig": "2025-02-28",
+  "osszeg_ft": 791788.0,
+  "tipus": "foldgaz",
+  "mennyiseg": 31296.0,
+  "egyseg": "kWh"
+ },
+ {
+  "forras": {
+   "fajl": "szamlak/foldgaz/2025-03_foldgaz_szamla.pdf",
+   "oldal": 1,
+   "szoveg": "Elszámolt hőmennyiség 24 904 kWh"
+  },
+  "szamlaszam": "KMG-2025-0202003",
+  "idoszak_tol": "2025-03-01",
+  "idoszak_ig": "2025-03-31",
+  "osszeg_ft": 630072.0,
+  "tipus": "foldgaz",
+  "mennyiseg": 24904.0,
+  "egyseg": "kWh"
+ },
+ {
+  "forras": {
+   "fajl": "szamlak/foldgaz/2025-04_foldgaz_szamla.pdf",
+   "oldal": 1,
+   "szoveg": "Elszámolt hőmennyiség 18 578 kWh"
+  },
+  "szamlaszam": "KMG-2025-0202004",
+  "idoszak_tol": "2025-04-01",
+  "idoszak_ig": "2025-04-30",
+  "osszeg_ft": 470023.0,
+  "tipus": "foldgaz",
+  "mennyiseg": 18578.0,
+  "egyseg": "kWh"
+ },
+ {
+  "forras": {
+   "fajl": "szamlak/foldgaz/2025-05_foldgaz_szamla.pdf",
+   "oldal": 1,
+   "szoveg": "Elszámolt hőmennyiség 10 284 kWh"
+  },
+  "szamlaszam": "KMG-2025-0202005",
+  "idoszak_tol": "2025-05-01",
+  "idoszak_ig": "2025-05-31",
+  "osszeg_ft": 260186.0,
+  "tipus": "foldgaz",
+  "mennyiseg": 10284.0,
+  "egyseg": "kWh"
+ },
+ {
+  "forras": {
+   "fajl": "szamlak/foldgaz/2025-06_foldgaz_szamla.pdf",
+   "oldal": 1,
+   "szoveg": "Elszámolt hőmennyiség 6 764 kWh"
+  },
+  "szamlaszam": "KMG-2025-0202006",
+  "idoszak_tol": "2025-06-01",
+  "idoszak_ig": "2025-06-30",
+  "osszeg_ft": 171130.0,
+  "tipus": "foldgaz",
+  "mennyiseg": 6764.0,
+  "egyseg": "kWh"
+ },
+ {
+  "forras": {
+   "fajl": "szamlak/foldgaz/2025-07_foldgaz_szamla.pdf",
+   "oldal": 1,
+   "szoveg": "Elszámolt hőmennyiség 5 702 kWh"
+  },
+  "szamlaszam": "KMG-2025-0202007",
+  "idoszak_tol": "2025-07-01",
+  "idoszak_ig": "2025-07-31",
+  "osszeg_ft": 144261.0,
+  "tipus": "foldgaz",
+  "mennyiseg": 5702.0,
+  "egyseg": "kWh"
+ },
+ {
+  "forras": {
+   "fajl": "szamlak/foldgaz/2025-08_foldgaz_szamla.pdf",
+   "oldal": 1,
+   "szoveg": "Elszámolt hőmennyiség 5 806 kWh"
+  },
+  "szamlaszam": "KMG-2025-0202008",
+  "idoszak_tol": "2025-08-01",
+  "idoszak_ig": "2025-08-31",
+  "osszeg_ft": 146891.0,
+  "tipus": "foldgaz",
+  "mennyiseg": 5806.0,
+  "egyseg": "kWh"
+ },
+ {
+  "forras": {
+   "fajl": "szamlak/foldgaz/2025-09_foldgaz_szamla.pdf",
+   "oldal": 1,
+   "szoveg": "Elszámolt hőmennyiség 8 707 kWh"
+  },
+  "szamlaszam": "KMG-2025-0202009",
+  "idoszak_tol": "2025-09-01",
+  "idoszak_ig": "2025-09-30",
+  "osszeg_ft": 220287.0,
+  "tipus": "foldgaz",
+  "mennyiseg": 8707.0,
+  "egyseg": "kWh"
+ },
+ {
+  "forras": {
+   "fajl": "szamlak/foldgaz/2025-10_foldgaz_szamla.pdf",
+   "oldal": 1,
+   "szoveg": "Elszámolt hőmennyiség 16 725 kWh"
+  },
+  "szamlaszam": "KMG-2025-0202010",
+  "idoszak_tol": "2025-10-01",
+  "idoszak_ig": "2025-10-31",
+  "osszeg_ft": 423143.0,
+  "tipus": "foldgaz",
+  "mennyiseg": 16725.0,
+  "egyseg": "kWh"
+ },
+ {
+  "forras": {
+   "fajl": "szamlak/foldgaz/2025-11_foldgaz_szamla.pdf",
+   "oldal": 1,
+   "szoveg": "Elszámolt hőmennyiség 25 989 kWh"
+  },
+  "szamlaszam": "KMG-2025-0202011",
+  "idoszak_tol": "2025-11-01",
+  "idoszak_ig": "2025-11-30",
+  "osszeg_ft": 657522.0,
+  "tipus": "foldgaz",
+  "mennyiseg": 25989.0,
+  "egyseg": "kWh"
+ },
+ {
+  "forras": {
+   "fajl": "szamlak/foldgaz/2025-12_foldgaz_szamla.pdf",
+   "oldal": 1,
+   "szoveg": "Elszámolt hőmennyiség 32 642 kWh"
+  },
+  "szamlaszam": "KMG-2025-0202012",
+  "idoszak_tol": "2025-12-01",
+  "idoszak_ig": "2025-12-31",
+  "osszeg_ft": 825843.0,
+  "tipus": "foldgaz",
+  "mennyiseg": 32642.0,
+  "egyseg": "kWh"
+ },
+ {
+  "forras": {
+   "fajl": "szamlak/pb_gaz_targonca/2025-Q1_pb_gaz_palack_szamla.pdf",
+   "oldal": 1,
+   "szoveg": "palack 11,5 kg (töltetcsere) 23 db"
+  },
+  "szamlaszam": "PBM-2025-00501",
+  "idoszak_tol": "2025-01-01",
+  "idoszak_ig": "2025-03-31",
+  "osszeg_ft": 233050.0,
+  "tipus": "pb_gaz",
+  "alfajta": "palack",
+  "mennyiseg": 23.0,
+  "egyseg": "db",
+  "palack_kg": 11.5
+ },
+ {
+  "forras": {
+   "fajl": "szamlak/pb_gaz_targonca/2025-Q2_pb_gaz_palack_szamla.pdf",
+   "oldal": 1,
+   "szoveg": "palack 11,5 kg (töltetcsere) 23 db"
+  },
+  "szamlaszam": "PBM-2025-00502",
+  "idoszak_tol": "2025-04-01",
+  "idoszak_ig": "2025-06-30",
+  "osszeg_ft": 233050.0,
+  "tipus": "pb_gaz",
+  "alfajta": "palack",
+  "mennyiseg": 23.0,
+  "egyseg": "db",
+  "palack_kg": 11.5
+ },
+ {
+  "forras": {
+   "fajl": "szamlak/pb_gaz_targonca/2025-Q3_pb_gaz_palack_szamla.pdf",
+   "oldal": 1,
+   "szoveg": "palack 11,5 kg (töltetcsere) 17 db"
+  },
+  "szamlaszam": "PBM-2025-00503",
+  "idoszak_tol": "2025-07-01",
+  "idoszak_ig": "2025-09-30",
+  "osszeg_ft": 173950.0,
+  "tipus": "pb_gaz",
+  "alfajta": "palack",
+  "mennyiseg": 17.0,
+  "egyseg": "db",
+  "palack_kg": 11.5
+ },
+ {
+  "forras": {
+   "fajl": "szamlak/pb_gaz_targonca/2025-Q4_pb_gaz_palack_szamla.pdf",
+   "oldal": 1,
+   "szoveg": "palack 11,5 kg (töltetcsere) 20 db"
+  },
+  "szamlaszam": "PBM-2025-00504",
+  "idoszak_tol": "2025-10-01",
+  "idoszak_ig": "2025-12-31",
+  "osszeg_ft": 203500.0,
+  "tipus": "pb_gaz",
+  "alfajta": "palack",
+  "mennyiseg": 20.0,
+  "egyseg": "db",
+  "palack_kg": 11.5
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 45.62,
+  "egyseg": "l",
+  "datum": "2025-01-04",
+  "idoszak_tol": "2025-01-04",
+  "idoszak_ig": "2025-01-04",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 28582.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-01_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.01.04. M1 Tatabánya pihenő MNT-203 Gázolaj 45,62 l 626,52 28 582"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "nem_uzemanyag",
+  "termek": "Autómosó – prémium",
+  "mennyiseg": 1.0,
+  "egyseg": "db",
+  "datum": "2025-01-09",
+  "idoszak_tol": "2025-01-09",
+  "idoszak_ig": "2025-01-09",
+  "rendszam": "MNT-201",
+  "osszeg_ft": 4990.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-01_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.01.09. Győr, Fehérvári út MNT-201 Autómosó – prémium 1,00 db 4 990,00 4 990"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 32.03,
+  "egyseg": "l",
+  "datum": "2025-01-09",
+  "idoszak_tol": "2025-01-09",
+  "idoszak_ig": "2025-01-09",
+  "rendszam": "MNT-201",
+  "osszeg_ft": 19374.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-01_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.01.09. Hatvan, Rákóczi út MNT-201 Benzin 95 32,03 l 604,88 19 374"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "nem_uzemanyag",
+  "termek": "Téli ablakmosó folyadék",
+  "mennyiseg": 2.0,
+  "egyseg": "db",
+  "datum": "2025-01-10",
+  "idoszak_tol": "2025-01-10",
+  "idoszak_ig": "2025-01-10",
+  "rendszam": "MNT-201",
+  "osszeg_ft": 4780.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-01_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.01.10. Győr, Fehérvári út MNT-201 Téli ablakmosó folyadék 2,00 db 2 390,00 4 780"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 34.77,
+  "egyseg": "l",
+  "datum": "2025-01-11",
+  "idoszak_tol": "2025-01-11",
+  "idoszak_ig": "2025-01-11",
+  "rendszam": "MNT-201",
+  "osszeg_ft": 21293.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-01_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.01.11. Győr, Fehérvári út MNT-201 Benzin 95 34,77 l 612,40 21 293"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 43.88,
+  "egyseg": "l",
+  "datum": "2025-01-12",
+  "idoszak_tol": "2025-01-12",
+  "idoszak_ig": "2025-01-12",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 26357.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-01_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.01.12. Hatvan, Rákóczi út MNT-203 Gázolaj 43,88 l 600,66 26 357"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 59.92,
+  "egyseg": "l",
+  "datum": "2025-01-12",
+  "idoszak_tol": "2025-01-12",
+  "idoszak_ig": "2025-01-12",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 36521.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-01_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.01.12. Szolnok, Thököly út MNT-203 Gázolaj 59,92 l 609,49 36 521"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "nem_uzemanyag",
+  "termek": "Téli ablakmosó folyadék",
+  "mennyiseg": 2.0,
+  "egyseg": "db",
+  "datum": "2025-01-17",
+  "idoszak_tol": "2025-01-17",
+  "idoszak_ig": "2025-01-17",
+  "rendszam": "MNT-202",
+  "osszeg_ft": 4780.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-01_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.01.17. Cegléd, Pesti út MNT-202 Téli ablakmosó folyadék 2,00 db 2 390,00 4 780"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 40.11,
+  "egyseg": "l",
+  "datum": "2025-01-18",
+  "idoszak_tol": "2025-01-18",
+  "idoszak_ig": "2025-01-18",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 24325.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-01_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.01.18. Cegléd, Pesti út MNT-203 Gázolaj 40,11 l 606,46 24 325"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 37.72,
+  "egyseg": "l",
+  "datum": "2025-01-18",
+  "idoszak_tol": "2025-01-18",
+  "idoszak_ig": "2025-01-18",
+  "rendszam": "MNT-202",
+  "osszeg_ft": 22467.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-01_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.01.18. Győr, Fehérvári út MNT-202 Benzin 95 37,72 l 595,61 22 467"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "nem_uzemanyag",
+  "termek": "Autómosó – prémium",
+  "mennyiseg": 1.0,
+  "egyseg": "db",
+  "datum": "2025-01-18",
+  "idoszak_tol": "2025-01-18",
+  "idoszak_ig": "2025-01-18",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 4990.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-01_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.01.18. Székesfehérvár, Budai út MNT-203 Autómosó – prémium 1,00 db 4 990,00 4 990"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 33.73,
+  "egyseg": "l",
+  "datum": "2025-01-19",
+  "idoszak_tol": "2025-01-19",
+  "idoszak_ig": "2025-01-19",
+  "rendszam": "MNT-202",
+  "osszeg_ft": 19925.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-01_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.01.19. Kecskemét, Izsáki út MNT-202 Benzin 95 33,73 l 590,73 19 925"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "nem_uzemanyag",
+  "termek": "Téli ablakmosó folyadék",
+  "mennyiseg": 2.0,
+  "egyseg": "db",
+  "datum": "2025-01-26",
+  "idoszak_tol": "2025-01-26",
+  "idoszak_ig": "2025-01-26",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 4780.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-01_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.01.26. Hegyeshalom határ MNT-203 Téli ablakmosó folyadék 2,00 db 2 390,00 4 780"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 43.21,
+  "egyseg": "l",
+  "datum": "2025-01-28",
+  "idoszak_tol": "2025-01-28",
+  "idoszak_ig": "2025-01-28",
+  "rendszam": "MNT-201",
+  "osszeg_ft": 25863.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-01_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.01.28. Hatvan, Rákóczi út MNT-201 Benzin 95 43,21 l 598,55 25 863"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 45.67,
+  "egyseg": "l",
+  "datum": "2025-01-30",
+  "idoszak_tol": "2025-01-30",
+  "idoszak_ig": "2025-01-30",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 27970.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-01_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.01.30. Debrecen, Kishegyesi út MNT-203 Gázolaj 45,67 l 612,44 27 970"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 34.15,
+  "egyseg": "l",
+  "datum": "2025-01-30",
+  "idoszak_tol": "2025-01-30",
+  "idoszak_ig": "2025-01-30",
+  "rendszam": "MNT-202",
+  "osszeg_ft": 20186.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-01_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.01.30. Székesfehérvár, Budai út MNT-202 Benzin 95 34,15 l 591,09 20 186"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 42.46,
+  "egyseg": "l",
+  "datum": "2025-02-02",
+  "idoszak_tol": "2025-02-02",
+  "idoszak_ig": "2025-02-02",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 26714.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-02_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.02.02. Szolnok, Thököly út MNT-203 Gázolaj 42,46 l 629,15 26 714"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 47.68,
+  "egyseg": "l",
+  "datum": "2025-02-03",
+  "idoszak_tol": "2025-02-03",
+  "idoszak_ig": "2025-02-03",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 28346.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-02_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.02.03. Székesfehérvár, Budai út MNT-203 Gázolaj 47,68 l 594,50 28 346"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 44.45,
+  "egyseg": "l",
+  "datum": "2025-02-04",
+  "idoszak_tol": "2025-02-04",
+  "idoszak_ig": "2025-02-04",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 27260.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-02_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.02.04. Debrecen, Kishegyesi út MNT-203 Gázolaj 44,45 l 613,26 27 260"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 18.57,
+  "egyseg": "l",
+  "datum": "2025-02-19",
+  "idoszak_tol": "2025-02-19",
+  "idoszak_ig": "2025-02-19",
+  "rendszam": "MNT-201",
+  "osszeg_ft": 11432.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-02_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.02.19. M5 Kiskunfélegyháza P+K MNT-201 Benzin 95 18,57 l 615,63 11 432"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 40.09,
+  "egyseg": "l",
+  "datum": "2025-02-21",
+  "idoszak_tol": "2025-02-21",
+  "idoszak_ig": "2025-02-21",
+  "rendszam": "MNT-202",
+  "osszeg_ft": 23763.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-02_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.02.21. Szeged, Kossuth Lajos sgt. MNT-202 Benzin 95 40,09 l 592,75 23 763"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 48.0,
+  "egyseg": "l",
+  "datum": "2025-02-21",
+  "idoszak_tol": "2025-02-21",
+  "idoszak_ig": "2025-02-21",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 29095.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-02_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.02.21. Szolnok, Thököly út MNT-203 Gázolaj 48,00 l 606,15 29 095"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 40.11,
+  "egyseg": "l",
+  "datum": "2025-02-23",
+  "idoszak_tol": "2025-02-23",
+  "idoszak_ig": "2025-02-23",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 24451.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-02_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.02.23. M3 Füzesabony pihenő MNT-203 Gázolaj 40,11 l 609,59 24 451"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 30.63,
+  "egyseg": "l",
+  "datum": "2025-02-23",
+  "idoszak_tol": "2025-02-23",
+  "idoszak_ig": "2025-02-23",
+  "rendszam": "MNT-201",
+  "osszeg_ft": 17824.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-02_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.02.23. Szolnok, Thököly út MNT-201 Benzin 95 30,63 l 581,93 17 824"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 41.12,
+  "egyseg": "l",
+  "datum": "2025-02-27",
+  "idoszak_tol": "2025-02-27",
+  "idoszak_ig": "2025-02-27",
+  "rendszam": "MNT-202",
+  "osszeg_ft": 24750.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-02_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.02.27. Hegyeshalom határ MNT-202 Benzin 95 41,12 l 601,89 24 750"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 34.39,
+  "egyseg": "l",
+  "datum": "2025-02-27",
+  "idoszak_tol": "2025-02-27",
+  "idoszak_ig": "2025-02-27",
+  "rendszam": "MNT-201",
+  "osszeg_ft": 21085.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-02_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.02.27. Székesfehérvár, Budai út MNT-201 Benzin 95 34,39 l 613,11 21 085"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 35.29,
+  "egyseg": "l",
+  "datum": "2025-02-28",
+  "idoszak_tol": "2025-02-28",
+  "idoszak_ig": "2025-02-28",
+  "rendszam": "MNT-201",
+  "osszeg_ft": 21102.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-02_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.02.28. Szolnok, Thököly út MNT-201 Benzin 95 35,29 l 597,95 21 102"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 54.39,
+  "egyseg": "l",
+  "datum": "2025-03-01",
+  "idoszak_tol": "2025-03-01",
+  "idoszak_ig": "2025-03-01",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 33550.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-03_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.03.01. Debrecen, Kishegyesi út MNT-203 Gázolaj 54,39 l 616,85 33 550"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 48.83,
+  "egyseg": "l",
+  "datum": "2025-03-05",
+  "idoszak_tol": "2025-03-05",
+  "idoszak_ig": "2025-03-05",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 29601.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-03_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.03.05. M0 Gyál pihenő MNT-203 Gázolaj 48,83 l 606,21 29 601"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 31.48,
+  "egyseg": "l",
+  "datum": "2025-03-08",
+  "idoszak_tol": "2025-03-08",
+  "idoszak_ig": "2025-03-08",
+  "rendszam": "MNT-202",
+  "osszeg_ft": 18561.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-03_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.03.08. Szolnok, Thököly út MNT-202 Benzin 95 31,48 l 589,61 18 561"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 38.13,
+  "egyseg": "l",
+  "datum": "2025-03-13",
+  "idoszak_tol": "2025-03-13",
+  "idoszak_ig": "2025-03-13",
+  "rendszam": "MNT-201",
+  "osszeg_ft": 22279.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-03_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.03.13. M0 Gyál pihenő MNT-201 Benzin 95 38,13 l 584,28 22 279"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "nem_uzemanyag",
+  "termek": "Autómosó – prémium",
+  "mennyiseg": 1.0,
+  "egyseg": "db",
+  "datum": "2025-03-16",
+  "idoszak_tol": "2025-03-16",
+  "idoszak_ig": "2025-03-16",
+  "rendszam": "MNT-201",
+  "osszeg_ft": 4990.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-03_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.03.16. Hatvan, Rákóczi út MNT-201 Autómosó – prémium 1,00 db 4 990,00 4 990"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 37.01,
+  "egyseg": "l",
+  "datum": "2025-03-16",
+  "idoszak_tol": "2025-03-16",
+  "idoszak_ig": "2025-03-16",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 22011.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-03_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.03.16. Szeged, Kossuth Lajos sgt. MNT-203 Gázolaj 37,01 l 594,74 22 011"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 37.36,
+  "egyseg": "l",
+  "datum": "2025-03-16",
+  "idoszak_tol": "2025-03-16",
+  "idoszak_ig": "2025-03-16",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 23007.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-03_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.03.16. Székesfehérvár, Budai út MNT-203 Gázolaj 37,36 l 615,81 23 007"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 43.35,
+  "egyseg": "l",
+  "datum": "2025-03-17",
+  "idoszak_tol": "2025-03-17",
+  "idoszak_ig": "2025-03-17",
+  "rendszam": "MNT-201",
+  "osszeg_ft": 25205.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-03_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.03.17. Székesfehérvár, Budai út MNT-201 Benzin 95 43,35 l 581,43 25 205"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "nem_uzemanyag",
+  "termek": "Autómosó – prémium",
+  "mennyiseg": 1.0,
+  "egyseg": "db",
+  "datum": "2025-03-21",
+  "idoszak_tol": "2025-03-21",
+  "idoszak_ig": "2025-03-21",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 4990.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-03_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.03.21. Szolnok, Thököly út MNT-203 Autómosó – prémium 1,00 db 4 990,00 4 990"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 25.33,
+  "egyseg": "l",
+  "datum": "2025-03-22",
+  "idoszak_tol": "2025-03-22",
+  "idoszak_ig": "2025-03-22",
+  "rendszam": "MNT-202",
+  "osszeg_ft": 14836.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-03_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.03.22. M3 Füzesabony pihenő MNT-202 Benzin 95 25,33 l 585,72 14 836"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 40.51,
+  "egyseg": "l",
+  "datum": "2025-03-23",
+  "idoszak_tol": "2025-03-23",
+  "idoszak_ig": "2025-03-23",
+  "rendszam": "MNT-202",
+  "osszeg_ft": 24173.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-03_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.03.23. Cegléd, Pesti út MNT-202 Benzin 95 40,51 l 596,72 24 173"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 36.87,
+  "egyseg": "l",
+  "datum": "2025-03-27",
+  "idoszak_tol": "2025-03-27",
+  "idoszak_ig": "2025-03-27",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 21900.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-03_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.03.27. Szeged, Kossuth Lajos sgt. MNT-203 Gázolaj 36,87 l 593,97 21 900"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 59.65,
+  "egyseg": "l",
+  "datum": "2025-03-28",
+  "idoszak_tol": "2025-03-28",
+  "idoszak_ig": "2025-03-28",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 35922.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-03_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.03.28. Hatvan, Rákóczi út MNT-203 Gázolaj 59,65 l 602,21 35 922"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 33.8,
+  "egyseg": "l",
+  "datum": "2025-03-28",
+  "idoszak_tol": "2025-03-28",
+  "idoszak_ig": "2025-03-28",
+  "rendszam": "MNT-201",
+  "osszeg_ft": 19646.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-03_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.03.28. M3 Füzesabony pihenő MNT-201 Benzin 95 33,80 l 581,24 19 646"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 54.43,
+  "egyseg": "l",
+  "datum": "2025-04-01",
+  "idoszak_tol": "2025-04-01",
+  "idoszak_ig": "2025-04-01",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 34208.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-04_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.04.01. Szolnok, Thököly út MNT-203 Gázolaj 54,43 l 628,47 34 208"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 38.37,
+  "egyseg": "l",
+  "datum": "2025-04-03",
+  "idoszak_tol": "2025-04-03",
+  "idoszak_ig": "2025-04-03",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 23141.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-04_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.04.03. Székesfehérvár, Budai út MNT-203 Gázolaj 38,37 l 603,10 23 141"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 36.0,
+  "egyseg": "l",
+  "datum": "2025-04-05",
+  "idoszak_tol": "2025-04-05",
+  "idoszak_ig": "2025-04-05",
+  "rendszam": "MNT-202",
+  "osszeg_ft": 21128.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-04_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.04.05. Győr, Fehérvári út MNT-202 Benzin 95 36,00 l 586,90 21 128"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 27.64,
+  "egyseg": "l",
+  "datum": "2025-04-11",
+  "idoszak_tol": "2025-04-11",
+  "idoszak_ig": "2025-04-11",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 16992.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-04_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.04.11. Cegléd, Pesti út MNT-203 Gázolaj 27,64 l 614,75 16 992"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 29.6,
+  "egyseg": "l",
+  "datum": "2025-04-17",
+  "idoszak_tol": "2025-04-17",
+  "idoszak_ig": "2025-04-17",
+  "rendszam": "MNT-202",
+  "osszeg_ft": 17921.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-04_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.04.17. Debrecen, Kishegyesi út MNT-202 Benzin 95 29,60 l 605,43 17 921"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 31.46,
+  "egyseg": "l",
+  "datum": "2025-04-17",
+  "idoszak_tol": "2025-04-17",
+  "idoszak_ig": "2025-04-17",
+  "rendszam": "MNT-201",
+  "osszeg_ft": 18641.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-04_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.04.17. Székesfehérvár, Budai út MNT-201 Benzin 95 31,46 l 592,54 18 641"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 37.3,
+  "egyseg": "l",
+  "datum": "2025-04-17",
+  "idoszak_tol": "2025-04-17",
+  "idoszak_ig": "2025-04-17",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 22412.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-04_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.04.17. Székesfehérvár, Budai út MNT-203 Gázolaj 37,30 l 600,87 22 412"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 44.69,
+  "egyseg": "l",
+  "datum": "2025-04-20",
+  "idoszak_tol": "2025-04-20",
+  "idoszak_ig": "2025-04-20",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 27395.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-04_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.04.20. Kecskemét, Izsáki út MNT-203 Gázolaj 44,69 l 613,00 27 395"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 52.48,
+  "egyseg": "l",
+  "datum": "2025-04-26",
+  "idoszak_tol": "2025-04-26",
+  "idoszak_ig": "2025-04-26",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 32744.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-04_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.04.26. Hatvan, Rákóczi út MNT-203 Gázolaj 52,48 l 623,94 32 744"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 33.52,
+  "egyseg": "l",
+  "datum": "2025-04-28",
+  "idoszak_tol": "2025-04-28",
+  "idoszak_ig": "2025-04-28",
+  "rendszam": "MNT-201",
+  "osszeg_ft": 19760.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-04_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.04.28. Győr, Fehérvári út MNT-201 Benzin 95 33,52 l 589,50 19 760"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 34.3,
+  "egyseg": "l",
+  "datum": "2025-04-28",
+  "idoszak_tol": "2025-04-28",
+  "idoszak_ig": "2025-04-28",
+  "rendszam": "MNT-202",
+  "osszeg_ft": 19992.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-04_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.04.28. Hegyeshalom határ MNT-202 Benzin 95 34,30 l 582,84 19 992"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 41.45,
+  "egyseg": "l",
+  "datum": "2025-04-29",
+  "idoszak_tol": "2025-04-29",
+  "idoszak_ig": "2025-04-29",
+  "rendszam": "MNT-201",
+  "osszeg_ft": 24864.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-04_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.04.29. M3 Füzesabony pihenő MNT-201 Benzin 95 41,45 l 599,84 24 864"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "nem_uzemanyag",
+  "termek": "Autómosó – prémium",
+  "mennyiseg": 1.0,
+  "egyseg": "db",
+  "datum": "2025-04-30",
+  "idoszak_tol": "2025-04-30",
+  "idoszak_ig": "2025-04-30",
+  "rendszam": "MNT-202",
+  "osszeg_ft": 4990.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-04_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.04.30. Cegléd, Pesti út MNT-202 Autómosó – prémium 1,00 db 4 990,00 4 990"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 41.86,
+  "egyseg": "l",
+  "datum": "2025-05-05",
+  "idoszak_tol": "2025-05-05",
+  "idoszak_ig": "2025-05-05",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 25709.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-05_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.05.05. Szolnok, Thököly út MNT-203 Gázolaj 41,86 l 614,18 25 709"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "nem_uzemanyag",
+  "termek": "Autómosó – prémium",
+  "mennyiseg": 1.0,
+  "egyseg": "db",
+  "datum": "2025-05-06",
+  "idoszak_tol": "2025-05-06",
+  "idoszak_ig": "2025-05-06",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 4990.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-05_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.05.06. Győr, Fehérvári út MNT-203 Autómosó – prémium 1,00 db 4 990,00 4 990"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "nem_uzemanyag",
+  "termek": "Autómosó – prémium",
+  "mennyiseg": 1.0,
+  "egyseg": "db",
+  "datum": "2025-05-08",
+  "idoszak_tol": "2025-05-08",
+  "idoszak_ig": "2025-05-08",
+  "rendszam": "MNT-202",
+  "osszeg_ft": 4990.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-05_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.05.08. Győr, Fehérvári út MNT-202 Autómosó – prémium 1,00 db 4 990,00 4 990"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 47.14,
+  "egyseg": "l",
+  "datum": "2025-05-09",
+  "idoszak_tol": "2025-05-09",
+  "idoszak_ig": "2025-05-09",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 28924.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-05_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.05.09. Győr, Fehérvári út MNT-203 Gázolaj 47,14 l 613,57 28 924"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 32.78,
+  "egyseg": "l",
+  "datum": "2025-05-10",
+  "idoszak_tol": "2025-05-10",
+  "idoszak_ig": "2025-05-10",
+  "rendszam": "MNT-201",
+  "osszeg_ft": 19295.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-05_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.05.10. Kecskemét, Izsáki út MNT-201 Benzin 95 32,78 l 588,62 19 295"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 27.43,
+  "egyseg": "l",
+  "datum": "2025-05-11",
+  "idoszak_tol": "2025-05-11",
+  "idoszak_ig": "2025-05-11",
+  "rendszam": "MNT-202",
+  "osszeg_ft": 16013.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-05_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.05.11. Szolnok, Thököly út MNT-202 Benzin 95 27,43 l 583,76 16 013"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 35.01,
+  "egyseg": "l",
+  "datum": "2025-05-11",
+  "idoszak_tol": "2025-05-11",
+  "idoszak_ig": "2025-05-11",
+  "rendszam": "MNT-202",
+  "osszeg_ft": 20509.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-05_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.05.11. Székesfehérvár, Budai út MNT-202 Benzin 95 35,01 l 585,79 20 509"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 32.12,
+  "egyseg": "l",
+  "datum": "2025-05-13",
+  "idoszak_tol": "2025-05-13",
+  "idoszak_ig": "2025-05-13",
+  "rendszam": "MNT-202",
+  "osszeg_ft": 18793.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-05_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.05.13. M0 Gyál pihenő MNT-202 Benzin 95 32,12 l 585,07 18 793"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 49.35,
+  "egyseg": "l",
+  "datum": "2025-05-15",
+  "idoszak_tol": "2025-05-15",
+  "idoszak_ig": "2025-05-15",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 29762.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-05_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.05.15. Kecskemét, Izsáki út MNT-203 Gázolaj 49,35 l 603,08 29 762"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 32.8,
+  "egyseg": "l",
+  "datum": "2025-05-22",
+  "idoszak_tol": "2025-05-22",
+  "idoszak_ig": "2025-05-22",
+  "rendszam": "MNT-201",
+  "osszeg_ft": 19881.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-05_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.05.22. Hegyeshalom határ MNT-201 Benzin 95 32,80 l 606,14 19 881"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 43.23,
+  "egyseg": "l",
+  "datum": "2025-05-26",
+  "idoszak_tol": "2025-05-26",
+  "idoszak_ig": "2025-05-26",
+  "rendszam": "MNT-201",
+  "osszeg_ft": 26088.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-05_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.05.26. Győr, Fehérvári út MNT-201 Benzin 95 43,23 l 603,46 26 088"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 38.23,
+  "egyseg": "l",
+  "datum": "2025-05-27",
+  "idoszak_tol": "2025-05-27",
+  "idoszak_ig": "2025-05-27",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 23750.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-05_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.05.27. Debrecen, Kishegyesi út MNT-203 Gázolaj 38,23 l 621,24 23 750"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "nem_uzemanyag",
+  "termek": "Autómosó – prémium",
+  "mennyiseg": 1.0,
+  "egyseg": "db",
+  "datum": "2025-05-30",
+  "idoszak_tol": "2025-05-30",
+  "idoszak_ig": "2025-05-30",
+  "rendszam": "MNT-201",
+  "osszeg_ft": 4990.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-05_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.05.30. M0 Gyál pihenő MNT-201 Autómosó – prémium 1,00 db 4 990,00 4 990"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 50.91,
+  "egyseg": "l",
+  "datum": "2025-05-30",
+  "idoszak_tol": "2025-05-30",
+  "idoszak_ig": "2025-05-30",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 31911.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-05_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.05.30. M0 Gyál pihenő MNT-203 Gázolaj 50,91 l 626,82 31 911"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "nem_uzemanyag",
+  "termek": "Autómosó – prémium",
+  "mennyiseg": 1.0,
+  "egyseg": "db",
+  "datum": "2025-06-05",
+  "idoszak_tol": "2025-06-05",
+  "idoszak_ig": "2025-06-05",
+  "rendszam": "MNT-202",
+  "osszeg_ft": 4990.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-06_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.06.05. Kecskemét, Izsáki út MNT-202 Autómosó – prémium 1,00 db 4 990,00 4 990"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 39.15,
+  "egyseg": "l",
+  "datum": "2025-06-07",
+  "idoszak_tol": "2025-06-07",
+  "idoszak_ig": "2025-06-07",
+  "rendszam": "MNT-201",
+  "osszeg_ft": 22895.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-06_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.06.07. Cegléd, Pesti út MNT-201 Benzin 95 39,15 l 584,80 22 895"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 50.07,
+  "egyseg": "l",
+  "datum": "2025-06-07",
+  "idoszak_tol": "2025-06-07",
+  "idoszak_ig": "2025-06-07",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 30344.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-06_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.06.07. Hegyeshalom határ MNT-203 Gázolaj 50,07 l 606,03 30 344"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 44.37,
+  "egyseg": "l",
+  "datum": "2025-06-08",
+  "idoszak_tol": "2025-06-08",
+  "idoszak_ig": "2025-06-08",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 27203.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-06_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.06.08. Hatvan, Rákóczi út MNT-203 Gázolaj 44,37 l 613,10 27 203"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 55.75,
+  "egyseg": "l",
+  "datum": "2025-06-09",
+  "idoszak_tol": "2025-06-09",
+  "idoszak_ig": "2025-06-09",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 34874.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-06_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.06.09. Hegyeshalom határ MNT-203 Gázolaj 55,75 l 625,54 34 874"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 33.59,
+  "egyseg": "l",
+  "datum": "2025-06-13",
+  "idoszak_tol": "2025-06-13",
+  "idoszak_ig": "2025-06-13",
+  "rendszam": "MNT-201",
+  "osszeg_ft": 20037.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-06_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.06.13. Hatvan, Rákóczi út MNT-201 Benzin 95 33,59 l 596,53 20 037"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 45.55,
+  "egyseg": "l",
+  "datum": "2025-06-18",
+  "idoszak_tol": "2025-06-18",
+  "idoszak_ig": "2025-06-18",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 27333.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-06_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.06.18. Szeged, Kossuth Lajos sgt. MNT-203 Gázolaj 45,55 l 600,06 27 333"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 28.43,
+  "egyseg": "l",
+  "datum": "2025-06-19",
+  "idoszak_tol": "2025-06-19",
+  "idoszak_ig": "2025-06-19",
+  "rendszam": "MNT-202",
+  "osszeg_ft": 17298.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-06_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.06.19. M1 Tatabánya pihenő MNT-202 Benzin 95 28,43 l 608,45 17 298"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 30.76,
+  "egyseg": "l",
+  "datum": "2025-06-23",
+  "idoszak_tol": "2025-06-23",
+  "idoszak_ig": "2025-06-23",
+  "rendszam": "MNT-202",
+  "osszeg_ft": 18876.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-06_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.06.23. Kecskemét, Izsáki út MNT-202 Benzin 95 30,76 l 613,65 18 876"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 39.88,
+  "egyseg": "l",
+  "datum": "2025-06-26",
+  "idoszak_tol": "2025-06-26",
+  "idoszak_ig": "2025-06-26",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 24462.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-06_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.06.26. M5 Kiskunfélegyháza P+K MNT-203 Gázolaj 39,88 l 613,38 24 462"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 29.08,
+  "egyseg": "l",
+  "datum": "2025-06-27",
+  "idoszak_tol": "2025-06-27",
+  "idoszak_ig": "2025-06-27",
+  "rendszam": "MNT-202",
+  "osszeg_ft": 17655.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-06_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.06.27. M1 Tatabánya pihenő MNT-202 Benzin 95 29,08 l 607,10 17 655"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 39.01,
+  "egyseg": "l",
+  "datum": "2025-06-29",
+  "idoszak_tol": "2025-06-29",
+  "idoszak_ig": "2025-06-29",
+  "rendszam": "MNT-201",
+  "osszeg_ft": 23235.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-06_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.06.29. M1 Tatabánya pihenő MNT-201 Benzin 95 39,01 l 595,63 23 235"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 45.74,
+  "egyseg": "l",
+  "datum": "2025-06-30",
+  "idoszak_tol": "2025-06-30",
+  "idoszak_ig": "2025-06-30",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 28088.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-06_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.06.30. M1 Tatabánya pihenő MNT-203 Gázolaj 45,74 l 614,07 28 088"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 39.85,
+  "egyseg": "l",
+  "datum": "2025-07-04",
+  "idoszak_tol": "2025-07-04",
+  "idoszak_ig": "2025-07-04",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 24199.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-07_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.07.04. M5 Kiskunfélegyháza P+K MNT-203 Gázolaj 39,85 l 607,26 24 199"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "nem_uzemanyag",
+  "termek": "Autómosó – prémium",
+  "mennyiseg": 1.0,
+  "egyseg": "db",
+  "datum": "2025-07-05",
+  "idoszak_tol": "2025-07-05",
+  "idoszak_ig": "2025-07-05",
+  "rendszam": "MNT-201",
+  "osszeg_ft": 4990.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-07_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.07.05. Szeged, Kossuth Lajos sgt. MNT-201 Autómosó – prémium 1,00 db 4 990,00 4 990"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 36.3,
+  "egyseg": "l",
+  "datum": "2025-07-06",
+  "idoszak_tol": "2025-07-06",
+  "idoszak_ig": "2025-07-06",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 22876.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-07_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.07.06. M1 Tatabánya pihenő MNT-203 Gázolaj 36,30 l 630,20 22 876"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "nem_uzemanyag",
+  "termek": "Autómosó – prémium",
+  "mennyiseg": 1.0,
+  "egyseg": "db",
+  "datum": "2025-07-06",
+  "idoszak_tol": "2025-07-06",
+  "idoszak_ig": "2025-07-06",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 4990.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-07_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.07.06. Szeged, Kossuth Lajos sgt. MNT-203 Autómosó – prémium 1,00 db 4 990,00 4 990"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 47.43,
+  "egyseg": "l",
+  "datum": "2025-07-06",
+  "idoszak_tol": "2025-07-06",
+  "idoszak_ig": "2025-07-06",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 28303.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-07_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.07.06. Szeged, Kossuth Lajos sgt. MNT-203 Gázolaj 47,43 l 596,73 28 303"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 37.83,
+  "egyseg": "l",
+  "datum": "2025-07-08",
+  "idoszak_tol": "2025-07-08",
+  "idoszak_ig": "2025-07-08",
+  "rendszam": "MNT-201",
+  "osszeg_ft": 22696.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-07_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.07.08. M3 Füzesabony pihenő MNT-201 Benzin 95 37,83 l 599,93 22 696"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 48.03,
+  "egyseg": "l",
+  "datum": "2025-07-09",
+  "idoszak_tol": "2025-07-09",
+  "idoszak_ig": "2025-07-09",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 29296.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-07_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.07.09. Hatvan, Rákóczi út MNT-203 Gázolaj 48,03 l 609,96 29 296"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 25.88,
+  "egyseg": "l",
+  "datum": "2025-07-13",
+  "idoszak_tol": "2025-07-13",
+  "idoszak_ig": "2025-07-13",
+  "rendszam": "MNT-202",
+  "osszeg_ft": 15107.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-07_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.07.13. Székesfehérvár, Budai út MNT-202 Benzin 95 25,88 l 583,73 15 107"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 44.05,
+  "egyseg": "l",
+  "datum": "2025-07-16",
+  "idoszak_tol": "2025-07-16",
+  "idoszak_ig": "2025-07-16",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 26972.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-07_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.07.16. Székesfehérvár, Budai út MNT-203 Gázolaj 44,05 l 612,30 26 972"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 36.91,
+  "egyseg": "l",
+  "datum": "2025-07-17",
+  "idoszak_tol": "2025-07-17",
+  "idoszak_ig": "2025-07-17",
+  "rendszam": "MNT-202",
+  "osszeg_ft": 22273.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-07_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.07.17. M5 Kiskunfélegyháza P+K MNT-202 Benzin 95 36,91 l 603,43 22 273"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 44.63,
+  "egyseg": "l",
+  "datum": "2025-07-19",
+  "idoszak_tol": "2025-07-19",
+  "idoszak_ig": "2025-07-19",
+  "rendszam": "MNT-201",
+  "osszeg_ft": 26253.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-07_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.07.19. Szeged, Kossuth Lajos sgt. MNT-201 Benzin 95 44,63 l 588,23 26 253"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 46.82,
+  "egyseg": "l",
+  "datum": "2025-07-23",
+  "idoszak_tol": "2025-07-23",
+  "idoszak_ig": "2025-07-23",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 28787.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-07_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.07.23. Hegyeshalom határ MNT-203 Gázolaj 46,82 l 614,85 28 787"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 28.96,
+  "egyseg": "l",
+  "datum": "2025-07-26",
+  "idoszak_tol": "2025-07-26",
+  "idoszak_ig": "2025-07-26",
+  "rendszam": "MNT-202",
+  "osszeg_ft": 17327.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-07_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.07.26. Hatvan, Rákóczi út MNT-202 Benzin 95 28,96 l 598,32 17 327"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 33.38,
+  "egyseg": "l",
+  "datum": "2025-07-26",
+  "idoszak_tol": "2025-07-26",
+  "idoszak_ig": "2025-07-26",
+  "rendszam": "MNT-201",
+  "osszeg_ft": 19809.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-07_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.07.26. Hegyeshalom határ MNT-201 Benzin 95 33,38 l 593,43 19 809"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 27.91,
+  "egyseg": "l",
+  "datum": "2025-08-04",
+  "idoszak_tol": "2025-08-04",
+  "idoszak_ig": "2025-08-04",
+  "rendszam": "MNT-201",
+  "osszeg_ft": 16259.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-08_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.08.04. M0 Gyál pihenő MNT-201 Benzin 95 27,91 l 582,57 16 259"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 48.91,
+  "egyseg": "l",
+  "datum": "2025-08-06",
+  "idoszak_tol": "2025-08-06",
+  "idoszak_ig": "2025-08-06",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 30746.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-08_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.08.06. M1 Tatabánya pihenő MNT-203 Gázolaj 48,91 l 628,63 30 746"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 45.33,
+  "egyseg": "l",
+  "datum": "2025-08-10",
+  "idoszak_tol": "2025-08-10",
+  "idoszak_ig": "2025-08-10",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 27930.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-08_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.08.10. Szolnok, Thököly út MNT-203 Gázolaj 45,33 l 616,15 27 930"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 34.96,
+  "egyseg": "l",
+  "datum": "2025-08-11",
+  "idoszak_tol": "2025-08-11",
+  "idoszak_ig": "2025-08-11",
+  "rendszam": "MNT-202",
+  "osszeg_ft": 20920.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-08_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.08.11. Cegléd, Pesti út MNT-202 Benzin 95 34,96 l 598,41 20 920"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 24.82,
+  "egyseg": "l",
+  "datum": "2025-08-14",
+  "idoszak_tol": "2025-08-14",
+  "idoszak_ig": "2025-08-14",
+  "rendszam": "MNT-201",
+  "osszeg_ft": 15049.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-08_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.08.14. Hegyeshalom határ MNT-201 Benzin 95 24,82 l 606,34 15 049"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 58.07,
+  "egyseg": "l",
+  "datum": "2025-08-15",
+  "idoszak_tol": "2025-08-15",
+  "idoszak_ig": "2025-08-15",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 35293.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-08_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.08.15. Hatvan, Rákóczi út MNT-203 Gázolaj 58,07 l 607,77 35 293"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 41.87,
+  "egyseg": "l",
+  "datum": "2025-08-18",
+  "idoszak_tol": "2025-08-18",
+  "idoszak_ig": "2025-08-18",
+  "rendszam": "MNT-201",
+  "osszeg_ft": 25228.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-08_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.08.18. Cegléd, Pesti út MNT-201 Benzin 95 41,87 l 602,53 25 228"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 37.25,
+  "egyseg": "l",
+  "datum": "2025-08-20",
+  "idoszak_tol": "2025-08-20",
+  "idoszak_ig": "2025-08-20",
+  "rendszam": "MNT-202",
+  "osszeg_ft": 21973.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-08_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.08.20. Győr, Fehérvári út MNT-202 Benzin 95 37,25 l 589,87 21 973"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 37.77,
+  "egyseg": "l",
+  "datum": "2025-08-20",
+  "idoszak_tol": "2025-08-20",
+  "idoszak_ig": "2025-08-20",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 23607.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-08_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.08.20. Kecskemét, Izsáki út MNT-203 Gázolaj 37,77 l 625,03 23 607"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "nem_uzemanyag",
+  "termek": "Autómosó – prémium",
+  "mennyiseg": 1.0,
+  "egyseg": "db",
+  "datum": "2025-08-26",
+  "idoszak_tol": "2025-08-26",
+  "idoszak_ig": "2025-08-26",
+  "rendszam": "MNT-201",
+  "osszeg_ft": 4990.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-08_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.08.26. Cegléd, Pesti út MNT-201 Autómosó – prémium 1,00 db 4 990,00 4 990"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "nem_uzemanyag",
+  "termek": "Autómosó – prémium",
+  "mennyiseg": 1.0,
+  "egyseg": "db",
+  "datum": "2025-09-05",
+  "idoszak_tol": "2025-09-05",
+  "idoszak_ig": "2025-09-05",
+  "rendszam": "MNT-202",
+  "osszeg_ft": 4990.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-09_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.09.05. Szolnok, Thököly út MNT-202 Autómosó – prémium 1,00 db 4 990,00 4 990"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 32.5,
+  "egyseg": "l",
+  "datum": "2025-09-06",
+  "idoszak_tol": "2025-09-06",
+  "idoszak_ig": "2025-09-06",
+  "rendszam": "MNT-201",
+  "osszeg_ft": 18875.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-09_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.09.06. Szolnok, Thököly út MNT-201 Benzin 95 32,50 l 580,76 18 875"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 23.74,
+  "egyseg": "l",
+  "datum": "2025-09-06",
+  "idoszak_tol": "2025-09-06",
+  "idoszak_ig": "2025-09-06",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 14319.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-09_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.09.06. Székesfehérvár, Budai út MNT-203 Gázolaj 23,74 l 603,15 14 319"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "nem_uzemanyag",
+  "termek": "Autómosó – prémium",
+  "mennyiseg": 1.0,
+  "egyseg": "db",
+  "datum": "2025-09-09",
+  "idoszak_tol": "2025-09-09",
+  "idoszak_ig": "2025-09-09",
+  "rendszam": "MNT-201",
+  "osszeg_ft": 4990.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-09_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.09.09. Cegléd, Pesti út MNT-201 Autómosó – prémium 1,00 db 4 990,00 4 990"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 41.7,
+  "egyseg": "l",
+  "datum": "2025-09-11",
+  "idoszak_tol": "2025-09-11",
+  "idoszak_ig": "2025-09-11",
+  "rendszam": "MNT-201",
+  "osszeg_ft": 25434.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-09_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.09.11. Cegléd, Pesti út MNT-201 Benzin 95 41,70 l 609,92 25 434"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 25.63,
+  "egyseg": "l",
+  "datum": "2025-09-16",
+  "idoszak_tol": "2025-09-16",
+  "idoszak_ig": "2025-09-16",
+  "rendszam": "MNT-202",
+  "osszeg_ft": 14997.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-09_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.09.16. Debrecen, Kishegyesi út MNT-202 Benzin 95 25,63 l 585,15 14 997"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 36.68,
+  "egyseg": "l",
+  "datum": "2025-09-16",
+  "idoszak_tol": "2025-09-16",
+  "idoszak_ig": "2025-09-16",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 22512.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-09_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.09.16. Szolnok, Thököly út MNT-203 Gázolaj 36,68 l 613,73 22 512"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 50.71,
+  "egyseg": "l",
+  "datum": "2025-09-17",
+  "idoszak_tol": "2025-09-17",
+  "idoszak_ig": "2025-09-17",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 30456.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-09_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.09.17. M1 Tatabánya pihenő MNT-203 Gázolaj 50,71 l 600,60 30 456"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 41.34,
+  "egyseg": "l",
+  "datum": "2025-09-21",
+  "idoszak_tol": "2025-09-21",
+  "idoszak_ig": "2025-09-21",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 25991.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-09_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.09.21. Debrecen, Kishegyesi út MNT-203 Gázolaj 41,34 l 628,72 25 991"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 41.29,
+  "egyseg": "l",
+  "datum": "2025-09-21",
+  "idoszak_tol": "2025-09-21",
+  "idoszak_ig": "2025-09-21",
+  "rendszam": "MNT-202",
+  "osszeg_ft": 24406.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-09_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.09.21. M5 Kiskunfélegyháza P+K MNT-202 Benzin 95 41,29 l 591,08 24 406"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 32.08,
+  "egyseg": "l",
+  "datum": "2025-09-21",
+  "idoszak_tol": "2025-09-21",
+  "idoszak_ig": "2025-09-21",
+  "rendszam": "MNT-201",
+  "osszeg_ft": 18656.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-09_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.09.21. Szolnok, Thököly út MNT-201 Benzin 95 32,08 l 581,54 18 656"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 38.95,
+  "egyseg": "l",
+  "datum": "2025-09-24",
+  "idoszak_tol": "2025-09-24",
+  "idoszak_ig": "2025-09-24",
+  "rendszam": "MNT-202",
+  "osszeg_ft": 23107.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-09_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.09.24. M5 Kiskunfélegyháza P+K MNT-202 Benzin 95 38,95 l 593,24 23 107"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 41.08,
+  "egyseg": "l",
+  "datum": "2025-09-24",
+  "idoszak_tol": "2025-09-24",
+  "idoszak_ig": "2025-09-24",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 24454.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-09_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.09.24. M5 Kiskunfélegyháza P+K MNT-203 Gázolaj 41,08 l 595,27 24 454"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 54.58,
+  "egyseg": "l",
+  "datum": "2025-09-25",
+  "idoszak_tol": "2025-09-25",
+  "idoszak_ig": "2025-09-25",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 33879.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-09_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.09.25. M0 Gyál pihenő MNT-203 Gázolaj 54,58 l 620,72 33 879"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 36.26,
+  "egyseg": "l",
+  "datum": "2025-09-29",
+  "idoszak_tol": "2025-09-29",
+  "idoszak_ig": "2025-09-29",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 22138.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-09_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.09.29. Hegyeshalom határ MNT-203 Gázolaj 36,26 l 610,53 22 138"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 54.45,
+  "egyseg": "l",
+  "datum": "2025-10-01",
+  "idoszak_tol": "2025-10-01",
+  "idoszak_ig": "2025-10-01",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 33760.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-10_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.10.01. Szeged, Kossuth Lajos sgt. MNT-203 Gázolaj 54,45 l 620,03 33 760"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "nem_uzemanyag",
+  "termek": "Autómosó – prémium",
+  "mennyiseg": 1.0,
+  "egyseg": "db",
+  "datum": "2025-10-02",
+  "idoszak_tol": "2025-10-02",
+  "idoszak_ig": "2025-10-02",
+  "rendszam": "MNT-202",
+  "osszeg_ft": 4990.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-10_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.10.02. M3 Füzesabony pihenő MNT-202 Autómosó – prémium 1,00 db 4 990,00 4 990"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 50.03,
+  "egyseg": "l",
+  "datum": "2025-10-04",
+  "idoszak_tol": "2025-10-04",
+  "idoszak_ig": "2025-10-04",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 30468.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-10_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.10.04. Szolnok, Thököly út MNT-203 Gázolaj 50,03 l 608,99 30 468"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 42.6,
+  "egyseg": "l",
+  "datum": "2025-10-05",
+  "idoszak_tol": "2025-10-05",
+  "idoszak_ig": "2025-10-05",
+  "rendszam": "MNT-201",
+  "osszeg_ft": 24916.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-10_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.10.05. M5 Kiskunfélegyháza P+K MNT-201 Benzin 95 42,60 l 584,89 24 916"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "nem_uzemanyag",
+  "termek": "Autómosó – prémium",
+  "mennyiseg": 1.0,
+  "egyseg": "db",
+  "datum": "2025-10-06",
+  "idoszak_tol": "2025-10-06",
+  "idoszak_ig": "2025-10-06",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 4990.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-10_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.10.06. Szolnok, Thököly út MNT-203 Autómosó – prémium 1,00 db 4 990,00 4 990"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 30.59,
+  "egyseg": "l",
+  "datum": "2025-10-07",
+  "idoszak_tol": "2025-10-07",
+  "idoszak_ig": "2025-10-07",
+  "rendszam": "MNT-202",
+  "osszeg_ft": 17915.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-10_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.10.07. Székesfehérvár, Budai út MNT-202 Benzin 95 30,59 l 585,66 17 915"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 40.92,
+  "egyseg": "l",
+  "datum": "2025-10-08",
+  "idoszak_tol": "2025-10-08",
+  "idoszak_ig": "2025-10-08",
+  "rendszam": "MNT-201",
+  "osszeg_ft": 24738.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-10_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.10.08. Szeged, Kossuth Lajos sgt. MNT-201 Benzin 95 40,92 l 604,54 24 738"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 48.33,
+  "egyseg": "l",
+  "datum": "2025-10-08",
+  "idoszak_tol": "2025-10-08",
+  "idoszak_ig": "2025-10-08",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 29260.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-10_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.10.08. Székesfehérvár, Budai út MNT-203 Gázolaj 48,33 l 605,43 29 260"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "nem_uzemanyag",
+  "termek": "Autómosó – prémium",
+  "mennyiseg": 1.0,
+  "egyseg": "db",
+  "datum": "2025-10-09",
+  "idoszak_tol": "2025-10-09",
+  "idoszak_ig": "2025-10-09",
+  "rendszam": "MNT-201",
+  "osszeg_ft": 4990.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-10_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.10.09. M3 Füzesabony pihenő MNT-201 Autómosó – prémium 1,00 db 4 990,00 4 990"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 32.49,
+  "egyseg": "l",
+  "datum": "2025-10-13",
+  "idoszak_tol": "2025-10-13",
+  "idoszak_ig": "2025-10-13",
+  "rendszam": "MNT-202",
+  "osszeg_ft": 19907.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-10_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.10.13. Győr, Fehérvári út MNT-202 Benzin 95 32,49 l 612,72 19 907"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 47.13,
+  "egyseg": "l",
+  "datum": "2025-10-17",
+  "idoszak_tol": "2025-10-17",
+  "idoszak_ig": "2025-10-17",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 28214.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-10_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.10.17. Hatvan, Rákóczi út MNT-203 Gázolaj 47,13 l 598,65 28 214"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 38.08,
+  "egyseg": "l",
+  "datum": "2025-10-22",
+  "idoszak_tol": "2025-10-22",
+  "idoszak_ig": "2025-10-22",
+  "rendszam": "MNT-201",
+  "osszeg_ft": 22246.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-10_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.10.22. Cegléd, Pesti út MNT-201 Benzin 95 38,08 l 584,18 22 246"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 52.44,
+  "egyseg": "l",
+  "datum": "2025-10-26",
+  "idoszak_tol": "2025-10-26",
+  "idoszak_ig": "2025-10-26",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 32068.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-10_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.10.26. M3 Füzesabony pihenő MNT-203 Gázolaj 52,44 l 611,52 32 068"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 27.11,
+  "egyseg": "l",
+  "datum": "2025-10-31",
+  "idoszak_tol": "2025-10-31",
+  "idoszak_ig": "2025-10-31",
+  "rendszam": "MNT-202",
+  "osszeg_ft": 16632.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-10_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.10.31. Szolnok, Thököly út MNT-202 Benzin 95 27,11 l 613,50 16 632"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "nem_uzemanyag",
+  "termek": "Téli ablakmosó folyadék",
+  "mennyiseg": 2.0,
+  "egyseg": "db",
+  "datum": "2025-11-01",
+  "idoszak_tol": "2025-11-01",
+  "idoszak_ig": "2025-11-01",
+  "rendszam": "MNT-201",
+  "osszeg_ft": 4780.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-11_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.11.01. Kecskemét, Izsáki út MNT-201 Téli ablakmosó folyadék 2,00 db 2 390,00 4 780"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "nem_uzemanyag",
+  "termek": "Téli ablakmosó folyadék",
+  "mennyiseg": 2.0,
+  "egyseg": "db",
+  "datum": "2025-11-06",
+  "idoszak_tol": "2025-11-06",
+  "idoszak_ig": "2025-11-06",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 4780.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-11_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.11.06. Hegyeshalom határ MNT-203 Téli ablakmosó folyadék 2,00 db 2 390,00 4 780"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 36.74,
+  "egyseg": "l",
+  "datum": "2025-11-08",
+  "idoszak_tol": "2025-11-08",
+  "idoszak_ig": "2025-11-08",
+  "rendszam": "MNT-201",
+  "osszeg_ft": 22044.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-11_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.11.08. Hegyeshalom határ MNT-201 Benzin 95 36,74 l 600,00 22 044"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "nem_uzemanyag",
+  "termek": "Autómosó – prémium",
+  "mennyiseg": 1.0,
+  "egyseg": "db",
+  "datum": "2025-11-08",
+  "idoszak_tol": "2025-11-08",
+  "idoszak_ig": "2025-11-08",
+  "rendszam": "MNT-202",
+  "osszeg_ft": 4990.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-11_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.11.08. M3 Füzesabony pihenő MNT-202 Autómosó – prémium 1,00 db 4 990,00 4 990"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 36.06,
+  "egyseg": "l",
+  "datum": "2025-11-08",
+  "idoszak_tol": "2025-11-08",
+  "idoszak_ig": "2025-11-08",
+  "rendszam": "MNT-201",
+  "osszeg_ft": 21272.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-11_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.11.08. Székesfehérvár, Budai út MNT-201 Benzin 95 36,06 l 589,90 21 272"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 53.35,
+  "egyseg": "l",
+  "datum": "2025-11-09",
+  "idoszak_tol": "2025-11-09",
+  "idoszak_ig": "2025-11-09",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 33172.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-11_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.11.09. M0 Gyál pihenő MNT-203 Gázolaj 53,35 l 621,79 33 172"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 59.5,
+  "egyseg": "l",
+  "datum": "2025-11-09",
+  "idoszak_tol": "2025-11-09",
+  "idoszak_ig": "2025-11-09",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 35935.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-11_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.11.09. Szolnok, Thököly út MNT-203 Gázolaj 59,50 l 603,96 35 935"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 27.07,
+  "egyseg": "l",
+  "datum": "2025-11-11",
+  "idoszak_tol": "2025-11-11",
+  "idoszak_ig": "2025-11-11",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 16356.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-11_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.11.11. Hegyeshalom határ MNT-203 Gázolaj 27,07 l 604,21 16 356"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 56.67,
+  "egyseg": "l",
+  "datum": "2025-11-11",
+  "idoszak_tol": "2025-11-11",
+  "idoszak_ig": "2025-11-11",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 35378.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-11_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.11.11. M5 Kiskunfélegyháza P+K MNT-203 Gázolaj 56,67 l 624,28 35 378"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 41.41,
+  "egyseg": "l",
+  "datum": "2025-11-13",
+  "idoszak_tol": "2025-11-13",
+  "idoszak_ig": "2025-11-13",
+  "rendszam": "MNT-202",
+  "osszeg_ft": 24175.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-11_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.11.13. Cegléd, Pesti út MNT-202 Benzin 95 41,41 l 583,79 24 175"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 19.6,
+  "egyseg": "l",
+  "datum": "2025-11-16",
+  "idoszak_tol": "2025-11-16",
+  "idoszak_ig": "2025-11-16",
+  "rendszam": "MNT-202",
+  "osszeg_ft": 11983.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-11_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.11.16. M3 Füzesabony pihenő MNT-202 Benzin 95 19,60 l 611,36 11 983"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 43.09,
+  "egyseg": "l",
+  "datum": "2025-11-20",
+  "idoszak_tol": "2025-11-20",
+  "idoszak_ig": "2025-11-20",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 26924.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-11_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.11.20. Szeged, Kossuth Lajos sgt. MNT-203 Gázolaj 43,09 l 624,83 26 924"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 30.46,
+  "egyseg": "l",
+  "datum": "2025-11-23",
+  "idoszak_tol": "2025-11-23",
+  "idoszak_ig": "2025-11-23",
+  "rendszam": "MNT-201",
+  "osszeg_ft": 18223.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-11_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.11.23. Kecskemét, Izsáki út MNT-201 Benzin 95 30,46 l 598,28 18 223"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "nem_uzemanyag",
+  "termek": "Téli ablakmosó folyadék",
+  "mennyiseg": 2.0,
+  "egyseg": "db",
+  "datum": "2025-11-25",
+  "idoszak_tol": "2025-11-25",
+  "idoszak_ig": "2025-11-25",
+  "rendszam": "MNT-202",
+  "osszeg_ft": 4780.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-11_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.11.25. Székesfehérvár, Budai út MNT-202 Téli ablakmosó folyadék 2,00 db 2 390,00 4 780"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 34.58,
+  "egyseg": "l",
+  "datum": "2025-11-27",
+  "idoszak_tol": "2025-11-27",
+  "idoszak_ig": "2025-11-27",
+  "rendszam": "MNT-202",
+  "osszeg_ft": 20180.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-11_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.11.27. Győr, Fehérvári út MNT-202 Benzin 95 34,58 l 583,58 20 180"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 28.76,
+  "egyseg": "l",
+  "datum": "2025-12-06",
+  "idoszak_tol": "2025-12-06",
+  "idoszak_ig": "2025-12-06",
+  "rendszam": "MNT-201",
+  "osszeg_ft": 17488.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-12_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.12.06. Debrecen, Kishegyesi út MNT-201 Benzin 95 28,76 l 608,07 17 488"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 32.37,
+  "egyseg": "l",
+  "datum": "2025-12-09",
+  "idoszak_tol": "2025-12-09",
+  "idoszak_ig": "2025-12-09",
+  "rendszam": "MNT-202",
+  "osszeg_ft": 19707.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-12_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.12.09. Székesfehérvár, Budai út MNT-202 Benzin 95 32,37 l 608,82 19 707"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 46.45,
+  "egyseg": "l",
+  "datum": "2025-12-12",
+  "idoszak_tol": "2025-12-12",
+  "idoszak_ig": "2025-12-12",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 28814.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-12_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.12.12. Kecskemét, Izsáki út MNT-203 Gázolaj 46,45 l 620,32 28 814"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 28.57,
+  "egyseg": "l",
+  "datum": "2025-12-12",
+  "idoszak_tol": "2025-12-12",
+  "idoszak_ig": "2025-12-12",
+  "rendszam": "MNT-202",
+  "osszeg_ft": 16688.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-12_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.12.12. M1 Tatabánya pihenő MNT-202 Benzin 95 28,57 l 584,12 16 688"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 54.34,
+  "egyseg": "l",
+  "datum": "2025-12-12",
+  "idoszak_tol": "2025-12-12",
+  "idoszak_ig": "2025-12-12",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 34062.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-12_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.12.12. M1 Tatabánya pihenő MNT-203 Gázolaj 54,34 l 626,83 34 062"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 50.26,
+  "egyseg": "l",
+  "datum": "2025-12-13",
+  "idoszak_tol": "2025-12-13",
+  "idoszak_ig": "2025-12-13",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 30610.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-12_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.12.13. Cegléd, Pesti út MNT-203 Gázolaj 50,26 l 609,04 30 610"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 31.23,
+  "egyseg": "l",
+  "datum": "2025-12-14",
+  "idoszak_tol": "2025-12-14",
+  "idoszak_ig": "2025-12-14",
+  "rendszam": "MNT-201",
+  "osszeg_ft": 18215.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-12_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.12.14. Hatvan, Rákóczi út MNT-201 Benzin 95 31,23 l 583,26 18 215"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 20.08,
+  "egyseg": "l",
+  "datum": "2025-12-22",
+  "idoszak_tol": "2025-12-22",
+  "idoszak_ig": "2025-12-22",
+  "rendszam": "MNT-202",
+  "osszeg_ft": 12036.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-12_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.12.22. M1 Tatabánya pihenő MNT-202 Benzin 95 20,08 l 599,38 12 036"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "nem_uzemanyag",
+  "termek": "Autómosó – prémium",
+  "mennyiseg": 1.0,
+  "egyseg": "db",
+  "datum": "2025-12-25",
+  "idoszak_tol": "2025-12-25",
+  "idoszak_ig": "2025-12-25",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 4990.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-12_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.12.25. Szeged, Kossuth Lajos sgt. MNT-203 Autómosó – prémium 1,00 db 4 990,00 4 990"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "benzin",
+  "termek": "Benzin 95",
+  "mennyiseg": 33.63,
+  "egyseg": "l",
+  "datum": "2025-12-27",
+  "idoszak_tol": "2025-12-27",
+  "idoszak_ig": "2025-12-27",
+  "rendszam": "MNT-201",
+  "osszeg_ft": 20094.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-12_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.12.27. Hatvan, Rákóczi út MNT-201 Benzin 95 33,63 l 597,51 20 094"
+  }
+ },
+ {
+  "tipus": "uzemanyag",
+  "alfajta": "gazolaj",
+  "termek": "Gázolaj",
+  "mennyiseg": 53.47,
+  "egyseg": "l",
+  "datum": "2025-12-31",
+  "idoszak_tol": "2025-12-31",
+  "idoszak_ig": "2025-12-31",
+  "rendszam": "MNT-203",
+  "osszeg_ft": 33129.0,
+  "forras": {
+   "fajl": "szamlak/uzemanyag/2025-12_uzemanyagkartya_kivonat.pdf",
+   "oldal": 1,
+   "szoveg": "2025.12.31. M5 Kiskunfélegyháza P+K MNT-203 Gázolaj 53,47 l 619,59 33 129"
+  }
+ },
+ {
+  "forras": {
+   "fajl": "szamlak/villamos_energia/2025-01_villamos_energia_szamla.pdf",
+   "oldal": 1,
+   "szoveg": "Elszámolt fogyasztás 38 595 kWh"
+  },
+  "szamlaszam": "DTM-2025-0102001",
+  "idoszak_tol": "2025-01-01",
+  "idoszak_ig": "2025-01-31",
+  "osszeg_ft": 2820136.0,
+  "tipus": "villamos_energia",
+  "alfajta": "halozat",
+  "mennyiseg": 38595.0,
+  "egyseg": "kWh",
+  "meroallas_nyito": 750343.0,
+  "meroallas_zaro": 788938.0
+ },
+ {
+  "forras": {
+   "fajl": "szamlak/villamos_energia/2025-02_villamos_energia_szamla.pdf",
+   "oldal": 1,
+   "szoveg": "Elszámolt fogyasztás 35 450 kWh"
+  },
+  "szamlaszam": "DTM-2025-0102002",
+  "idoszak_tol": "2025-02-01",
+  "idoszak_ig": "2025-02-28",
+  "osszeg_ft": 2590332.0,
+  "tipus": "villamos_energia",
+  "alfajta": "halozat",
+  "mennyiseg": 35450.0,
+  "egyseg": "kWh",
+  "meroallas_nyito": 788938.0,
+  "meroallas_zaro": 824388.0
+ },
+ {
+  "forras": {
+   "fajl": "szamlak/villamos_energia/2025-03_villamos_energia_szamla.pdf",
+   "oldal": 1,
+   "szoveg": "Elszámolt fogyasztás 35 109 kWh"
+  },
+  "szamlaszam": "DTM-2025-0102003",
+  "idoszak_tol": "2025-03-01",
+  "idoszak_ig": "2025-03-31",
+  "osszeg_ft": 2565414.0,
+  "tipus": "villamos_energia",
+  "alfajta": "halozat",
+  "mennyiseg": 35109.0,
+  "egyseg": "kWh",
+  "meroallas_nyito": 824388.0,
+  "meroallas_zaro": 859497.0
+ },
+ {
+  "forras": {
+   "fajl": "szamlak/villamos_energia/2025-04_villamos_energia_szamla.pdf",
+   "oldal": 1,
+   "szoveg": "Elszámolt fogyasztás 37 197 kWh"
+  },
+  "szamlaszam": "DTM-2025-0102004",
+  "idoszak_tol": "2025-04-01",
+  "idoszak_ig": "2025-04-30",
+  "osszeg_ft": 2717985.0,
+  "tipus": "villamos_energia",
+  "alfajta": "halozat",
+  "mennyiseg": 37197.0,
+  "egyseg": "kWh",
+  "meroallas_nyito": 859497.0,
+  "meroallas_zaro": 896694.0
+ },
+ {
+  "forras": {
+   "fajl": "szamlak/villamos_energia/2025-05_villamos_energia_szamla.pdf",
+   "oldal": 1,
+   "szoveg": "Elszámolt fogyasztás 34 511 kWh"
+  },
+  "szamlaszam": "DTM-2025-0102005",
+  "idoszak_tol": "2025-05-01",
+  "idoszak_ig": "2025-05-31",
+  "osszeg_ft": 2521719.0,
+  "tipus": "villamos_energia",
+  "alfajta": "halozat",
+  "mennyiseg": 34511.0,
+  "egyseg": "kWh",
+  "meroallas_nyito": 896694.0,
+  "meroallas_zaro": 931205.0
+ },
+ {
+  "forras": {
+   "fajl": "szamlak/villamos_energia/2025-06_villamos_energia_szamla.pdf",
+   "oldal": 1,
+   "szoveg": "Elszámolt fogyasztás 36 100 kWh"
+  },
+  "szamlaszam": "DTM-2025-0102006",
+  "idoszak_tol": "2025-06-01",
+  "idoszak_ig": "2025-06-30",
+  "osszeg_ft": 2637827.0,
+  "tipus": "villamos_energia",
+  "alfajta": "halozat",
+  "mennyiseg": 36100.0,
+  "egyseg": "kWh",
+  "meroallas_nyito": 931205.0,
+  "meroallas_zaro": 967305.0
+ },
+ {
+  "forras": {
+   "fajl": "szamlak/villamos_energia/2025-07_villamos_energia_szamla.pdf",
+   "oldal": 1,
+   "szoveg": "Elszámolt fogyasztás 38 420 kWh"
+  },
+  "szamlaszam": "DTM-2025-0102007",
+  "idoszak_tol": "2025-07-01",
+  "idoszak_ig": "2025-07-31",
+  "osszeg_ft": 2807349.0,
+  "tipus": "villamos_energia",
+  "alfajta": "halozat",
+  "mennyiseg": 38420.0,
+  "egyseg": "kWh",
+  "meroallas_nyito": 967305.0,
+  "meroallas_zaro": 1005725.0
+ },
+ {
+  "forras": {
+   "fajl": "szamlak/villamos_energia/2025-08_villamos_energia_szamla.pdf",
+   "oldal": 1,
+   "szoveg": "Elszámolt fogyasztás 31 002 kWh"
+  },
+  "szamlaszam": "DTM-2025-0102008",
+  "idoszak_tol": "2025-08-01",
+  "idoszak_ig": "2025-08-31",
+  "osszeg_ft": 2265316.0,
+  "tipus": "villamos_energia",
+  "alfajta": "halozat",
+  "mennyiseg": 31002.0,
+  "egyseg": "kWh",
+  "meroallas_nyito": 1005725.0,
+  "meroallas_zaro": 1036727.0
+ },
+ {
+  "forras": {
+   "fajl": "szamlak/villamos_energia/2025-09_villamos_energia_szamla.pdf",
+   "oldal": 1,
+   "szoveg": "Elszámolt fogyasztás 37 637 kWh"
+  },
+  "szamlaszam": "DTM-2025-0102009",
+  "idoszak_tol": "2025-09-01",
+  "idoszak_ig": "2025-09-30",
+  "osszeg_ft": 2750135.0,
+  "tipus": "villamos_energia",
+  "alfajta": "halozat",
+  "mennyiseg": 37637.0,
+  "egyseg": "kWh",
+  "meroallas_nyito": 1036727.0,
+  "meroallas_zaro": 1074364.0
+ },
+ {
+  "forras": {
+   "fajl": "szamlak/villamos_energia/2025-10_villamos_energia_szamla.pdf",
+   "oldal": 1,
+   "szoveg": "Elszámolt fogyasztás 36 074 kWh"
+  },
+  "szamlaszam": "DTM-2025-0102010",
+  "idoszak_tol": "2025-10-01",
+  "idoszak_ig": "2025-10-31",
+  "osszeg_ft": 2635927.0,
+  "tipus": "villamos_energia",
+  "alfajta": "halozat",
+  "mennyiseg": 36074.0,
+  "egyseg": "kWh",
+  "meroallas_nyito": 1074364.0,
+  "meroallas_zaro": 1110438.0
+ },
+ {
+  "forras": {
+   "fajl": "szamlak/villamos_energia/2025-11_villamos_energia_szamla.pdf",
+   "oldal": 1,
+   "szoveg": "Elszámolt fogyasztás 38 599 kWh"
+  },
+  "szamlaszam": "DTM-2025-0102011",
+  "idoszak_tol": "2025-11-01",
+  "idoszak_ig": "2025-11-30",
+  "osszeg_ft": 2820429.0,
+  "tipus": "villamos_energia",
+  "alfajta": "halozat",
+  "mennyiseg": 38599.0,
+  "egyseg": "kWh",
+  "meroallas_nyito": 1110438.0,
+  "meroallas_zaro": 1149037.0
+ },
+ {
+  "forras": {
+   "fajl": "szamlak/villamos_energia/2025-12_villamos_energia_szamla.pdf",
+   "oldal": 1,
+   "szoveg": "Elszámolt fogyasztás 33 455 kWh"
+  },
+  "szamlaszam": "DTM-2025-0102012",
+  "idoszak_tol": "2025-12-01",
+  "idoszak_ig": "2025-12-31",
+  "osszeg_ft": 2444557.0,
+  "tipus": "villamos_energia",
+  "alfajta": "halozat",
+  "mennyiseg": 33455.0,
+  "egyseg": "kWh",
+  "meroallas_nyito": 1149037.0,
+  "meroallas_zaro": 1182492.0
+ },
+ {
+  "forras": {
+   "fajl": "szamlak/viz/2025-Q1_viz_csatorna_szamla.pdf",
+   "oldal": 1,
+   "szoveg": "Vízfogyasztás 340 m³"
+  },
+  "szamlaszam": "FMV-2025-0400021",
+  "idoszak_tol": "2025-01-01",
+  "idoszak_ig": "2025-03-31",
+  "osszeg_ft": 309570.0,
+  "tipus": "viz",
+  "mennyiseg": 340.0,
+  "egyseg": "m3"
+ },
+ {
+  "forras": {
+   "fajl": "szamlak/viz/2025-Q2_viz_csatorna_szamla.pdf",
+   "oldal": 1,
+   "szoveg": "Vízfogyasztás 352 m³"
+  },
+  "szamlaszam": "FMV-2025-0400022",
+  "idoszak_tol": "2025-04-01",
+  "idoszak_ig": "2025-06-30",
+  "osszeg_ft": 320496.0,
+  "tipus": "viz",
+  "mennyiseg": 352.0,
+  "egyseg": "m3"
+ },
+ {
+  "forras": {
+   "fajl": "szamlak/viz/2025-Q3_viz_csatorna_szamla.pdf",
+   "oldal": 1,
+   "szoveg": "Vízfogyasztás 371 m³"
+  },
+  "szamlaszam": "FMV-2025-0400023",
+  "idoszak_tol": "2025-07-01",
+  "idoszak_ig": "2025-09-30",
+  "osszeg_ft": 337796.0,
+  "tipus": "viz",
+  "mennyiseg": 371.0,
+  "egyseg": "m3"
+ },
+ {
+  "forras": {
+   "fajl": "szamlak/viz/2025-Q4_viz_csatorna_szamla.pdf",
+   "oldal": 1,
+   "szoveg": "Vízfogyasztás 338 m³"
+  },
+  "szamlaszam": "FMV-2025-0400024",
+  "idoszak_tol": "2025-10-01",
+  "idoszak_ig": "2025-12-31",
+  "osszeg_ft": 307749.0,
+  "tipus": "viz",
+  "mennyiseg": 338.0,
+  "egyseg": "m3"
+ }
+]
