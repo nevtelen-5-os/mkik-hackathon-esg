@@ -57,6 +57,17 @@ make ceg CEG=<cégmappa> [VALASZOK=<valaszok.json>] [AZON=04] [KI=kimenet]
 Eredmény a `kimenet/` mappában: `kimenet_04.json`, `kimenet_04.csv`, `reszletes_04.json`, `jelentes_04.pdf/.html/.json`; a végén lefut az `ellenorzo.py`.
 Leadási lépések: [docs/LEADAS.md](docs/LEADAS.md).
 
+### Fejlesztési javaslatok, támogatások, évek összevetése
+
+```
+cd backend
+../.venv/bin/python -m esg.bonusz <cégmappa> --valaszok v.json [--elozo elozo_kimenet.json] -o bonusz.json --csv javaslatok.csv
+```
+API: `GET /api/futtatas/{id}/bonusz`, `GET /api/futtatas/{id}/bonusz.csv`, `POST /api/futtatas/{id}/bonusz/elozo` (előző évi kimenet-JSON).
+Szabályok, küszöbök: `backend/esg/adatok/javaslatok.json`; támogatások forrás-URL-lel és állapottal (kamarai programok jelölve): `backend/esg/adatok/tamogatasok.json`.
+Javaslatonként: kiváltó mező, érték, küszöb, forrásfájlok; becsült hatás = a cég saját értéke × a csomag emissziós tényezője.
+A PDF/HTML-jelentésben külön szakasz; az 54 mezős beadandó nem változik.
+
 ## LLM (opcionális)
 
 LLM nélkül is teljes értékű: kinyerés, számolás, anomáliák, jelentés és kimenet nem függ tőle. Az LLM számot nem számol és mezőt nem ír;
@@ -131,7 +142,7 @@ Docker compose build + füstteszt (felület, feltöltés, kimenet, `ellenorzo.py
                                               │
                                               ▼
                                          calc/  54 mező + képlet + forrás, anomáliák (modszertan.md)
-                                              │
+                                              ├──► bonusz/  javaslatok, támogatások, évek összevetése, havi bontás
                                               ▼
               kimenet.py  JSON/CSV (MKIK-ESG-2026)   jelentes.py / jelentes_pdf.py  VSME B1–B11 + kérdőív (HTML/PDF)
 
@@ -148,7 +159,8 @@ Docker compose build + füstteszt (felület, feltöltés, kimenet, `ellenorzo.py
 | `backend/esg/llm/`, `docs/ADATVEDELEM.md` | LLM-kapcsolat, EU/helyi végpont-ellenőrzés | E |
 | `Dockerfile`, `docker-compose.yml`, `start.sh`, `start.bat`, `Makefile`, `.github/workflows/` | indítás, Docker, CI | E |
 | `backend/tests/` | pytest | A, C |
-| `backend/esg/adatok/` | mezőkatalógus, emissziós tényezők, kérdőív (cserélhető) | – |
+| `backend/esg/bonusz/` | javaslatok, támogatások, évek összevetése, havi bontás | E |
+| `backend/esg/adatok/` | mezőkatalógus, emissziós tényezők, kérdőív, javaslat-szabályok, támogatások (cserélhető) | – |
 | `peldak/valaszok/` | a mintacégek cégvezetői válaszai (`Valaszok` JSON) + sablon | – |
 | `tools/` | `osszevet.py` (pontszám), `pontok.sh`, `fusteszt.py`, `feltolt.py` (hackx.hu feltöltés) | A |
 | `tools/tesztcegek/`, `tesztcegek/ESETEK.md` | 40 tesztcég generátora, futtató, esetlista | A |
