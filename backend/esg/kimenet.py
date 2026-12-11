@@ -2,9 +2,10 @@
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 
-from .katalogus import mezok
+from .katalogus import anomalia_kodok, mezok
 from .models import Kimenet
 
 
@@ -15,17 +16,28 @@ def tipusra_igazit(ertekek: dict) -> dict:
     for k, f in mezok().items():
         v = ertekek.get(k)
         if f["tipus"] == "logikai":
-            out[k] = bool(v)
+            out[k] = v.strip().lower() in {"igen", "true", "1", "i"} if isinstance(v, str) else bool(v)
         elif f["tipus"] == "egesz":
-            out[k] = int(round(float(v or 0)))
+            out[k] = int(round(_szam(v)))
         else:
-            out[k] = float(v or 0)
+            out[k] = _szam(v)
     return out
+
+
+def _szam(v) -> float:
+    """Bármi -> véges float (None/NaN/inf/értelmezhetetlen szöveg -> 0.0), hogy a kimenet mindig érvényes JSON."""
+    try:
+        x = float(str(v).replace(" ", "").replace(",", ".")) if isinstance(v, str) else float(v or 0)
+    except (TypeError, ValueError):
+        return 0.0
+    return x if math.isfinite(x) else 0.0
 
 
 def beadando_dict(k: Kimenet) -> dict:
     d = k.beadando()
     d["ertekek"] = tipusra_igazit(d["ertekek"])
+    kodok = anomalia_kodok()
+    d["anomaliak"] = list(dict.fromkeys(a for a in d.get("anomaliak") or [] if a in kodok))
     return d
 
 
