@@ -3167,7 +3167,9 @@
   "osszeg_ft": 309570.0,
   "tipus": "viz",
   "mennyiseg": 340.0,
-  "egyseg": "m3"
+  "egyseg": "m3",
+  "meroallas_nyito": 8837.0,
+  "meroallas_zaro": 9177.0
  },
  {
   "forras": {
@@ -3181,7 +3183,9 @@
   "osszeg_ft": 320496.0,
   "tipus": "viz",
   "mennyiseg": 352.0,
-  "egyseg": "m3"
+  "egyseg": "m3",
+  "meroallas_nyito": 9177.0,
+  "meroallas_zaro": 9529.0
  },
  {
   "forras": {
@@ -3195,7 +3199,9 @@
   "osszeg_ft": 337796.0,
   "tipus": "viz",
   "mennyiseg": 371.0,
-  "egyseg": "m3"
+  "egyseg": "m3",
+  "meroallas_nyito": 9529.0,
+  "meroallas_zaro": 9900.0
  },
  {
   "forras": {
@@ -3209,6 +3215,8 @@
   "osszeg_ft": 307749.0,
   "tipus": "viz",
   "mennyiseg": 338.0,
-  "egyseg": "m3"
+  "egyseg": "m3",
+  "meroallas_nyito": 9900.0,
+  "meroallas_zaro": 10238.0
  }
 ]

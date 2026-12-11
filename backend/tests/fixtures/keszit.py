@@ -20,11 +20,14 @@ GYOKER = ITT.parents[2]
 CSOMAG = GYOKER / "csomag" / "MKIK_ESG_versenyzoi_csomag"
 CEGEK = {"01": "01_Kovaszos_Kenyer_Kft", "02": "02_Precizfem_Kft", "03": "03_Tiszaut_Trans_Kft"}
 
-SZAM = r"-?−?\d{1,3}(?:[  ]\d{3})*(?:,\d+)?"
+SZAM = r"-?−?\d{1,3}(?:[  .]\d{3})*(?:,\d+)?"
 
 
 def hu(s: str) -> float:
-    return float(s.replace("−", "-").replace(" ", "").replace(" ", "").replace(",", "."))
+    s = s.replace("−", "-").replace(" ", "").replace(" ", "")
+    if re.fullmatch(r"-?\d{1,3}(\.\d{3})+", s):  # ponttal tagolt ezresek: 329.488
+        s = s.replace(".", "")
+    return float(s.replace(",", "."))
 
 
 def iso(d: str) -> str:
@@ -39,9 +42,9 @@ def keres(minta: str, szoveg: str):
 
 def szamla_tetel(rel: str, txt: str) -> list[dict]:
     t: dict = {"forras": {"fajl": rel, "oldal": 1}}
-    m = keres(r"Számla sorszáma (\S+)", txt)
+    m = keres(r"(?:Számla sorszáma|Számlaszám) (\S+)", txt)
     t["szamlaszam"] = m.group(1) if m else None
-    m = keres(r"(?:Elszámolási|Teljesítési) időszak (\d{4}\.\d{2}\.\d{2}\.) – (\d{4}\.\d{2}\.\d{2}\.)", txt)
+    m = keres(r"(?:Elszámolási|Teljesítési) időszak (\d{4}\. ?\d{2}\. ?\d{2}\.) [–-] (\d{4}\. ?\d{2}\. ?\d{2}\.)", txt)
     if m:
         t["idoszak_tol"], t["idoszak_ig"] = iso(m.group(1)), iso(m.group(2))
     m = keres(rf"Nettó összesen ({SZAM})", txt)
@@ -50,12 +53,16 @@ def szamla_tetel(rel: str, txt: str) -> list[dict]:
     m = keres(r"Helyesbített számla (\S+)", txt)
     if m:
         t["helyesbitett_szamlaszam"] = m.group(1)
+    fej = " ".join(txt.splitlines()[:6]).lower()
+    rel = ("foldgaz" if "földgáz" in fej else "tavho" if "távhő" in fej else "viz" if "víz" in fej
+           else "villamos" if "villamos" in fej else rel)
     if "villamos" in rel:
-        m = keres(rf"Elszámolt fogyasztás ({SZAM}) kWh", txt)
+        m = (keres(rf"Helyes mennyiség ({SZAM}) kWh", txt) or keres(rf"Elszámolt fogyasztás ({SZAM}) kWh", txt)
+             or keres(rf"Fogyasztott mennyiség összesen ({SZAM}) kWh", txt))
         t.update(tipus="villamos_energia", alfajta="halozat", mennyiseg=hu(m.group(1)), egyseg="kWh")
         t["forras"]["szoveg"] = m.group(0)
-        a = keres(rf"Nyitó mérőállás ({SZAM}) kWh", txt)
-        z = keres(rf"Záró mérőállás ({SZAM}) kWh", txt)
+        a = keres(rf"(?:Nyitó mérőállás|Mérőóra induló állása) ({SZAM}) kWh", txt)
+        z = keres(rf"(?:Záró mérőállás|Mérőóra záró állása) ({SZAM}) kWh", txt)
         if a and z:
             t["meroallas_nyito"], t["meroallas_zaro"] = hu(a.group(1)), hu(z.group(1))
         if re.search(r"származási garancia|zöldáram", txt, re.I):
@@ -64,8 +71,12 @@ def szamla_tetel(rel: str, txt: str) -> list[dict]:
         t.update(tipus="foldgaz")
         if "helyesbitett_szamlaszam" in t:
             m = keres(rf"Helyes mennyiség ({SZAM}) m³ / ({SZAM}) kWh", txt)
-            t.update(mennyiseg=hu(m.group(2)), egyseg="kWh",
-                     tovabbi_mennyisegek=[{"mennyiseg": hu(m.group(1)), "egyseg": "m3"}])
+            if m:
+                t.update(mennyiseg=hu(m.group(2)), egyseg="kWh",
+                         tovabbi_mennyisegek=[{"mennyiseg": hu(m.group(1)), "egyseg": "m3"}])
+            else:
+                m = keres(rf"Helyes mennyiség ({SZAM}) (kWh|MJ|GJ|m³)", txt)
+                t.update(mennyiseg=hu(m.group(1)), egyseg=m.group(2).replace("m³", "m3"))
             e = keres(rf"Eredetileg elszámolt ({SZAM}) m³ / ({SZAM}) kWh", txt)
             k = keres(rf"Különbözet ({SZAM}) m³ / ({SZAM}) kWh", txt)
             if e:
@@ -75,22 +86,38 @@ def szamla_tetel(rel: str, txt: str) -> list[dict]:
             t["forras"]["szoveg"] = m.group(0)
         else:
             m = keres(rf"Elszámolt (?:energia|hőmennyiség|energiamennyiség) ({SZAM}) (kWh|MJ|GJ)", txt)
-            t.update(mennyiseg=hu(m.group(1)), egyseg=m.group(2))
-            t["forras"]["szoveg"] = m.group(0)
             v = keres(rf"Elfogyasztott gázmennyiség ({SZAM}) m³", txt)
-            if v:
-                t["tovabbi_mennyisegek"] = [{"mennyiseg": hu(v.group(1)), "egyseg": "m3"}]
-            h = keres(rf"Elszámolási hőérték ({SZAM}) MJ/m³", txt)
+            if m:
+                t.update(mennyiseg=hu(m.group(1)), egyseg=m.group(2))
+                if v:
+                    t["tovabbi_mennyisegek"] = [{"mennyiseg": hu(v.group(1)), "egyseg": "m3"}]
+            else:  # csak m³ + hőérték
+                m = v
+                t.update(mennyiseg=hu(v.group(1)), egyseg="m3")
+            t["forras"]["szoveg"] = m.group(0)
+            h = keres(rf"(?:Elszámolási hőérték|elszámolási hőérték\)) ({SZAM}) MJ/m³", txt)
             if h:
                 t["hoertek_mj_m3"] = hu(h.group(1))
             a = keres(rf"Nyitó mérőállás ({SZAM}) m³", txt)
             z = keres(rf"Záró mérőállás ({SZAM}) m³", txt)
             if a and z:
                 t["meroallas_nyito"], t["meroallas_zaro"] = hu(a.group(1)), hu(z.group(1))
+    elif "tavho" in rel:
+        m = keres(rf"Helyes mennyiség ({SZAM}) (GJ|MJ|kWh)", txt) or keres(rf"Elszámolt hőmennyiség ({SZAM}) (GJ|MJ|kWh)", txt)
+        t.update(tipus="tavho", mennyiseg=hu(m.group(1)), egyseg=m.group(2))
+        t["forras"]["szoveg"] = m.group(0)
+        a = keres(rf"Nyitó mérőállás ({SZAM}) (?:GJ|MJ|kWh)", txt)
+        z = keres(rf"Záró mérőállás ({SZAM}) (?:GJ|MJ|kWh)", txt)
+        if a and z:
+            t["meroallas_nyito"], t["meroallas_zaro"] = hu(a.group(1)), hu(z.group(1))
     elif "viz" in rel:
-        m = keres(rf"Vízfogyasztás ({SZAM}) m³", txt)
+        m = keres(rf"Helyes mennyiség ({SZAM}) m³", txt) or keres(rf"Vízfogyasztás ({SZAM}) m³", txt)
         t.update(tipus="viz", mennyiseg=hu(m.group(1)), egyseg="m3")
         t["forras"]["szoveg"] = m.group(0)
+        a = keres(rf"Nyitó mérőállás ({SZAM}) m³", txt)
+        z = keres(rf"Záró mérőállás ({SZAM}) m³", txt)
+        if a and z:
+            t["meroallas_nyito"], t["meroallas_zaro"] = hu(a.group(1)), hu(z.group(1))
     elif "pb_gaz" in rel:
         m = keres(rf"palack ({SZAM}) kg.*? ({SZAM}) db", txt)
         t.update(tipus="pb_gaz", alfajta="palack", mennyiseg=hu(m.group(2)), egyseg="db", palack_kg=hu(m.group(1)))
