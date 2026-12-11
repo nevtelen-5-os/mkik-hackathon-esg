@@ -45,7 +45,7 @@ function forrasOsszegzes(r, ismert) {
     return `${f.length} ${szamla ? 'számla' : 'dokumentum'}`
   }
   if (f.length === 1) return fajlNev(f[0].fajl) + (f[0].lap ? ` · ${f[0].lap}` : '')
-  if (hivatkozottIdk(r?.keplet, ismert).length) return `Számított: ${r.keplet}`
+  if (hivatkozottIdk(r?.keplet, ismert).length) return r.keplet
   return r?.keplet ?? '–'
 }
 
@@ -115,7 +115,7 @@ export default function Jelentes({ eredmeny, mezok, ertekek, javitasok, onJavit,
         <div className="jl-cim">
           <div>
             <h1>{ceg}</h1>
-            <p className="jl-al">{ev} · {mezok.length} adat</p>
+            <p className="jl-al">{ev}</p>
           </div>
           <div className="jl-export"><ExportMenu eredmeny={eredmeny} mezok={mezok} ertekek={ertekek} /></div>
         </div>
@@ -139,13 +139,13 @@ export default function Jelentes({ eredmeny, mezok, ertekek, javitasok, onJavit,
       <div className="jl-szuro">
         <label className="jl-kereso">
           <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" /><path d="M11 11l3.5 3.5" /></svg>
-          <input type="search" placeholder="Keresés név vagy azonosító szerint" value={kereses}
+          <input type="search" placeholder="Keresés" value={kereses}
             onChange={(e) => setKereses(e.target.value)} aria-label="Keresés" />
         </label>
         <button type="button" className="jl-kapcsolo" role="switch" aria-checked={csakFigyelem}
           onClick={() => setCsakFigyelem((x) => !x)}>
           <span className="jl-kapcsolo-sin" aria-hidden="true"><span /></span>
-          Csak a figyelmet igénylők
+          Gyanús
           <span className="jl-db num">{figyelemSzam}</span>
         </button>
       </div>

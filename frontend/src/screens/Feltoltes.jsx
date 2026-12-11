@@ -140,14 +140,13 @@ export default function Feltoltes({ onKesz }) {
           <path d="M24 8v22M15 21l9 9 9-9" />
           <path d="M8 30v7a3 3 0 0 0 3 3h26a3 3 0 0 0 3-3v-7" />
         </svg>
-        <h1 className="fe-cim">{huzas ? 'Engedje el' : 'Húzza ide a cég dokumentumait'}</h1>
-        <p className="fe-tipusok">PDF · szkennelt kép · Excel</p>
+        <h1 className="fe-cim">{huzas ? 'Engedje el' : 'Húzza ide a számlákat'}</h1>
         <div className="fe-gombok">
           <button type="button" className="btn btn-primary" onClick={() => fajlInput.current.click()}>
-            Fájlok kiválasztása
+            Fájlok
           </button>
           <button type="button" className="btn" onClick={() => mappaInput.current.click()}>
-            Mappa kiválasztása
+            Mappa
           </button>
         </div>
         <input ref={fajlInput} type="file" multiple hidden onChange={valasztott}
@@ -157,8 +156,7 @@ export default function Feltoltes({ onKesz }) {
       </div>
 
       <div className="fe-minta">
-        <button type="button" className="btn btn-dark" onClick={mintaceg}>Kipróbálom a mintacéggel</button>
-        <span className="fe-minta-info">{demo.cegadatok?.cegnev} · {demo.fajlok.length} dokumentum</span>
+        <button type="button" className="btn btn-dark" onClick={mintaceg}>Mintacég</button>
       </div>
     </section>
   )
@@ -190,11 +188,11 @@ function Feldolgozas({ futas, onVissza }) {
         <div>
           <div className="fe-ceg">{cim}</div>
           <h1 className="fe-allapot" aria-live="polite">
-            {hiba ? 'Nem sikerült feldolgozni' : eredmeny ? osszegzes : 'Dokumentumok olvasása'}
+            {hiba ? 'Hiba' : eredmeny ? osszegzes : 'Olvasás'}
           </h1>
         </div>
         <div className="fe-szamlalo num" aria-hidden="true">
-          <span>{kesz}</span> / {n} <span className="fe-szamlalo-egyseg">dokumentum</span>
+          <span>{kesz}</span> / {n} 
         </div>
       </header>
 

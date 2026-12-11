@@ -267,7 +267,7 @@ export default function ForrasPanel({ mezo, reszlet, ertek, forras, onValt, onCl
       <aside ref={panelRef} className="fp-panel" role="dialog" aria-modal="true" aria-labelledby="fp-cim" tabIndex={-1}>
         <header className="fp-fej">
           <div className="fp-fej-sor">
-            <span className="fp-felirat">Forrás{mezo.id ? ` · ${mezo.id}` : ''}</span>
+            <span className="fp-felirat" />
             <button className="fp-x" onClick={bezar} aria-label="Bezárás">
               <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
             </button>
@@ -296,8 +296,7 @@ export default function ForrasPanel({ mezo, reszlet, ertek, forras, onValt, onCl
         {forrasok.length > 1 && (
           <div className="fp-lista-wrap">
             <div className="fp-lista-fej">
-              <span>{forrasok.length} forrás{sum && <b className="num"> · Σ {sum}</b>}</span>
-              <span className="fp-tipp">↑ ↓ lapozás</span>
+              <span>{sum && <b className="num">Σ {sum}</b>}</span>
             </div>
             <ul ref={listaRef} className="fp-lista" role="listbox" aria-label="Források" aria-orientation="horizontal">
               {forrasok.map((f, i) => (
@@ -313,8 +312,8 @@ export default function ForrasPanel({ mezo, reszlet, ertek, forras, onValt, onCl
         )}
 
         {tipus !== 'valasz' && <div className="fp-dok-sav">
-          <span className="fp-dok-nev" title={forras?.fajl}><bdi>{forras?.fajl}</bdi></span>
-          {tipus === 'pdf' && <a href={demoFajlUrl(forras.fajl)} target="_blank" rel="noreferrer">Megnyitás ↗</a>}
+          <span className="fp-dok-nev" />
+          {tipus === 'pdf' && <a href={demoFajlUrl(forras.fajl)} target="_blank" rel="noreferrer">↗</a>}
         </div>}
         <div ref={scrollRef} className={`fp-dok fp-dok-${tipus}`}>
           {tipus === 'pdf' && <PdfNezo forras={forras} />}

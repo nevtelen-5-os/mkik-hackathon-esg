@@ -82,7 +82,7 @@
   {
    "kod": "HIANYZO_SZAMLA",
    "jelentes": "Egy időszak számlája hiányzik",
-   "cim": "Hiányzik a májusi villanyszámla",
+   "cim": "Hiányzó májusi villanyszámla",
    "leiras": "11 villanyszámla van, a május nincs meg. A júniusi számla nyitó mérőállásából pótoltuk: 6 276 kWh.",
    "mezok": [
     "E01",
@@ -99,7 +99,7 @@
   {
    "kod": "HELYESBITO_SZAMLA",
    "jelentes": "Helyesbítő számla – nem szabad kétszer beszámítani",
-   "cim": "Helyesbített márciusi gázszámla",
+   "cim": "Javított márciusi gázszámla",
    "leiras": "A márciusi gázszámlát utólag javították: 4 475 m³ helyett 3 625 m³. Csak a helyes mennyiséget számoltuk.",
    "mezok": [
     "E03",
@@ -116,7 +116,7 @@
  ],
  "reszletek": {
   "E01": {
-   "keplet": "11 villanyszámla elszámolt kWh + május pótolva a júniusi nyitó mérőállásból, ÷ 1000",
+   "keplet": "11 számla + május (pótolva)",
    "forrasok": [
     {
      "fajl": "szamlak/villamos_energia/2025-01_villamos_energia_szamla.pdf",
@@ -187,11 +187,11 @@
    ],
    "lepesek": [
     {
-     "cimke": "11 számla összesen",
+     "cimke": "11 számla",
      "ertek": "72 236 kWh"
     },
     {
-     "cimke": "Május (pótolva: jún. nyitó − ápr. záró)",
+     "cimke": "Május (pótolva)",
      "ertek": "6 276 kWh"
     },
     {
@@ -201,15 +201,15 @@
    ],
    "gyanus": {
     "kod": "HIANYZO_SZAMLA",
-    "szoveg": "A májusi villanyszámla hiányzik. A júniusi nyitó mérőállásból pótoltuk."
+    "szoveg": "Május hiányzik, pótolva."
    }
   },
   "E02": {
-   "keplet": "Nincs napelemes termelés a számlák alapján",
+   "keplet": "Nincs számla",
    "forrasok": []
   },
   "E03": {
-   "keplet": "12 gázszámla elszámolt kWh + márciusi helyesbítő (−8 092 kWh), ÷ 1000",
+   "keplet": "12 számla + márciusi helyesbítés",
    "forrasok": [
     {
      "fajl": "szamlak/foldgaz/2025-01_foldgaz_szamla.pdf",
@@ -292,11 +292,11 @@
    ],
    "gyanus": {
     "kod": "HELYESBITO_SZAMLA",
-    "szoveg": "A márciusi gázszámlát helyesbítették (−850 m³). Csak a helyes értéket számoltuk."
+    "szoveg": "Március helyesbítve."
    }
   },
   "E04": {
-   "keplet": "Nincs távhőszámla",
+   "keplet": "Nincs számla",
    "forrasok": []
   },
   "E05": {
@@ -478,7 +478,7 @@
    ]
   },
   "E07": {
-   "keplet": "Nincs PB-gáz számla",
+   "keplet": "Nincs számla",
    "forrasok": []
   },
   "E08": {
@@ -867,56 +867,56 @@
   {
    "kulcs": "kornyezetvedelmi_szabalyzat",
    "mezo": "P01",
-   "kerdes": "Van írásos környezetvédelmi szabályzatuk?",
+   "kerdes": "Környezetvédelmi szabályzat?",
    "tipus": "igen_nem",
    "valasz": false
   },
   {
    "kulcs": "iso14001",
    "mezo": "P02",
-   "kerdes": "Van ISO 14001 tanúsításuk?",
+   "kerdes": "ISO 14001?",
    "tipus": "igen_nem",
    "valasz": false
   },
   {
    "kulcs": "munkavedelmi_szabalyzat",
    "mezo": "P03",
-   "kerdes": "Van írásos munkavédelmi szabályzatuk?",
+   "kerdes": "Munkavédelmi szabályzat?",
    "tipus": "igen_nem",
    "valasz": true
   },
   {
    "kulcs": "etikai_kodex",
    "mezo": "P04",
-   "kerdes": "Van etikai kódexük vagy korrupcióellenes szabályzatuk?",
+   "kerdes": "Etikai kódex?",
    "tipus": "igen_nem",
    "valasz": false
   },
   {
    "kulcs": "visszaeles_bejelentes",
    "mezo": "P05",
-   "kerdes": "Működtetnek visszaélés-bejelentési rendszert?",
+   "kerdes": "Visszaélés-bejelentő rendszer?",
    "tipus": "igen_nem",
    "valasz": false
   },
   {
    "kulcs": "beszallitoi_kodex",
    "mezo": "P06",
-   "kerdes": "Van beszállítói magatartási kódexük?",
+   "kerdes": "Beszállítói kódex?",
    "tipus": "igen_nem",
    "valasz": false
   },
   {
    "kulcs": "vedett_terulet",
    "mezo": "T03",
-   "kerdes": "A telephely 1 km-en belül van védett természeti területhez (pl. Natura 2000)?",
+   "kerdes": "Védett terület 1 km-en belül?",
    "tipus": "igen_nem",
    "valasz": false
   },
   {
    "kulcs": "korrupcio_eset",
    "mezo": "C01",
-   "kerdes": "Volt korrupció vagy vesztegetés miatti elítélés az elmúlt években?",
+   "kerdes": "Korrupciós elítélés",
    "tipus": "szam",
    "egyseg": "db",
    "valasz": 0
@@ -924,7 +924,7 @@
   {
    "kulcs": "korrupcio_birsag",
    "mezo": "C02",
-   "kerdes": "Mennyi korrupció miatti bírságot fizettek?",
+   "kerdes": "Korrupciós bírság",
    "tipus": "szam",
    "egyseg": "Ft",
    "valasz": 0
@@ -932,7 +932,7 @@
   {
    "kulcs": "majus_villany",
    "mezo": "E01",
-   "kerdes": "Hiányzik a májusi villanyszámla. Pótolhatjuk a júniusi számla nyitó mérőállásából?",
+   "kerdes": "Pótoljuk a júniusi mérőállásból?",
    "tipus": "igen_nem",
    "valasz": true,
    "anomalia": "HIANYZO_SZAMLA"

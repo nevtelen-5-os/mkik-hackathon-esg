@@ -6,7 +6,7 @@ import Jelentes from './screens/Jelentes.jsx'
 import ForrasPanel from './components/ForrasPanel.jsx'
 
 const LEPESEK = [
-  { id: 'feltoltes', cim: 'Dokumentumok' },
+  { id: 'feltoltes', cim: 'Feltöltés' },
   { id: 'ellenorzes', cim: 'Ellenőrzés' },
   { id: 'jelentes', cim: 'Jelentés' },
 ]
@@ -55,12 +55,12 @@ export default function App() {
           {LEPESEK.map((l, i) => (
             <button key={l.id} className="step" disabled={!elerheto[l.id]}
               aria-current={lepes === l.id ? 'step' : undefined} onClick={() => setLepes(l.id)}>
-              {i + 1}. {l.cim}
+              {l.cim}
             </button>
           ))}
         </nav>
         <div className="privacy" title="A dokumentumok ezen a gépen maradnak. Nincs külső MI-szolgáltatás.">
-          <span className="dot" /><span className="label">Helyi feldolgozás</span>
+          <span className="dot" /><span className="label">Helyi</span>
         </div>
       </header>
 
@@ -70,7 +70,7 @@ export default function App() {
         {lepes === 'jelentes' && eredmeny && <Jelentes {...kozos} />}
       </main>
 
-      <footer className="disclaimer">MI-vel készült, nem szakértői tanács. Beküldés előtt nézze át az értékeket.</footer>
+      <footer className="disclaimer">MI-vel készült, nem szakértői tanács.</footer>
 
       {forras && eredmeny && (
         <ForrasPanel

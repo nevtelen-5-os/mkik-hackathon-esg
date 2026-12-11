@@ -89,9 +89,6 @@ export default function Ellenorzes({ eredmeny, mezok, valaszok, onJavit, onValas
     <div className="ell">
       <header className="ell-fej">
         <h1>{eredmeny.cegadatok?.cegnev ?? 'Ellenőrzés'}</h1>
-        <p className="num">
-          {hatra > 0 ? `${osszes} adatból ${kesz} kész. ${hatra} kérdés maradt.` : `Mind a ${osszes} adat kész.`}
-        </p>
       </header>
 
       {anomaliak.length > 0 && (
@@ -108,13 +105,9 @@ export default function Ellenorzes({ eredmeny, mezok, valaszok, onJavit, onValas
                       aria-label={a.sulyossag === 'figyelem' ? 'Figyelem' : 'Tájékoztatás'} />
                     {a.cim}
                   </h3>
-                  <p>{a.leiras}</p>
-                  <ul className="ell-chipek" aria-label="Érintett adatok">
-                    {a.mezok.map((id) => <li key={id}>{nev(id)}</li>)}
-                  </ul>
                   <button type="button" className="btn ell-forras-gomb"
                     onClick={() => onForras(a.mezok[0], a.forras)}>
-                    Megnézem a számlán
+                    Számla
                   </button>
                 </div>
                 {anomaliaKerdes(a.kod).map((q) => (
@@ -134,7 +127,7 @@ export default function Ellenorzes({ eredmeny, mezok, valaszok, onJavit, onValas
           <span className="ell-haladas num" aria-live="polite">{megvalaszolt} / {kerdesek.length}</span>
           {hatra > 0 && (
             <button type="button" className="btn btn-ghost ell-minta" onClick={mintak}>
-              Mintaválaszok kitöltése
+              Minta
             </button>
           )}
         </div>
@@ -146,9 +139,8 @@ export default function Ellenorzes({ eredmeny, mezok, valaszok, onJavit, onValas
       </section>
 
       <div className="ell-lab">
-        {hatra > 0 && <span className="ell-lab-info num">{hatra} kérdés megválaszolatlan</span>}
         <button type="button" className="btn btn-primary ell-tovabb" onClick={() => onLepes('jelentes')}>
-          Tovább a jelentéshez
+          Tovább
         </button>
       </div>
     </div>

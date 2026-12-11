@@ -56,14 +56,14 @@ export default function ExportMenu({ eredmeny, mezok, ertekek }) {
   if (!eredmeny || !mezok) return null
 
   const pontok = [
-    { id: 'pdf', cim: 'Jelentés (PDF)', al: 'VSME B1–B11, a megrendelőnek',
+    { id: 'pdf', cim: 'Jelentés', al: 'PDF',
       fut: () => nyomtat(riportHtml(eredmeny, mezok, ertekek)) },
-    { id: 'kerdoiv', cim: 'Beszállítói kérdőív (PDF)', al: `Kitöltve, ${kerdoiv.kerdesek.length} kérdés`,
+    { id: 'kerdoiv', cim: 'Kérdőív', al: 'PDF',
       fut: () => nyomtat(kerdoivHtml(eredmeny, mezok, ertekek, kerdoiv)) },
     { elvalaszto: true },
-    { id: 'json', cim: 'Gépi beadandó (JSON)', al: fajlNev(eredmeny, 'json'), figy: true,
+    { id: 'json', cim: 'JSON', al: null, figy: true,
       fut: () => letolt(gepiJson(eredmeny, mezok, ertekek).szoveg, fajlNev(eredmeny, 'json'), 'application/json;charset=utf-8') },
-    { id: 'csv', cim: 'Gépi beadandó (CSV)', al: fajlNev(eredmeny, 'csv'), figy: true,
+    { id: 'csv', cim: 'CSV', al: null, figy: true,
       fut: () => letolt('﻿' + gepiCsv(eredmeny, mezok, ertekek).szoveg, fajlNev(eredmeny, 'csv'), 'text/csv;charset=utf-8') },
   ]
 
@@ -85,7 +85,7 @@ export default function ExportMenu({ eredmeny, mezok, ertekek }) {
                   <span className="exp-figy" title={`Hiányzó mezők: ${hianyzik.join(', ')}`}>{hianyzik.length} hiányzik</span>
                 )}
               </span>
-              <span className="exp-al">{p.al}</span>
+              {p.al && <span className="exp-al">{p.al}</span>}
             </button>
           ))}
         </div>
