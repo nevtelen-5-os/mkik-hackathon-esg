@@ -108,9 +108,6 @@ export default function Feltoltes({ onKesz }) {
     }
   }
 
-  const mintaceg = () =>
-    indit(demo.fajlok.map((ut) => ({ ut })), demo.cegadatok?.cegnev ?? 'Mintacég')
-
   const valasztott = (e) => {
     const lista = [...e.target.files].map((file) => ({ ut: file.webkitRelativePath || file.name, file }))
     e.target.value = ''
@@ -155,9 +152,6 @@ export default function Feltoltes({ onKesz }) {
           webkitdirectory="" directory="" />
       </div>
 
-      <div className="fe-minta">
-        <button type="button" className="btn btn-dark" onClick={mintaceg}>Mintacég</button>
-      </div>
     </section>
   )
 }
