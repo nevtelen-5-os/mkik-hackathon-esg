@@ -23,6 +23,17 @@ docker compose down                    # leállítás; a feltöltések törlése
 ```
 Egy image: buildelt frontend, Python 3.12, Tesseract magyar nyelvvel. A port csak a 127.0.0.1-en figyel, a feltöltések a `feltoltesek` volume-ba kerülnek.
 
+### Bérelt szerveren
+
+Üres Linux-szerverre (pl. Ubuntu 24.04, 2 GB memória) négy parancs, IT-csapat nélkül:
+```
+curl -fsSL https://get.docker.com | sudo sh                                # Docker + compose
+git clone https://github.com/nevtelen-5-os/mkik-hackathon-esg.git && cd mkik-hackathon-esg
+sudo docker compose up -d --build                                          # első build 1–3 perc
+curl http://127.0.0.1:8000/api/allapot                                     # {"ok": true, "ocr": true, …}
+```
+Elérés kívülről, jelszó, HTTPS, frissítés, mentés és törlés lépésenként: [docs/SZERVER.md](docs/SZERVER.md).
+
 ### Docker nélkül
 
 | | macOS | Debian / Ubuntu | Windows |
