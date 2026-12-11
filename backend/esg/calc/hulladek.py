@@ -46,7 +46,7 @@ def _viz(g: Gyujto, tetelek: list[Tetel], egyeb: dict | None = None) -> None:
         if tol.year > TARGYEV or ig.year < TARGYEV:
             continue
         p = meroallas_potlas(viz[elo], viz[kov], viz=True) if elo >= 0 and kov >= 0 else None
-        m3 = p[0] if p else valasz_szam(egyeb, hianyzo_kulcs("viz", tol))
+        m3 = p[0] if p else valasz_szam(egyeb, hianyzo_kulcs("viz", tol), viz=True)
         if m3 is not None:
             ossz += m3 * targyev_arany(tol, ig)
             potolt.append(f"{tol.isoformat()} – {ig.isoformat()}")

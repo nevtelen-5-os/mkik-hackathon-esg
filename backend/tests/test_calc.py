@@ -181,3 +181,28 @@ def test_markas_benzin_alfajta_nelkul():
     for nev in ("EVO 95", "Shell V-Power 100", "Super 95 E10"):
         assert energia.uzemanyag_fajta(t(tipus="uzemanyag", mennyiseg=1, egyseg="l", termek=nev)) == "benzin", nev
     assert energia.uzemanyag_fajta(t(tipus="uzemanyag", mennyiseg=1, egyseg="l", termek="Shell V-Power Diesel")) == "gazolaj"
+
+
+def _havi(tipus, ho, menny, egys, nyito, zaro):
+    utolso = {2: 28, 4: 30, 6: 30, 9: 30, 11: 30}.get(ho, 31)
+    return t(tipus=tipus, mennyiseg=menny, egyseg=egys, idoszak_tol=f"2025-{ho:02d}-01",
+             idoszak_ig=f"2025-{ho:02d}-{utolso}", meroallas_nyito=nyito, meroallas_zaro=zaro, szamlaszam=f"{tipus}{ho}",
+             hoertek_mj_m3=34.0, forras=Forras(fajl=f"{tipus}{ho}.pdf", oldal=1))
+
+
+def test_gj_tavho_es_mj_gaz_hianyzo_honap_meroallasbol():
+    # távhő GJ-ban, mérőállás GJ-ban: a hiányzó május 10 GJ = 2777,8 kWh
+    s = energia.sorozat([_havi("tavho", 4, 10, "GJ", 0, 10), _havi("tavho", 6, 10, "GJ", 20, 30)], "távhő", "tavho")
+    assert s.osszeg == pytest.approx(3 * 10 * 277.78)
+    # gáz MJ-ban, mérőállás MJ-ban (hőérték is van, de nem m³): a hiányzó május 36 000 MJ = 10 000 kWh
+    s = energia.sorozat([_havi("foldgaz", 4, 36000, "MJ", 0, 36000), _havi("foldgaz", 6, 36000, "MJ", 72000, 108000)],
+                        "földgáz", "foldgaz")
+    assert s.osszeg == pytest.approx(30000)
+
+
+def test_valasz_mertekegysege_es_ezres_pont():
+    from esg.calc.kozos import szam
+    assert energia.valasz_szam({"k": "30 GJ"}, "k") == pytest.approx(30 * 277.78)
+    assert energia.valasz_szam({"k": "1000 m3"}, "k") is None
+    assert energia.valasz_szam({"k": "1000 m3"}, "k", viz=True) == 1000
+    assert szam("375.500") == 375500 and szam("3,161") == pytest.approx(3.161) and szam("nan") is None

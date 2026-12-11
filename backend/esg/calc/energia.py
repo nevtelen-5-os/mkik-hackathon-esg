@@ -174,16 +174,21 @@ def hianyzo_kulcs(rovid: str, tol: date) -> str:
     return f"hianyzo_{rovid}_{tol.year}_{tol.month:02d}"
 
 
-def valasz_szam(egyeb: Optional[dict], kulcs: str) -> Optional[float]:
+def valasz_szam(egyeb: Optional[dict], kulcs: str, viz: bool = False) -> Optional[float]:
     """A cégvezető válasza számként (pl. '6500', '6 500 kWh'); szöveges válasznál None."""
     if not egyeb or kulcs not in egyeb:
         return None
     v = egyeb[kulcs]
     if isinstance(v, (int, float)) and not isinstance(v, bool):
         return float(v) if v >= 0 else None
-    m = re.fullmatch(r"\s*([\d\s  .,]+?)\s*(kwh|m3|m³)?\s*", str(v), re.I)
+    m = re.fullmatch(r"\s*([\d\s  .,]+?)\s*(kwh|mwh|mj|gj|m3|m³)?\s*", str(v), re.I)
     x = szam(m.group(1)) if m else None
-    return x if x is not None and x >= 0 else None
+    if x is None or x < 0:
+        return None
+    e = (m.group(2) or "").lower()
+    if e in ("m3", "m³"):
+        return x if viz else None  # gáznál m³ hőérték nélkül nem váltható kWh-ra: inkább kérdés marad
+    return {"mwh": x * 1000, "mj": x / _atv()["MJ_per_kWh"], "gj": x * _atv()["kWh_per_GJ"]}.get(e, x)
 
 
 def meroallas_potlas(a: Tetel, b: Tetel, viz: bool = False) -> Optional[tuple[float, str]]:
@@ -200,6 +205,10 @@ def meroallas_potlas(a: Tetel, b: Tetel, viz: bool = False) -> Optional[tuple[fl
         return kul, f"pótolva mérőállásból: {b.meroallas_nyito:g} − {a.meroallas_zaro:g} m³"
     if a.egyseg == "kWh" and _mero_kwh(a):
         return kul, f"pótolva mérőállásból: {b.meroallas_nyito:g} − {a.meroallas_zaro:g} kWh"
+    if a.egyseg in ("MJ", "GJ") and _mero_kwh(a):
+        # a mérőállás a számla egységében (MJ-os gáz, GJ-os távhő): ugyanúgy váltjuk kWh-ra, mint a mennyiséget
+        e = kul / _atv()["MJ_per_kWh"] if a.egyseg == "MJ" else kul * _atv()["kWh_per_GJ"]
+        return e, f"pótolva mérőállásból: ({b.meroallas_nyito:g} − {a.meroallas_zaro:g}) {a.egyseg} → kWh"
     ho = [x.hoertek_mj_m3 for x in (a, b) if x.hoertek_mj_m3]
     if ho:
         h = sum(ho) / len(ho)
@@ -214,7 +223,7 @@ def _mero_kwh(t: Tetel) -> bool:
         return True
     if t.meroallas_nyito is None or t.meroallas_zaro is None:
         return False
-    return abs((t.meroallas_zaro - t.meroallas_nyito) - t.mennyiseg) < 1e-6
+    return abs((t.meroallas_zaro - t.meroallas_nyito) - t.mennyiseg) <= 0.5  # egészre kerekített mérőállás
 
 
 # ---------- fő számítás ----------

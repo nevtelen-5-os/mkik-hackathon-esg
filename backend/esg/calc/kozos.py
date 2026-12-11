@@ -34,7 +34,9 @@ def szam(v: Any) -> Optional[float]:
     s = str(v).strip().replace(" ", "").replace(" ", "")
     if not s:
         return None
-    if "," in s and "." in s:
+    if re.fullmatch(r"-?\d{1,3}(\.\d{3})+", s):  # magyar ezres pont: "375.500" = 375 500
+        s = s.replace(".", "")
+    elif "," in s and "." in s:
         s = s.replace(".", "").replace(",", ".")
     else:
         s = s.replace(",", ".")
@@ -96,7 +98,8 @@ def sor_forras(t: Tablazat, sor: int, szoveg: str | None = None) -> Forras:
 
 def osszesito_sor(ertekek: dict) -> bool:
     """'Összesen' / 'Total' sor (nem adat)."""
-    return any(isinstance(v, str) and norm(v).startswith(("osszesen", "osszes", "total", "mindosszesen"))
+    return any(isinstance(v, str) and (norm(v).startswith(("osszesen", "osszes", "total", "mindosszesen", "evesossz"))
+                                       or norm(v) == "ossz" or v.strip() in ("Σ", "∑"))
                for v in ertekek.values())
 
 

@@ -58,7 +58,7 @@ def elemez(tetelek: list[Tetel], tablazatok: list[Tablazat], valaszok: Valaszok 
             # ugyanaz a szabály dönt, mint a számolásban (energia.meroallas_potlas, energia.valasz_szam)
             potolhato = (elo >= 0 and kov >= 0
                          and meroallas_potlas(szamlak[elo], szamlak[kov], viz=(nev == "víz")) is not None)
-            valaszolt = valasz_szam(valaszok.egyeb if valaszok else None, kulcs) is not None
+            valaszolt = valasz_szam(valaszok.egyeb if valaszok else None, kulcs, viz=(nev == "víz")) is not None
             leiras = (f"Hiányzik a(z) {nev} számlája: {tol.isoformat()} – {ig.isoformat()}. "
                       + ("A mennyiséget a szomszédos számlák mérőállásaiból pótoltuk." if potolhato
                          else "A mennyiséget a cégvezető válaszából pótoltuk." if valaszolt
