@@ -1,0 +1,39 @@
+                         FIKTÍV MINTAADAT – MKIK AI HACKATON – NEM VALÓS DOKUMENTUM
+
+
+
+  Duna-Tisza Minta Energia Zrt.
+  1095 Budapest, Mintakapu u. 1.
+  Adószám: 99999626-2-41 (fiktív)
+
+
+  Villamosenergia-számla
+  Számla sorszáma                          DTM-2025-0102012
+  Számla kelte                             2026.01.06.
+  Fizetési határidő                        2026.01.21.
+  Vevő                                     Precízfém Kft.
+                                           8000 Székesfehérvár, Esztergályos út 7.
+                                           Adószám: 99200562-2-07
+  Felhasználási hely                       8000 Székesfehérvár, Esztergályos út 7.
+  POD azonosító                            HU000130F11-S4794969562
+  Mérő gyári száma                         87463004
+  Elszámolási időszak                      2025.12.01. – 2025.12.31.
+  Nyitó mérőállás                          1 149 037 kWh
+  Záró mérőállás                           1 182 492 kWh
+  Elszámolt fogyasztás                     33 455 kWh
+
+
+  Tétel                                               Mennyiség               Egységár (nettó)   Nettó összeg (Ft)
+  Villamos energia díj                                33 455 kWh              48,60 Ft/kWh       1 625 913
+  Rendszerhasználati díjak                            33 455 kWh              21,35 Ft/kWh       714 264
+  Pénzeszközök (KÁT, szénipari,                       33 455 kWh              3,12 Ft/kWh        104 380
+  kedvezményes)
+                                                                              Nettó összesen     2 444 557
+                                                                              ÁFA 27%            660 030
+                                                                              Fizetendő bruttó   3 104 587
+
+
+
+
+FIKTÍV MINTAADAT – MKIK AI HACKATON – nem valós dokumentum, kizárólag oktatási/verseny célra.                    1. oldal
+

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data:; worker-src blob: data:; child-src blob: data:; style-src 'unsafe-inline'; img-src blob: data:; font-src data:; media-src blob: data:; connect-src blob: data:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lábnyom</title>
+<!--@STYLE style.css-->
+</head>
+<body class="is-empty">
+<header class="top">
+  <button class="brand" id="brand" type="button"><img src="@LOGO@" alt="Magyar Kereskedelmi és Iparkamara" width="84" height="40"><span>Lábnyom</span></button>
+  <span class="topsp"></span>
+  <button class="link" id="btn-new" type="button" hidden>Új cég</button>
+  <button class="status" id="netpill" type="button"><span id="netpill-text">offline · 0 kérés · 0 Ft</span></button>
+</header>
+<div class="egress" id="egress" hidden></div>
+
+<main id="app">
+  <section class="screen" id="screen-doc">
+    <div class="band">
+      <div class="wrap">
+        <div class="lead" id="lead-start">
+          <h1>Húzd ide a céged mappáját.</h1>
+          <div class="row">
+            <button class="btn primary" id="pick-dir" type="button">Mappa</button>
+            <button class="btn" id="pick-files" type="button">Fájlok</button>
+            <button class="btn" id="pick-zip" type="button">ZIP</button>
+          </div>
+          <div class="start-err" id="start-err" role="alert" hidden></div>
+          <input type="file" id="in-dir" webkitdirectory directory multiple hidden>
+          <input type="file" id="in-files" multiple hidden>
+          <input type="file" id="in-zip" accept=".zip,application/zip" hidden>
+          <input type="file" id="in-ref" accept=".json,application/json" hidden>
+        </div>
+        <div class="lead run" id="lead-run" hidden>
+          <div class="kicker">ESG-jelentés 2025</div>
+          <div class="headrow">
+            <h1 id="co"></h1>
+            <div class="row actions">
+              <button class="link" id="btn-selfcheck" type="button">Önellenőrzés</button>
+              <button class="btn" id="btn-pdf" type="button">PDF</button>
+              <button class="btn" id="btn-csv" type="button">CSV</button>
+              <button class="btn primary" id="btn-json" type="button">JSON</button>
+            </div>
+          </div>
+          <div class="runline"><span id="proc-what"></span><span id="proc-sum"></span></div>
+          <div class="keys" id="keys"></div>
+        </div>
+      </div>
+      <div class="progress"><i id="proc-bar"></i></div>
+    </div>
+
+    <div class="wrap">
+      <div class="notes" id="notes"></div>
+      <article class="paper" id="paper">
+        <section id="xq"></section>
+        <table class="doc" id="doc"></table>
+        <section class="docsec" id="anoms"></section>
+        <section class="docsec" id="whatif"></section>
+      </article>
+      <details class="filelist" id="filelist" hidden>
+        <summary id="files-sum">Fájlok</summary>
+        <ul class="files" id="files"></ul>
+      </details>
+    </div>
+  </section>
+
+  <section class="screen wrap" id="screen-review" hidden>
+    <button class="link" id="rv-back" type="button">Vissza</button>
+    <div class="rv-head">
+      <div>
+        <h2 class="rv-title" id="rv-title">Szkennelt sorok</h2>
+        <div class="quiet" id="rv-sub"></div>
+      </div>
+      <div class="row">
+        <button class="btn" id="rv-skip" type="button">Kihagyom</button>
+        <button class="btn primary" id="rv-done" type="button">Kész</button>
+      </div>
+    </div>
+    <div id="rv-groups"></div>
+  </section>
+</main>
+<footer class="disclaimer">MI-vel készült, nem szakértői tanács.</footer>
+
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <div>
+      <div class="muted" id="dr-id"></div>
+      <h3 id="dr-title"></h3>
+    </div>
+    <button class="btn icon" id="dr-close" type="button" aria-label="Bezárás">×</button>
+  </div>
+  <div class="drawer-body">
+    <div class="dr-value" id="dr-value"></div>
+    <div class="dr-formula" id="dr-formula"></div>
+    <div class="items-wrap"><table class="items" id="dr-items"></table></div>
+    <div class="preview" id="dr-preview"></div>
+  </div>
+</aside>
+<div class="scrim" id="scrim" hidden></div>
+
+<div class="netpanel" id="netpanel" hidden>
+  <h4>Adatvédelem</h4>
+  <dl>
+    <dt>Hálózati kérés</dt><dd id="np-req">0</dd>
+    <dt>Megakadályozva</dt><dd id="np-blk">0</dd>
+    <dt>Feldolgozás helye</dt><dd>ez a gép</dd>
+  </dl>
+  <section id="np-cost" hidden>
+    <h4>Költség</h4>
+    <dl id="np-run"></dl>
+    <div class="muted small" id="np-cost-cap"></div>
+    <table class="ctab" id="np-ctab"></table>
+    <div class="muted small" id="np-cost-src"></div>
+  </section>
+  <ul id="np-log"></ul>
+  <button class="btn small" id="np-test" type="button">Próba: adatküldés kifelé</button>
+</div>
+
+<div id="report" class="report"></div>
+
+<!--@DATA-->
+<!--@SCRIPTS-->
+</body>
+</html>

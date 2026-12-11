@@ -1,0 +1,39 @@
+                         FIKTÍV MINTAADAT – MKIK AI HACKATON – NEM VALÓS DOKUMENTUM
+
+
+
+  FlottaMinta Kártya Kft.
+  2040 Budaörs, Kártyás u. 5.
+
+  Üzemanyagkártya havi tranzakciós kivonat – 2025. május
+  Ügyfél                             Precízfém Kft., 8000 Székesfehérvár, Esztergályos út 7.
+  Kivonat száma                      FMK-K-202505-02
+  Tranzakciók száma                  14
+
+Dátum           Kút                             Rendszám       Termék                       Menny.    Egységár Összeg
+                                                                                                      (br.)    (br.)
+2025.05.05.     Szolnok, Thököly út             MNT-203        Gázolaj                      41,86 l   614,18     25 709
+2025.05.06.     Győr, Fehérvári út              MNT-203        Autómosó – prémium           1,00 db   4 990,00   4 990
+                                                               program
+2025.05.08.     Győr, Fehérvári út              MNT-202        Autómosó – prémium           1,00 db   4 990,00   4 990
+                                                               program
+2025.05.09.     Győr, Fehérvári út              MNT-203        Gázolaj                      47,14 l   613,57     28 924
+2025.05.10.     Kecskemét, Izsáki út            MNT-201        Benzin 95                    32,78 l   588,62     19 295
+2025.05.11.     Szolnok, Thököly út             MNT-202        Benzin 95                    27,43 l   583,76     16 013
+2025.05.11.     Székesfehérvár, Budai út        MNT-202        Benzin 95                    35,01 l   585,79     20 509
+2025.05.13.     M0 Gyál pihenő                  MNT-202        Benzin 95                    32,12 l   585,07     18 793
+2025.05.15.     Kecskemét, Izsáki út            MNT-203        Gázolaj                      49,35 l   603,08     29 762
+2025.05.22.     Hegyeshalom határ               MNT-201        Benzin 95                    32,80 l   606,14     19 881
+2025.05.26.     Győr, Fehérvári út              MNT-201        Benzin 95                    43,23 l   603,46     26 088
+2025.05.27.     Debrecen, Kishegyesi út         MNT-203        Gázolaj                      38,23 l   621,24     23 750
+2025.05.30.     M0 Gyál pihenő                  MNT-201        Autómosó – prémium           1,00 db   4 990,00   4 990
+                                                               program
+2025.05.30.     M0 Gyál pihenő                  MNT-203        Gázolaj                      50,91 l   626,82     31 911
+
+  Kivonat végösszege (bruttó): 275 604 Ft. A kivonat nem számla; a gyűjtőszámlát külön küldjük.
+
+
+
+
+FIKTÍV MINTAADAT – MKIK AI HACKATON – nem valós dokumentum, kizárólag oktatási/verseny célra.                            1. oldal
+

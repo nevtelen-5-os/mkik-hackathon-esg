@@ -1,0 +1,36 @@
+                         FIKTÍV MINTAADAT – MKIK AI HACKATON – NEM VALÓS DOKUMENTUM
+
+
+
+  Fejér Minta Vízművek Kft.
+  8000 Székesfehérvár, Forrás u. 4.
+  Adószám: 99999813-2-41 (fiktív)
+
+
+  Víz- és csatornaszolgáltatási számla
+  Számla sorszáma                          FMV-2025-0400023
+  Számla kelte                             2025.10.10.
+  Fizetési határidő                        2025.10.25.
+  Vevő                                     Precízfém Kft.
+                                           8000 Székesfehérvár, Esztergályos út 7.
+                                           Adószám: 99200562-2-07
+  Felhasználási hely                       8000 Székesfehérvár, Esztergályos út 7.
+  Elszámolási időszak                      2025.07.01. – 2025.09.30.
+  Nyitó mérőállás                          9 529 m³
+  Záró mérőállás                           9 900 m³
+  Vízfogyasztás                            371 m³
+  Csatornahasználat                        371 m³
+
+
+  Tétel                                               Mennyiség               Egységár (nettó)   Nettó összeg (Ft)
+  Ivóvíz díj                                          371 m³                  412,00 Ft/m³       152 852
+  Csatornadíj                                         371 m³                  498,50 Ft/m³       184 944
+                                                                              Nettó összesen     337 796
+                                                                              ÁFA 27%            91 205
+                                                                              Fizetendő bruttó   429 001
+
+
+
+
+FIKTÍV MINTAADAT – MKIK AI HACKATON – nem valós dokumentum, kizárólag oktatási/verseny célra.                    1. oldal
+

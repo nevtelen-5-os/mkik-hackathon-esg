@@ -1,0 +1,43 @@
+                         FIKTÍV MINTAADAT – MKIK AI HACKATON – NEM VALÓS DOKUMENTUM
+
+
+
+  FlottaMinta Kártya Kft.
+  2040 Budaörs, Kártyás u. 5.
+
+  Üzemanyagkártya havi tranzakciós kivonat – 2025. január
+  Ügyfél                            Kovászos Kenyér Kft., 6000 Kecskemét, Sütőház utca 14.
+  Kivonat száma                     FMK-K-202501-01
+  Tranzakciók száma                 21
+
+Dátum           Kút                             Rendszám       Termék                       Menny.    Egységár Összeg
+                                                                                                      (br.)    (br.)
+2025.01.01.     Cegléd, Pesti út                MNT-101        Gázolaj                      43,47 l   621,48   27 016
+2025.01.01.     M3 Füzesabony pihenő            MNT-103        Gázolaj                      30,38 l   607,18   18 446
+2025.01.01.     M5 Kiskunfélegyháza P+K         MNT-102        Gázolaj                      59,76 l   625,38   37 373
+2025.01.02.     M1 Tatabánya pihenő             MNT-101        Gázolaj                      58,25 l   607,43   35 383
+2025.01.03.     Szolnok, Thököly út             MNT-103        Gázolaj                      45,27 l   601,30   27 221
+2025.01.05.     Debrecen, Kishegyesi út         MNT-103        Gázolaj                      38,41 l   609,85   23 424
+2025.01.06.     Hatvan, Rákóczi út              MNT-102        Gázolaj                      55,13 l   614,18   33 860
+2025.01.07.     Szeged, Kossuth Lajos sgt.      MNT-102        Gázolaj                      46,74 l   621,90   29 067
+2025.01.08.     M3 Füzesabony pihenő            MNT-104        Benzin 95                    32,59 l   589,01   19 196
+2025.01.08.     Szeged, Kossuth Lajos sgt.      MNT-101        Gázolaj                      28,82 l   597,35   17 216
+2025.01.10.     Cegléd, Pesti út                MNT-101        Gázolaj                      38,59 l   596,09   23 003
+2025.01.13.     Szolnok, Thököly út             MNT-102        Gázolaj                      46,06 l   608,14   28 011
+2025.01.13.     Székesfehérvár, Budai út        MNT-104        Benzin 95                    29,44 l   602,57   17 740
+2025.01.14.     Szolnok, Thököly út             MNT-101        Gázolaj                      53,01 l   614,43   32 571
+2025.01.19.     Hegyeshalom határ               MNT-101        Gázolaj                      36,71 l   597,60   21 938
+2025.01.19.     M1 Tatabánya pihenő             MNT-104        Benzin 95                    29,29 l   609,93   17 865
+2025.01.19.     M5 Kiskunfélegyháza P+K         MNT-102        Gázolaj                      59,40 l   630,28   37 439
+2025.01.20.     M0 Gyál pihenő                  MNT-103        Gázolaj                      36,23 l   624,13   22 612
+2025.01.22.     Kecskemét, Izsáki út            MNT-101        Gázolaj                      36,41 l   601,48   21 900
+2025.01.22.     M5 Kiskunfélegyháza P+K         MNT-101        Gázolaj                      40,76 l   606,01   24 701
+2025.01.28.     M3 Füzesabony pihenő            MNT-103        Gázolaj                      40,50 l   617,21   24 997
+
+  Kivonat végösszege (bruttó): 540 977 Ft. A kivonat nem számla; a gyűjtőszámlát külön küldjük.
+
+
+
+
+FIKTÍV MINTAADAT – MKIK AI HACKATON – nem valós dokumentum, kizárólag oktatási/verseny célra.                       1. oldal
+

@@ -1,0 +1,7 @@
+## sheet Munkabalesetek
+["Kovászos Kenyér Kft. – munkabaleseti nyilvántartás és eseménynapló, 2025","","","",""]
+["","","","",""]
+["Dátum","Munkakör","Leírás","Munkaképtelenség (nap)","Halálos"]
+["2025-03-18","pék","Égési sérülés a kemence ajtajánál (alkar)",6,"nem"]
+["","","","",""]
+["FIKTÍV MINTAADAT – MKIK AI HACKATON","","","",""]

@@ -1,0 +1,36 @@
+                         FIKTÍV MINTAADAT – MKIK AI HACKATON – NEM VALÓS DOKUMENTUM
+
+
+
+  FlottaMinta Kártya Kft.
+  2040 Budaörs, Kártyás u. 5.
+
+  Üzemanyagkártya havi tranzakciós kivonat – 2025. április
+  Ügyfél                             Precízfém Kft., 8000 Székesfehérvár, Esztergályos út 7.
+  Kivonat száma                      FMK-K-202504-02
+  Tranzakciók száma                  13
+
+Dátum           Kút                             Rendszám       Termék                       Menny.    Egységár Összeg
+                                                                                                      (br.)    (br.)
+2025.04.01.     Szolnok, Thököly út             MNT-203        Gázolaj                      54,43 l   628,47     34 208
+2025.04.03.     Székesfehérvár, Budai út        MNT-203        Gázolaj                      38,37 l   603,10     23 141
+2025.04.05.     Győr, Fehérvári út              MNT-202        Benzin 95                    36,00 l   586,90     21 128
+2025.04.11.     Cegléd, Pesti út                MNT-203        Gázolaj                      27,64 l   614,75     16 992
+2025.04.17.     Debrecen, Kishegyesi út         MNT-202        Benzin 95                    29,60 l   605,43     17 921
+2025.04.17.     Székesfehérvár, Budai út        MNT-201        Benzin 95                    31,46 l   592,54     18 641
+2025.04.17.     Székesfehérvár, Budai út        MNT-203        Gázolaj                      37,30 l   600,87     22 412
+2025.04.20.     Kecskemét, Izsáki út            MNT-203        Gázolaj                      44,69 l   613,00     27 395
+2025.04.26.     Hatvan, Rákóczi út              MNT-203        Gázolaj                      52,48 l   623,94     32 744
+2025.04.28.     Győr, Fehérvári út              MNT-201        Benzin 95                    33,52 l   589,50     19 760
+2025.04.28.     Hegyeshalom határ               MNT-202        Benzin 95                    34,30 l   582,84     19 992
+2025.04.29.     M3 Füzesabony pihenő            MNT-201        Benzin 95                    41,45 l   599,84     24 864
+2025.04.30.     Cegléd, Pesti út                MNT-202        Autómosó – prémium           1,00 db   4 990,00   4 990
+                                                               program
+
+  Kivonat végösszege (bruttó): 284 188 Ft. A kivonat nem számla; a gyűjtőszámlát külön küldjük.
+
+
+
+
+FIKTÍV MINTAADAT – MKIK AI HACKATON – nem valós dokumentum, kizárólag oktatási/verseny célra.                            1. oldal
+

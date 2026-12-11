@@ -1,0 +1,168 @@
+                         FIKTÍV MINTAADAT – MKIK AI HACKATON – NEM VALÓS DOKUMENTUM
+
+
+
+  FlottaMinta Kártya Kft.
+  2040 Budaörs, Kártyás u. 5.
+
+  Üzemanyagkártya havi tranzakciós kivonat – 2025.
+  szeptember
+  Ügyfél                             Tiszaút Trans Kft., 5000 Szolnok, Kamionos út 31.
+  Kivonat száma                      FMK-K-202509-03
+  Tranzakciók száma                  125
+
+Dátum           Kút                             Rendszám       Termék                       Menny.     Egységár Összeg
+                                                                                                       (br.)    (br.)
+2025.09.01.     Cegléd, Pesti út                MNT-304        Gázolaj                      232,76 l   628,06   146 186
+2025.09.01.     M5 Kiskunfélegyháza P+K         MNT-307        Gázolaj                      270,14 l   618,41   167 058
+2025.09.01.     Szolnok, Thököly út             MNT-350        Gázolaj                      49,99 l    599,15   29 952
+2025.09.02.     Debrecen, Kishegyesi út         MNT-308        Gázolaj                      366,34 l   595,83   218 278
+2025.09.02.     Debrecen, Kishegyesi út         MNT-309        Gázolaj                      238,60 l   606,49   144 709
+2025.09.02.     Kecskemét, Izsáki út            MNT-308        Gázolaj                      335,91 l   600,67   201 772
+2025.09.02.     M1 Tatabánya pihenő             MNT-301        AdBlue                       37,12 l    189,00   7 016
+2025.09.02.     M1 Tatabánya pihenő             MNT-301        Gázolaj                      328,00 l   609,12   199 792
+2025.09.02.     M1 Tatabánya pihenő             MNT-303        Gázolaj                      358,34 l   603,27   216 176
+2025.09.02.     M3 Füzesabony pihenő            MNT-311        AdBlue                       21,18 l    189,00   4 003
+2025.09.02.     M3 Füzesabony pihenő            MNT-311        Gázolaj                      372,25 l   614,18   228 629
+2025.09.02.     Székesfehérvár, Budai út        MNT-313        Gázolaj                      230,76 l   595,86   137 501
+2025.09.03.     M0 Gyál pihenő                  MNT-303        Gázolaj                      351,91 l   604,36   212 682
+2025.09.03.     M3 Füzesabony pihenő            MNT-301        Gázolaj                      308,61 l   617,20   190 475
+2025.09.03.     M3 Füzesabony pihenő            MNT-302        Gázolaj                      315,07 l   612,89   193 104
+2025.09.05.     M5 Kiskunfélegyháza P+K         MNT-310        AdBlue                       25,04 l    189,00   4 733
+2025.09.05.     M5 Kiskunfélegyháza P+K         MNT-310        Gázolaj                      303,24 l   618,32   187 498
+2025.09.05.     M5 Kiskunfélegyháza P+K         MNT-310        Gázolaj                      377,55 l   619,98   234 073
+2025.09.05.     Szolnok, Thököly út             MNT-305        Gázolaj                      257,66 l   608,60   156 811
+2025.09.06.     Cegléd, Pesti út                MNT-351        Benzin 95                    42,90 l    590,12   25 316
+2025.09.06.     Hatvan, Rákóczi út              MNT-307        AdBlue                       28,56 l    189,00   5 398
+2025.09.06.     Hatvan, Rákóczi út              MNT-307        Gázolaj                      336,53 l   628,49   211 507
+2025.09.06.     Kecskemét, Izsáki út            MNT-307        Gázolaj                      268,89 l   603,66   162 319
+2025.09.06.     M3 Füzesabony pihenő            MNT-307        Gázolaj                      270,77 l   606,44   164 206
+2025.09.06.     M3 Füzesabony pihenő            MNT-312        Gázolaj                      350,03 l   609,96   213 503
+2025.09.07.     Győr, Fehérvári út              MNT-303        Gázolaj                      288,96 l   602,37   174 060
+2025.09.07.     Hatvan, Rákóczi út              MNT-309        Gázolaj                      278,19 l   608,77   169 355
+2025.09.07.     M1 Tatabánya pihenő             MNT-301        Gázolaj                      289,71 l   628,80   182 168
+2025.09.07.     Szeged, Kossuth Lajos sgt.      MNT-307        AdBlue                       23,65 l    189,00   4 470
+2025.09.07.     Szeged, Kossuth Lajos sgt.      MNT-307        Gázolaj                      331,90 l   615,38   204 246
+2025.09.07.     Szolnok, Thököly út             MNT-304        Gázolaj                      329,13 l   598,21   196 890
+2025.09.07.     Szolnok, Thököly út             MNT-305        Gázolaj                      269,54 l   610,14   164 457
+2025.09.08.     Debrecen, Kishegyesi út         MNT-308        AdBlue                       35,70 l    189,00   6 747
+2025.09.08.     Debrecen, Kishegyesi út         MNT-308        Gázolaj                      236,10 l   593,76   140 186
+2025.09.08.     Szeged, Kossuth Lajos sgt.      MNT-302        Gázolaj                      372,56 l   610,93   227 608
+2025.09.09.     Cegléd, Pesti út                MNT-308        Gázolaj                      360,04 l   619,16   222 921
+2025.09.09.     M5 Kiskunfélegyháza P+K         MNT-304        Gázolaj                      230,51 l   623,42   143 704
+2025.09.09.     Szolnok, Thököly út             MNT-351        Benzin 95                    37,42 l    580,12   21 708
+2025.09.09.     Székesfehérvár, Budai út        MNT-301        Gázolaj                      292,74 l   623,40   182 494
+2025.09.09.     Székesfehérvár, Budai út        MNT-303        Gázolaj                      339,33 l   621,98   211 055
+
+
+
+FIKTÍV MINTAADAT – MKIK AI HACKATON – nem valós dokumentum, kizárólag oktatási/verseny célra.                           1. oldal
+                         FIKTÍV MINTAADAT – MKIK AI HACKATON – NEM VALÓS DOKUMENTUM
+
+
+
+Dátum           Kút                             Rendszám       Termék                       Menny.     Egységár Összeg
+                                                                                                       (br.)    (br.)
+2025.09.09.     Székesfehérvár, Budai út        MNT-304        Gázolaj                      332,66 l   621,85   206 863
+2025.09.11.     Kecskemét, Izsáki út            MNT-310        AdBlue                       34,71 l    189,00   6 560
+2025.09.11.     Kecskemét, Izsáki út            MNT-310        Gázolaj                      327,27 l   605,68   198 222
+2025.09.11.     M3 Füzesabony pihenő            MNT-313        Gázolaj                      347,52 l   617,41   214 562
+2025.09.13.     Cegléd, Pesti út                MNT-310        Gázolaj                      263,46 l   615,12   162 059
+2025.09.13.     Hatvan, Rákóczi út              MNT-306        Gázolaj                      313,49 l   607,55   190 460
+2025.09.13.     Hegyeshalom határ               MNT-351        Benzin 95                    31,96 l    590,21   18 863
+2025.09.13.     M0 Gyál pihenő                  MNT-306        AdBlue                       28,65 l    189,00   5 415
+2025.09.13.     M0 Gyál pihenő                  MNT-306        Gázolaj                      264,85 l   628,18   166 372
+2025.09.13.     M0 Gyál pihenő                  MNT-306        Gázolaj                      295,98 l   596,56   176 571
+2025.09.13.     M1 Tatabánya pihenő             MNT-302        Gázolaj                      294,03 l   595,14   174 989
+2025.09.14.     Hegyeshalom határ               MNT-308        Gázolaj                      137,39 l   606,01   83 260
+2025.09.14.     M0 Gyál pihenő                  MNT-305        Gázolaj                      312,20 l   620,82   193 820
+2025.09.14.     M5 Kiskunfélegyháza P+K         MNT-312        Gázolaj                      347,81 l   616,10   214 286
+2025.09.14.     Székesfehérvár, Budai út        MNT-309        Gázolaj                      306,94 l   609,09   186 954
+2025.09.15.     Debrecen, Kishegyesi út         MNT-303        Gázolaj                      126,27 l   629,56   79 495
+2025.09.15.     M3 Füzesabony pihenő            MNT-301        Gázolaj                      298,43 l   600,54   179 220
+2025.09.16.     Cegléd, Pesti út                MNT-306        Gázolaj                      236,16 l   598,94   141 445
+2025.09.16.     M1 Tatabánya pihenő             MNT-311        Gázolaj                      350,05 l   602,15   210 782
+2025.09.17.     Győr, Fehérvári út              MNT-309        Gázolaj                      253,41 l   613,85   155 555
+2025.09.17.     Hatvan, Rákóczi út              MNT-305        AdBlue                       42,24 l    189,00   7 983
+2025.09.17.     Hatvan, Rákóczi út              MNT-305        Gázolaj                      307,33 l   612,66   188 289
+2025.09.17.     Hatvan, Rákóczi út              MNT-306        AdBlue                       22,80 l    189,00   4 309
+2025.09.17.     Hatvan, Rákóczi út              MNT-306        Gázolaj                      251,70 l   629,82   158 526
+2025.09.17.     M1 Tatabánya pihenő             MNT-313        Gázolaj                      316,97 l   604,56   191 629
+2025.09.17.     M3 Füzesabony pihenő            MNT-307        Gázolaj                      282,74 l   624,35   176 530
+2025.09.17.     Szolnok, Thököly út             MNT-303        Gázolaj                      312,75 l   620,68   194 117
+2025.09.18.     Debrecen, Kishegyesi út         MNT-307        Gázolaj                      274,09 l   616,53   168 984
+2025.09.18.     M0 Gyál pihenő                  MNT-301        Gázolaj                      229,86 l   612,16   140 712
+2025.09.18.     M5 Kiskunfélegyháza P+K         MNT-308        Gázolaj                      252,46 l   599,14   151 260
+2025.09.19.     Hegyeshalom határ               MNT-310        AdBlue                       29,31 l    189,00   5 540
+2025.09.19.     Hegyeshalom határ               MNT-310        Gázolaj                      370,33 l   627,48   232 375
+2025.09.19.     Szolnok, Thököly út             MNT-312        Gázolaj                      287,87 l   602,11   173 331
+2025.09.20.     Kecskemét, Izsáki út            MNT-304        AdBlue                       42,20 l    189,00   7 976
+2025.09.20.     Kecskemét, Izsáki út            MNT-304        Gázolaj                      374,80 l   611,29   229 112
+2025.09.20.     M3 Füzesabony pihenő            MNT-305        AdBlue                       38,43 l    189,00   7 263
+2025.09.20.     M3 Füzesabony pihenő            MNT-305        Gázolaj                      229,51 l   624,97   143 436
+2025.09.21.     Győr, Fehérvári út              MNT-309        Gázolaj                      364,12 l   629,88   229 351
+2025.09.21.     Hatvan, Rákóczi út              MNT-350        Gázolaj                      40,40 l    602,20   24 329
+2025.09.21.     M0 Gyál pihenő                  MNT-305        Gázolaj                      320,33 l   623,55   199 741
+2025.09.21.     Szolnok, Thököly út             MNT-302        AdBlue                       37,81 l    189,00   7 146
+2025.09.21.     Szolnok, Thököly út             MNT-302        Gázolaj                      293,25 l   606,74   177 927
+2025.09.22.     Hatvan, Rákóczi út              MNT-310        Gázolaj                      187,24 l   600,45   112 427
+2025.09.22.     Szolnok, Thököly út             MNT-313        AdBlue                       33,17 l    189,00   6 269
+2025.09.22.     Szolnok, Thököly út             MNT-313        Gázolaj                      345,64 l   602,75   208 333
+2025.09.23.     Győr, Fehérvári út              MNT-309        Gázolaj                      269,38 l   615,64   165 840
+2025.09.23.     Kecskemét, Izsáki út            MNT-350        Gázolaj                      38,27 l    599,80   22 954
+2025.09.23.     M1 Tatabánya pihenő             MNT-302        AdBlue                       33,62 l    189,00   6 354
+2025.09.23.     M1 Tatabánya pihenő             MNT-302        Gázolaj                      320,34 l   620,66   198 823
+
+
+
+FIKTÍV MINTAADAT – MKIK AI HACKATON – nem valós dokumentum, kizárólag oktatási/verseny célra.                           2. oldal
+                         FIKTÍV MINTAADAT – MKIK AI HACKATON – NEM VALÓS DOKUMENTUM
+
+
+
+Dátum           Kút                             Rendszám       Termék                       Menny.     Egységár Összeg
+                                                                                                       (br.)    (br.)
+2025.09.23.     M1 Tatabánya pihenő             MNT-305        Gázolaj                      275,97 l   601,81   166 083
+2025.09.23.     M1 Tatabánya pihenő             MNT-313        AdBlue                       40,39 l    189,00   7 634
+2025.09.23.     M1 Tatabánya pihenő             MNT-313        Gázolaj                      317,74 l   615,97   195 720
+2025.09.23.     Székesfehérvár, Budai út        MNT-301        AdBlue                       31,33 l    189,00   5 921
+2025.09.23.     Székesfehérvár, Budai út        MNT-301        Gázolaj                      302,79 l   622,29   188 423
+2025.09.24.     Kecskemét, Izsáki út            MNT-306        AdBlue                       29,70 l    189,00   5 613
+2025.09.24.     Kecskemét, Izsáki út            MNT-306        Gázolaj                      352,61 l   608,87   214 693
+2025.09.24.     M1 Tatabánya pihenő             MNT-311        Gázolaj                      279,25 l   615,75   171 949
+2025.09.24.     Szolnok, Thököly út             MNT-313        Gázolaj                      344,70 l   598,54   206 316
+2025.09.25.     Debrecen, Kishegyesi út         MNT-304        AdBlue                       33,97 l    189,00   6 420
+2025.09.25.     Debrecen, Kishegyesi út         MNT-304        Gázolaj                      379,32 l   623,14   236 370
+2025.09.25.     Győr, Fehérvári út              MNT-302        AdBlue                       31,26 l    189,00   5 908
+2025.09.25.     Győr, Fehérvári út              MNT-302        Gázolaj                      271,51 l   594,85   161 507
+2025.09.25.     M5 Kiskunfélegyháza P+K         MNT-306        Gázolaj                      354,13 l   594,90   210 673
+2025.09.25.     Szeged, Kossuth Lajos sgt.      MNT-311        AdBlue                       40,27 l    189,00   7 611
+2025.09.25.     Szeged, Kossuth Lajos sgt.      MNT-311        Gázolaj                      351,21 l   628,02   220 568
+2025.09.25.     Szolnok, Thököly út             MNT-309        Gázolaj                      266,28 l   612,81   163 178
+2025.09.26.     Debrecen, Kishegyesi út         MNT-306        Gázolaj                      244,13 l   609,91   148 896
+2025.09.26.     Győr, Fehérvári út              MNT-310        Gázolaj                      344,22 l   624,85   215 086
+2025.09.26.     M1 Tatabánya pihenő             MNT-311        Gázolaj                      258,71 l   614,96   159 097
+2025.09.26.     M3 Füzesabony pihenő            MNT-308        Gázolaj                      254,63 l   609,61   155 225
+2025.09.27.     Cegléd, Pesti út                MNT-311        Gázolaj                      360,10 l   625,77   225 340
+2025.09.27.     M3 Füzesabony pihenő            MNT-303        Gázolaj                      299,75 l   627,87   188 203
+2025.09.28.     Hatvan, Rákóczi út              MNT-305        AdBlue                       27,27 l    189,00   5 154
+2025.09.28.     Hatvan, Rákóczi út              MNT-305        Gázolaj                      347,22 l   612,56   212 694
+2025.09.28.     Kecskemét, Izsáki út            MNT-304        Gázolaj                      280,50 l   597,18   167 508
+2025.09.28.     Székesfehérvár, Budai út        MNT-312        Gázolaj                      357,66 l   624,96   223 523
+2025.09.29.     M5 Kiskunfélegyháza P+K         MNT-307        Gázolaj                      275,68 l   620,14   170 961
+2025.09.29.     Szeged, Kossuth Lajos sgt.      MNT-312        AdBlue                       27,83 l    189,00   5 260
+2025.09.29.     Szeged, Kossuth Lajos sgt.      MNT-312        Gázolaj                      373,45 l   594,34   221 956
+2025.09.29.     Szolnok, Thököly út             MNT-308        Gázolaj                      365,25 l   619,80   226 384
+2025.09.30.     Győr, Fehérvári út              MNT-309        Gázolaj                      132,38 l   618,31   81 852
+2025.09.30.     Hegyeshalom határ               MNT-302        Gázolaj                      254,38 l   614,31   156 268
+2025.09.30.     Kecskemét, Izsáki út            MNT-312        AdBlue                       20,86 l    189,00   3 943
+2025.09.30.     Kecskemét, Izsáki út            MNT-312        Gázolaj                      253,28 l   622,82   157 748
+2025.09.30.     M0 Gyál pihenő                  MNT-309        Gázolaj                      255,42 l   607,64   155 204
+
+  Kivonat végösszege (bruttó): 17 476 275 Ft. A kivonat nem számla; a gyűjtőszámlát külön küldjük.
+
+
+
+
+FIKTÍV MINTAADAT – MKIK AI HACKATON – nem valós dokumentum, kizárólag oktatási/verseny célra.                           3. oldal
+
