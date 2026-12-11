@@ -13,21 +13,33 @@ from ..models import Forras, Mennyiseg, Tetel
 
 # ---------------------------------------------------------------- számok, dátumok
 # magyar szám: "35 313", "45,62", "−850", "1 234 567,5" (ezres tagolás szóközzel / nem törő szóközzel)
-SZAM = r"[-−–]?\d{1,3}(?:[   ]\d{3})+(?:,\d+)?|[-−–]?\d+(?:,\d+)?"
+SP = "[ \u00a0\u202f\u2009]"  # szóköz, nem törő szóköz, keskeny nem törő szóköz, keskeny szóköz
+SZAM = (rf"[-−–]?\d{{1,3}}(?:{SP}\d{{3}})+(?:,\d+)?"          # 10 870 / 1 234,5
+        rf"|[-−–]?\d{{1,3}}(?:\.\d{{3}})+(?:,\d+)?(?![\d.])"  # 10.870 / 1.234,5 (ponttal tagolt ezres)
+        rf"|[-−–]?\d+(?:,\d+)?")
 DATUM = r"\d{4}\.\s?\d{1,2}\.\s?\d{1,2}\.?"
+HONAPOK = ["január", "február", "március", "április", "május", "június", "július", "augusztus", "szeptember",
+           "október", "november", "december"]
+DATUM_SZOVEG = r"\d{4}\.\s?(?:" + "|".join(HONAPOK) + r")\s+\d{1,2}\.?"
 ENERGIA_EGYSEG = r"(kWh|MWh|m³|m3|MJ|GJ)"
 
 
 def hu(s: str) -> float:
     """Magyar számformátum -> float ('1 234,56' -> 1234.56, '−850' -> -850)."""
     s = str(s).strip().replace("−", "-").replace("–", "-")
-    s = re.sub(r"[   ]", "", s)
+    s = re.sub(SP, "", s)
     if "," in s:
         s = s.replace(".", "").replace(",", ".")
+    elif re.fullmatch(r"-?\d{1,3}(?:\.\d{3})+", s):
+        s = s.replace(".", "")
     return float(s)
 
 
 def iso(d: str) -> str:
+    for i, h in enumerate(HONAPOK, start=1):  # "2025. július 1." -> 2025-07-01
+        if h in d.lower():
+            y, n = re.findall(r"\d+", d)[:2]
+            return f"{y}-{i:02d}-{int(n):02d}"
     y, m, n = re.findall(r"\d+", d)[:3]
     return f"{y}-{int(m):02d}-{int(n):02d}"
 
@@ -71,13 +83,14 @@ def doc_tipus(rel: str, sz: str) -> str:
 # ---------------------------------------------------------------- közös fejadatok
 def fejadatok(sz: str) -> dict:
     d: dict = {}
-    m = _keres(r"(?:Számla sorszáma|Számlaszám|Számla száma|Bizonylatszám)\s*:?\s*([A-Z0-9][\w/\-.]*)", sz)
+    m = _keres(r"(?:Számla sorszáma|Számlaszám|Számla száma|Bizonylatszám)\s*:?\s*([A-Za-z0-9][\w/\-.]*\d[\w/\-.]*)", sz)
     if m:
         d["szamlaszam"] = m.group(1)
-    m = _keres(rf"(?:(?:Elszámolási|Teljesítési|Számlázási|Fogyasztási)\s+)?időszak[a]?\s*:?\s*({DATUM})\s*[–\-—]\s*({DATUM})", sz)
+    D = rf"(?:{DATUM}|{DATUM_SZOVEG})"
+    m = _keres(rf"(?:(?:Elszámolási|Teljesítési|Számlázási|Fogyasztási)\s+)?időszak[a]?\s*:?\s*({D})\s*[–\-—]\s*({D})", sz)
     if m:
         d["idoszak_tol"], d["idoszak_ig"] = iso(m.group(1)), iso(m.group(2))
-    m = _keres(rf"Nettó (?:összesen|érték összesen|végösszeg)\s*:?\s*({SZAM})", sz)
+    m = _keres(rf"Nettó (?:összesen|érték összesen|végösszeg|összeg|érték)\s*(?:\(Ft\))?\s*:?\s*({SZAM})\s*(?:Ft)?(?:\s|$)", sz)
     if m:
         d["osszeg_ft"] = hu(m.group(1))
     else:
@@ -86,7 +99,8 @@ def fejadatok(sz: str) -> dict:
             d["osszeg_ft"] = hu(m.group(1))
             d["megjegyzes"] = "osszeg_ft bruttó (nettó nincs a dokumentumon)"
     if re.search(r"helyesbítő|sztornó|módosító számla", sz, re.I):
-        m = _keres(r"(?:Helyesbített|Eredeti|Módosított|Sztornózott) számla(?: sorszáma)?\s*:?\s*([A-Z0-9][\w/\-.]*)", sz)
+        m = _keres(r"(?:Helyesbített|Eredeti|Módosított|Sztornózott) számla(?: sorszáma| száma)?\s*:?\s*"
+                   r"([A-Za-z0-9][\w/\-.]*\d[\w/\-.]*)", sz)
         if m:
             d["helyesbitett_szamlaszam"] = m.group(1)
     if re.search(r"származási garancia|zöldáram|megújuló forrásból származ|zöld ?energia[- ]igazolás|"
@@ -95,9 +109,14 @@ def fejadatok(sz: str) -> dict:
     return d
 
 
-def _sor(sz: str, minta: str):
-    """Az első sor, amelyre a minta illeszkedik: (match, sor-szöveg)."""
+NEM_FO_SOR = re.compile(r"^\s*(?:Eredeti|Különbözet|Eltérés|Helyesbítés oka|Indok)", re.I)
+
+
+def _sor(sz: str, minta: str, kizar: Optional[re.Pattern] = None):
+    """Az első sor, amelyre a minta illeszkedik: (match, sor-szöveg). `kizar`: ezek a sorok nem jöhetnek szóba."""
     for sor in sz.splitlines():
+        if kizar is not None and kizar.search(sor):
+            continue
         m = re.search(minta, sor, re.I)
         if m:
             return m, sor.strip()
@@ -116,11 +135,14 @@ def _mero(sz: str, egys_re: str) -> dict:
 # ---------------------------------------------------------------- számla -> 1 tétel
 FO_CIMKE = {
     "villamos_energia": r"(?:Elszámolt fogyasztás|Hálózatból vételezett(?: energia)?|Vételezett (?:energia|mennyiség)|"
-                        r"Fogyasztás összesen|Felhasznált energia|Elszámolt energia|Elszámolt mennyiség)",
-    "foldgaz": r"(?:Elszámolt (?:energia|hőmennyiség|energiamennyiség|gázenergia|mennyiség)|Felhasznált energia)",
+                        r"Fogyasztás összesen|Felhasznált energia|Elszámolt (?:villamos ?)?energia|Elszámolt mennyiség|"
+                        r"Fogyasztott (?:mennyiség|energia)|Felhasznált mennyiség)",
+    "foldgaz": r"(?:Elszámolt (?:energia|hőmennyiség|energiamennyiség|gázenergia|mennyiség)|Felhasznált energia|"
+               r"Fogyasztott (?:energia|mennyiség))",
     "tavho": r"(?:Elszámolt hőmennyiség|Elszámolt hő|Hőfogyasztás|Felhasznált hőmennyiség|Hőmennyiség|"
-             r"Elszámolt energia|Elszámolt mennyiség|Fogyasztás)",
-    "viz": r"(?:Vízfogyasztás|Ivóvíz[- ]fogyasztás|Elfogyasztott víz|Vízmennyiség|Elszámolt vízmennyiség)",
+             r"Elszámolt energia|Elszámolt mennyiség|Fogyasztott (?:hő)?mennyiség|Fogyasztás)",
+    "viz": r"(?:Vízfogyasztás|Ivóvíz[- ]fogyasztás|Elfogyasztott víz|Vízmennyiség|Elszámolt vízmennyiség|"
+           r"Fogyasztott (?:víz)?mennyiség)",
 }
 FO_EGYSEG = {"villamos_energia": r"(kWh|MWh)", "foldgaz": r"(kWh|MJ|GJ)", "tavho": r"(GJ|MJ|kWh|MWh)",
              "viz": r"(m³|m3)"}
@@ -132,6 +154,17 @@ def _mennyiseg_ertek(szam_s: str, egys_s: str) -> tuple[float, str, Optional[str
     if egys_s.lower() == "mwh":
         return v * 1000, "kWh", f"a dokumentumon {szam_s} MWh (a szerződés egységlistájában nincs MWh)"
     return v, egyseg(egys_s), None
+
+
+def _cimke_ertek(sz: str, cimke: str, egys: str):
+    """(szám-szöveg, egység, sor) a címkés sorból: 'Címke 10 870 kWh' vagy 'Címke (kWh): 10 870'."""
+    m, sor = _sor(sz, cimke + rf"[^\d\n\-−(]*?:?\s*({SZAM})\s*{egys}(?![/\w])", NEM_FO_SOR)
+    if m:
+        return m.group(1), m.group(2), sor
+    m, sor = _sor(sz, cimke + rf"\s*\(\s*{egys}\s*\)\s*:?\s*({SZAM})(?![\d/])", NEM_FO_SOR)
+    if m:
+        return m.group(2), m.group(1), sor
+    return None
 
 
 def szamla_tetel(tip: str, sz: str, rel: str, oldal_of) -> list[Tetel]:
@@ -151,9 +184,10 @@ def szamla_tetel(tip: str, sz: str, rel: str, oldal_of) -> list[Tetel]:
                      megjegyzes="; ".join(m2) or None, **d)
 
     if tip in FO_CIMKE:
-        if alap.get("helyesbitett_szamlaszam"):
-            # "Helyes mennyiség 3 625 m³ / 34 508 kWh" – a fő egység az energia (ha van), különben az első
-            m, sor = _sor(sz, r"Helyes (?:mennyiség|fogyasztás|elszámolás)")
+        # helyesbítő: "Helyes mennyiség 3 625 m³ / 34 508 kWh" / "Helyesbített mennyiség 28 082 kWh" – csak címke-sor
+        # (sor eleji címke), a fő egység az energia (ha van), különben az első
+        m, sor = _sor(sz, r"^\s*Helyes(?:bített)? (?:mennyiség|fogyasztás|elszámolás|elszámolt)\b(?!.*számla)")
+        if m:
             parok = re.findall(rf"({SZAM})\s*{ENERGIA_EGYSEG}\b", sor) if m else []
             if parok:
                 fo = next((p for p in parok if re.fullmatch(FO_EGYSEG[tip], p[1])), parok[-1])
@@ -169,36 +203,36 @@ def szamla_tetel(tip: str, sz: str, rel: str, oldal_of) -> list[Tetel]:
                     return None
                 extra = {"tovabbi_mennyisegek": [Mennyiseg(mennyiseg=hu(s), egyseg=egyseg(u)) for s, u in parok
                                                  if (s, u) != fo and egyseg(u)],
-                         "eredeti_mennyiseg": par_ertek(r"Eredetileg (?:elszámolt|számlázott)"),
-                         "kulonbozet": par_ertek(r"Különbözet|Eltérés"), "megjegyzes": mj}
+                         "eredeti_mennyiseg": par_ertek(r"^\s*Eredeti(?:leg)? (?:elszámolt|számlázott|mennyiség)"),
+                         "kulonbozet": par_ertek(r"^\s*(?:Különbözet|Eltérés)"), "megjegyzes": mj}
                 if tip == "villamos_energia":
                     extra["alfajta"] = "halozat"
                 out.append(kesz(v, e, sor, **extra))
                 return out
-        m, sor = _sor(sz, FO_CIMKE[tip] + rf"[^\d\n\-−]*?({SZAM})\s*{FO_EGYSEG[tip]}(?![/\w])")
+        fo_ertek = _cimke_ertek(sz, FO_CIMKE[tip], FO_EGYSEG[tip])
+        sor = fo_ertek[2] if fo_ertek else None
         extra: dict = {}
         if tip == "foldgaz":
             m3_cimke = r"(?:Elfogyasztott gázmennyiség|Gázmennyiség|Elszámolt gázmennyiség|Felhasznált gázmennyiség)"
-            v3 = _keres(rf"{m3_cimke}\s*:?\s*({SZAM})\s*(?:m³|m3)", sz)
-            ho = _keres(rf"(?:Elszámolási hőérték|Hőérték|Égéshő|Fűtőérték)\s*:?\s*({SZAM})\s*MJ/m", sz)
+            v3 = _cimke_ertek(sz, m3_cimke, r"(m³|m3)")
+            ho = _keres(rf"(?:Elszámolási hőérték|Hőérték|Égéshő|Fűtőérték)\s*(?:\(MJ/N?m[³3]\))?\s*:?\s*({SZAM})\s*(?:MJ/N?m)?", sz)
             if ho:
                 extra["hoertek_mj_m3"] = hu(ho.group(1))
             extra.update(_mero(sz, r"(?:m³|m3)"))
-            if not m and v3:  # csak m³ van (+ hőérték) -> m³ a fő mennyiség
-                sor = _sor(sz, m3_cimke)[1]
-                out.append(kesz(hu(v3.group(1)), "m3", sor, **extra))
+            if not fo_ertek and v3:  # csak m³ van (+ hőérték) -> m³ a fő mennyiség
+                out.append(kesz(hu(v3[0]), "m3", v3[2], **extra))
                 return out
             if v3:
-                extra["tovabbi_mennyisegek"] = [Mennyiseg(mennyiseg=hu(v3.group(1)), egyseg="m3")]
-        if not m:
+                extra["tovabbi_mennyisegek"] = [Mennyiseg(mennyiseg=hu(v3[0]), egyseg="m3")]
+        if not fo_ertek:
             return out
-        v, e, mj = _mennyiseg_ertek(m.group(1), m.group(2))
+        v, e, mj = _mennyiseg_ertek(fo_ertek[0], fo_ertek[1])
         extra["megjegyzes"] = mj
         if tip == "villamos_energia":
             extra["alfajta"] = "halozat"
             extra.update(_mero(sz, r"kWh"))
         elif tip == "tavho":
-            extra.update(_mero(sz, re.escape(m.group(2))))
+            extra.update(_mero(sz, re.escape(fo_ertek[1])))
         elif tip == "viz":
             extra.update(_mero(sz, r"(?:m³|m3)"))
         out.append(kesz(v, e, sor, **extra))
@@ -217,9 +251,12 @@ def szamla_tetel(tip: str, sz: str, rel: str, oldal_of) -> list[Tetel]:
         for sor in sz.splitlines():
             if re.search(r"kiszállít|bérleti|letét|szállítási díj|összesen", sor, re.I):
                 continue
-            mp = re.search(rf"palack\D*?({SZAM})\s*kg\b.*?({SZAM})\s*(?:db|darab)\b", sor, re.I)
-            if mp:
-                out.append(kesz(hu(mp.group(2)), "db", sor.strip(), alfajta="palack", palack_kg=hu(mp.group(1))))
+            if not re.search(r"palack|töltet", sor, re.I):
+                continue
+            mdb = re.search(rf"(?<![\d,])({SZAM})\s*(?:db|darab)\b", sor, re.I)
+            mkg = re.search(rf"(?<![\d,])({SZAM})\s*kg\b", sor, re.I)
+            if mdb and mkg and mdb.start() != mkg.start():
+                out.append(kesz(hu(mdb.group(1)), "db", sor.strip(), alfajta="palack", palack_kg=hu(mkg.group(1))))
         if not out:
             for sor in sz.splitlines():
                 mk = re.search(rf"(?:PB-gáz|PB gáz|propán|LPG|töltet)\D*?({SZAM})\s*(kg|liter|l)\b(?!/)", sor, re.I)
@@ -245,10 +282,11 @@ def szamla_tetel(tip: str, sz: str, rel: str, oldal_of) -> list[Tetel]:
 
 
 # ---------------------------------------------------------------- üzemanyagkártya-kivonat
-NUM = r"\d{1,3}(?:[  ]\d{3})*(?:,\d+)?"
+NUM = rf"\d{{1,3}}(?:{SP}\d{{3}})*(?:,\d+)?"
 TRANZ = re.compile(
     rf"^(?P<d>{DATUM})\s+(?P<kut>.+?)\s+(?P<rsz>[A-Z]{{1,4}}(?:[- ][A-Z]{{1,2}})?[- ]?\d{{2,4}})\s+(?P<termek>.+?)\s+"
-    rf"(?P<m>{NUM})\s*(?P<e>l|liter|ltr|db|kg|m³|m3|alk\.?)\s+(?P<ar>{NUM})\s+(?P<ossz>-?{NUM})\s*(?:Ft)?$")
+    rf"(?P<m>[-−]?{NUM})\s*(?P<e>l|L|liter|ltr|db|kg|m³|m3|alk\.?)\s+(?P<ar>{NUM})(?:\s*Ft/\w+)?\s+"
+    rf"(?P<ossz>[-−]?{NUM})\s*(?:Ft)?$")
 
 NEM_UZEMANYAG = re.compile(r"adblue|mosó|mosás|ablakmos|folyadék|motorolaj|kenőolaj|kávé|étel|ital|parkol|útdíj|"
                            r"matrica|izzó|ablaktörl|szendvics|fagyálló|hűtőfolyadék|bolt|shop", re.I)
@@ -258,9 +296,9 @@ def alfajta(termek: str) -> str:
     t = termek.lower()
     if NEM_UZEMANYAG.search(t):
         return "nem_uzemanyag"
-    if re.search(r"gázolaj|diesel|dízel|gasoil", t):
+    if re.search(r"gázolaj|gazolaj|diesel|dízel|dizel|gasoil|\bhvo|v-?power\s*d\b|power diesel", t):
         return "gazolaj"
-    if re.search(r"benzin|\b9[58]\b|\b100\b|e10|super", t):
+    if re.search(r"benzin|\b9[58]\b|\b100\b|e10|e5\b|super|v-?power", t):
         return "benzin"
     if re.search(r"lpg|autógáz", t):
         return "lpg"
@@ -268,7 +306,7 @@ def alfajta(termek: str) -> str:
 
 
 def tranz_tetel(m: re.Match, sor: str, rel: str, oldal: int, brutto: bool) -> Tetel:
-    e = {"l": "l", "liter": "l", "ltr": "l", "kg": "kg", "m³": "m3", "m3": "m3"}.get(m.group("e"), "db")
+    e = {"l": "l", "liter": "l", "ltr": "l", "kg": "kg", "m³": "m3", "m3": "m3"}.get(m.group("e").lower(), "db")
     d = iso(m.group("d"))
     return Tetel(tipus="uzemanyag", alfajta=alfajta(m.group("termek")), termek=m.group("termek").strip(),
                  mennyiseg=hu(m.group("m")), egyseg=e, datum=d, idoszak_tol=d, idoszak_ig=d,
@@ -281,7 +319,33 @@ def kivonat_brutto(szoveg: str) -> bool:
     return bool(re.search(r"\(br\.?\)|bruttó", szoveg, re.I))
 
 
-def kivonat_tetelek(oldalak: list[str], rel: str) -> list[Tetel]:
+def kivonat_tetelek(oldalak: list[str], rel: str, sorok_x: Optional[list] = None) -> list[Tetel]:
+    """Tranzakciónként 1 tétel. `sorok_x` (PDF-ből): oldalanként [(sor, x0)] és a Termék-oszlop x-e – ezzel a két
+    sorba tört terméknév ("Autómosó – prémium" + "program") folytatását a termékhez fűzzük."""
+    if sorok_x:
+        out = []
+        brutto = kivonat_brutto("\n".join(oldalak))
+        mk = _keres(r"(?:Kivonat száma|Kivonatszám|Számla sorszáma)\s*:?\s*([A-Z0-9][\w/\-.]*)", "\n".join(oldalak))
+        for i, (sorok, x_term, x_menny) in enumerate(sorok_x, start=1):
+            elozo = None
+            for sor, x0 in sorok:
+                s_ = sor.strip()
+                m = TRANZ.match(s_)
+                if m:
+                    elozo = tranz_tetel(m, s_, rel, i, brutto)
+                    elozo.szamlaszam = mk.group(1) if mk else None
+                    out.append(elozo)
+                    continue
+                if (elozo is not None and x_term is not None and x_term - 3 <= x0 < (x_menny or 1e9) - 3
+                        and len(s_) < 40 and not re.search(r"\d{4}\.|FIKTÍV|oldal|végösszeg", s_, re.I)):
+                    elozo.termek = f"{elozo.termek} {s_}"
+                    elozo.alfajta = alfajta(elozo.termek)
+                    elozo.forras.szoveg = f"{elozo.forras.szoveg} {s_}"
+                elif x0 < (x_term or 0) - 3 and elozo is not None and len(s_) < 40:
+                    continue  # kútnév folytatása – nem tétel-adat
+                else:
+                    elozo = None
+        return out
     brutto = kivonat_brutto("\n".join(oldalak))
     mk = _keres(r"(?:Kivonat száma|Kivonatszám|Számla sorszáma)\s*:?\s*([A-Z0-9][\w/\-.]*)", "\n".join(oldalak))
     out = []
@@ -297,12 +361,12 @@ def kivonat_tetelek(oldalak: list[str], rel: str) -> list[Tetel]:
 
 
 # ---------------------------------------------------------------- belépési pontok
-def szoveg_tetelek(oldalak: list[str], rel: str) -> tuple[list[Tetel], str]:
+def szoveg_tetelek(oldalak: list[str], rel: str, sorok_x: Optional[list] = None) -> tuple[list[Tetel], str]:
     """Oldalankénti szöveg -> (tételek, dokumentumtípus). PDF-szöveg és OCR-szöveg is."""
     sz = "\n".join(oldalak)
     tip = doc_tipus(rel, sz)
     if tip == "kivonat":
-        return kivonat_tetelek(oldalak, rel), tip
+        return kivonat_tetelek(oldalak, rel, sorok_x), tip
     if tip == "ismeretlen":
         return [], tip
 
@@ -315,14 +379,47 @@ def szoveg_tetelek(oldalak: list[str], rel: str) -> tuple[list[Tetel], str]:
     return szamla_tetel(tip, sz, rel, oldal_of), tip
 
 
+LABLEC = re.compile(r"FIKTÍV MINTAADAT.*|\d+\.\s*oldal\s*$", re.I)
+
+
+def _erdemi_szoveg(o: str) -> str:
+    """Az oldal szövege a FIKTÍV fej-/lábléc és az oldalszám nélkül (ebből döntjük el, kell-e OCR)."""
+    return "\n".join(LABLEC.sub("", sor).strip() for sor in o.splitlines()).strip()
+
+
+def _sorok_x(pg) -> tuple:
+    """[(sor, x0)], a Termék és a Menny. oszlopfejléc x-e (a tört sorok hozzárendeléséhez)."""
+    try:
+        sorok = [(l["text"], l["x0"]) for l in pg.extract_text_lines()]
+        szavak = pg.extract_words()
+    except Exception:  # noqa: BLE001
+        return [], None, None
+    xt = next((w["x0"] for w in szavak if w["text"].lower().startswith("termék")), None)
+    xm = next((w["x0"] for w in szavak if w["text"].lower().startswith("menny")), None)
+    return sorok, xt, xm
+
+
 def pdf_tetelek(ut: Path, rel: str) -> tuple[list[Tetel], bool]:
-    """PDF -> (tételek, szkennelt?). Ha nincs szövegréteg: oldalanként OCR (ocr.py)."""
+    """PDF -> (tételek, szkennelt?). Oldalanként dönt: ahol nincs érdemi szövegréteg, ott OCR (ocr.py)."""
     import pdfplumber
     with pdfplumber.open(ut) as pdf:
         oldalak = [(pg.extract_text() or "") for pg in pdf.pages]
-        if sum(len(o.strip()) for o in oldalak) >= 30:
-            tetelek, _ = szoveg_tetelek(oldalak, rel)
+        ures = [i for i, o in enumerate(oldalak) if len(_erdemi_szoveg(o)) < 30]
+        if not ures:
+            sorok_x = [_sorok_x(pg) for pg in pdf.pages]
+            tetelek, _ = szoveg_tetelek(oldalak, rel, sorok_x if all(x[1] for x in sorok_x) else None)
             return tetelek, False
-        kepek = [pg.to_image(resolution=300).original for pg in pdf.pages]
+        kepek = {i: pdf.pages[i].to_image(resolution=300).original for i in ures}
     from . import ocr
-    return ocr.kepek_tetelek(kepek, rel), True
+    if len(ures) == len(oldalak):  # teljesen szkennelt PDF: a táblázat-felismerő OCR is szóba jöhet
+        return ocr.kepek_tetelek([kepek[i] for i in ures], rel), True
+    # vegyes PDF: a szöveg nélküli oldalak OCR-szövege a közös parszeren megy át, azok tételei szkennelt jelölést kapnak
+    for i in ures:
+        oldalak[i] = ocr.kep_szoveg(kepek[i])
+    tetelek, _ = szoveg_tetelek(oldalak, rel)
+    for t in tetelek:
+        if (t.forras.oldal or 1) - 1 in ures:
+            t.szkennelt = True
+            t.ocr_bizonyossag = 0.6
+            t.megjegyzes = "; ".join(x for x in (t.megjegyzes, "OCR-ral olvasott oldal – kézi ellenőrzés javasolt") if x)
+    return tetelek, True

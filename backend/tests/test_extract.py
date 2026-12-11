@@ -60,6 +60,8 @@ def test_tetelek_egyeznek_a_fixturevel(ceg):
             assert s["forras"]["oldal"] == v["forras"]["oldal"]
             assert s["forras"]["szoveg"], "forras.szoveg mindig legyen kitöltve"
             for k in MEZOK:
+                if k == "termek" and v.get(k) and (s.get(k) or "").startswith(v[k]):
+                    continue  # a fixture a két sorba tört terméknévnek csak az első sorát tartalmazza
                 if k in v and not _egyezik(s.get(k), v[k]):
                     hibak.append(f"{fajl} {k}: {s.get(k)!r} != {v[k]!r}")
     assert not hibak, "\n".join(hibak[:30])
@@ -107,3 +109,65 @@ def test_szovegparszer_altalanos_mintak():
     t, tip = pdfx.szoveg_tetelek([hull], "hulladek/igazolas.pdf")
     assert tip == "hulladek"
     assert [(x.mennyiseg, x.egyseg, x.termek) for x in t] == [(2.35, "t", "15 01 01"), (4, "db", "16 06 01*")]
+
+
+# ---------------------------------------------------------------- az ellenőri lista (általános minták)
+def _egy(szoveg, rel="szamlak/villamos_energia/x.pdf"):
+    t, _ = pdfx.szoveg_tetelek([szoveg], rel)
+    return t
+
+
+def test_szokoz_variansok_es_pontos_ezres():
+    for sp in (" ", " ", " ", " "):
+        t = _egy(f"Villamosenergia-számla\nElszámolt fogyasztás 10{sp}870 kWh\nNettó összesen 807{sp}315")
+        assert (t[0].mennyiseg, t[0].osszeg_ft) == (10870, 807315), repr(sp)
+    assert _egy("Villamosenergia-számla\nElszámolt fogyasztás 10.870 kWh")[0].mennyiseg == 10870
+    assert _egy("Villamosenergia-számla\nElszámolt fogyasztás 1.234,5 kWh")[0].mennyiseg == 1234.5
+
+
+def test_tovabbi_cimkek():
+    assert _egy("Villamosenergia-számla\nElszámolt villamos energia 5 120 kWh")[0].mennyiseg == 5120
+    assert _egy("Villamosenergia-számla\nFogyasztott mennyiség 3 300 kWh")[0].mennyiseg == 3300
+    t = _egy("Földgázszámla\nGázmennyiség (m³): 3 870\nHőérték 34,20 MJ/Nm³", "szamlak/foldgaz/x.pdf")
+    assert (t[0].mennyiseg, t[0].egyseg, t[0].hoertek_mj_m3) == (3870, "m3", 34.2)
+    t = _egy("Villamosenergia-számla\nElszámolási időszak 2025. július 1. – 2025. július 31.\n"
+             "Elszámolt fogyasztás 100 kWh\nNettó összeg: 807 315 Ft")
+    assert (t[0].idoszak_tol, t[0].idoszak_ig, t[0].osszeg_ft) == ("2025-07-01", "2025-07-31", 807315)
+
+
+def test_helyesbito_mas_cimkevel_es_indoklassal():
+    sz = ("Helyesbítő számla (villamos energia)\nSzámla sorszáma DTM-2025-H0001\nHelyesbített számla kelte 2025.05.02.\n"
+          "Helyesbített számla DTM-2025-0001\nHelyesbítés oka: a helyes mennyiség a mérő szerint 99 352 kWh lenne\n"
+          "Eredetileg elszámolt fogyasztás 30 462 kWh\nHelyesbített mennyiség 28 082 kWh\nKülönbözet −2 380 kWh")
+    t = _egy(sz)
+    assert len(t) == 1
+    assert (t[0].mennyiseg, t[0].eredeti_mennyiseg, t[0].kulonbozet) == (28082, 30462, -2380)
+    assert t[0].helyesbitett_szamlaszam == "DTM-2025-0001"
+
+
+def test_tranzakcio_valtozatok():
+    fej = "Üzemanyagkártya havi tranzakciós kivonat\nKivonat száma FMK-K-1\n"
+    sorok = ("2025.01.02. Budaörs MNT-401 Gázolaj 41,87 L 613,99 Ft/l 25 708\n"
+             "2025.01.03. Budaörs MNT-401 HVO100 10,00 l 700,00 7 000\n"
+             "2025.01.04. Budaörs MNT-401 Shell V-Power D 20,00 l 700,00 14 000\n"
+             "2025.01.05. Budaörs MNT-401 Gázolaj -5,00 l 600,00 -3 000\n"
+             "2025.01.06. Budaörs MNT-402 Benzin 95 E10 10,00 l 600,00 6 000\n")
+    t, _ = pdfx.szoveg_tetelek([fej + sorok], "szamlak/uzemanyag/k.pdf")
+    assert [x.alfajta for x in t] == ["gazolaj", "gazolaj", "gazolaj", "gazolaj", "benzin"]
+    assert [x.mennyiseg for x in t] == [41.87, 10, 20, -5, 10]
+    assert all(x.szamlaszam == "FMK-K-1" for x in t)
+
+
+def test_pb_palack_valtozatok():
+    for sor in ("PB-gáz 11,5 kg-os palack töltetcsere 23 db 9 850,00 Ft/db 226 550",
+                "23 db targoncagáz palack (11,5 kg) 9 850,00 Ft/db 226 550"):
+        t = _egy("Számla – PB-gáz palackcsere\n" + sor, "szamlak/pb_gaz/x.pdf")
+        assert (t[0].mennyiseg, t[0].egyseg, t[0].palack_kg, t[0].alfajta) == (23, "db", 11.5, "palack"), sor
+
+
+def test_ures_pdf_figyelmeztetes(tmp_path):
+    (tmp_path / "szamlak").mkdir()
+    from PIL import Image
+    Image.new("RGB", (200, 200), "white").save(tmp_path / "szamlak" / "ures.pdf")
+    b = extract.beolvas(tmp_path)
+    assert b.fajlok[0].hiba and b.figyelmeztetesek

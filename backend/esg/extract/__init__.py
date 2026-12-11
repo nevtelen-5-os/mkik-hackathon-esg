@@ -51,7 +51,8 @@ def beolvas(ceg_mappa: str | Path) -> Beolvasas:
                 info.feldolgozva = False
             b.tetelek += tetelek
             if info.feldolgozva and ext in (".pdf", *KEPEK) and not tetelek:
-                b.figyelmeztetesek.append(f"{rel}: nem találtunk benne mennyiségi tételt (ismeretlen dokumentumtípus?)")
+                info.hiba = "nem találtunk benne mennyiségi tételt (ismeretlen dokumentumtípus vagy címke?)"
+                b.figyelmeztetesek.append(f"{rel}: {info.hiba} – kézzel ellenőrizni kell")
             for t in tetelek:
                 if t.szkennelt and t.ocr_bizonyossag is not None and t.ocr_bizonyossag < ocr.ALACSONY_HATAR:
                     b.figyelmeztetesek.append(f"{rel} ({t.forras.oldal}. oldal): bizonytalan OCR-sor – {t.megjegyzes} "
