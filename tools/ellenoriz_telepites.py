@@ -208,7 +208,10 @@ def ell_csomagok(n: Naplo) -> bool:
 
 
 def tesseract_keres() -> tuple[str | None, bool]:
-    """(út, a PATH-on van-e)."""
+    """(út, a PATH-on van-e). ESG_TESSERACT: kifejezett út (a backend tesseract-rétege is ezt nézi)."""
+    kezi = os.environ.get("ESG_TESSERACT", "").strip()
+    if kezi and os.path.isfile(kezi):
+        return kezi, shutil.which("tesseract") == kezi
     p = shutil.which("tesseract")
     if p:
         return p, True
