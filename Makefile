@@ -4,7 +4,7 @@ PY ?= $(CURDIR)/.venv/bin/python
 CSOMAG := csomag/MKIK_ESG_versenyzoi_csomag
 CEGEK := 01_Kovaszos_Kenyer_Kft 02_Precizfem_Kft 03_Tiszaut_Trans_Kft
 
-.PHONY: install run dev test minta ellenoriz ceg clean
+.PHONY: install run dev test minta ellenoriz ceg clean tesztcegek tesztcegek-general
 
 install:
 	$(PYTHON) -m venv .venv
@@ -47,6 +47,16 @@ ceg:
 	  $${V:+--valaszok "$$V"}
 	python3 -I $(CSOMAG)/kimeneti_formatum/ellenorzo.py "$(KI)/kimenet_$(AZON).json"
 	@ls -l "$(KI)"/*_$(AZON).*
+
+# 40 fiktív tesztcég (tools/tesztcegek): generálás ~15 s, majd mindegyik végigfuttatása és pontozása
+# -> kimenet/tesztcegek/EREDMENY.md.  Egy cég részletesen: make tesztcegek CSAK=T07   Másik ág backendje: BACKEND=<mappa>
+tesztcegek-general:
+	$(PY) -m pip install -q -r tools/tesztcegek/requirements.txt
+	$(PY) tools/tesztcegek/general.py
+
+tesztcegek:
+	@test -d tesztcegek/referencia || $(MAKE) tesztcegek-general
+	$(PY) tools/tesztcegek/futtat.py $(if $(CSAK),--reszlet $(CSAK)) $(if $(BACKEND),--backend "$(BACKEND)")
 
 clean:
 	rm -rf kimenet feltoltesek frontend/dist
