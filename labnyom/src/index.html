@@ -8,115 +8,81 @@
 <title>Lábnyom</title>
 <!--@STYLE style.css-->
 </head>
-<body>
+<body class="is-empty">
 <header class="top">
-  <div class="brand">Lábnyom</div>
-  <nav class="steps" id="steps">
-    <span data-step="start">Mappa</span>
-    <span data-step="proc">Feldolgozás</span>
-    <span data-step="questions">Kérdések</span>
-    <span data-step="result">Eredmény</span>
-  </nav>
-  <button class="netpill" id="netpill" type="button" title="Adatvédelem">
-    <i class="dot"></i><span id="netpill-text">Offline · 0 hálózati kérés · 0 Ft</span>
-  </button>
+  <button class="brand" id="brand" type="button"><img src="@LOGO@" alt="Magyar Kereskedelmi és Iparkamara" width="84" height="40"><span>Lábnyom</span></button>
+  <span class="topsp"></span>
+  <button class="link" id="btn-new" type="button" hidden>Új cég</button>
+  <button class="status" id="netpill" type="button"><span id="netpill-text">offline · 0 kérés · 0 Ft</span></button>
 </header>
 <div class="egress" id="egress" hidden></div>
-<div class="bgjob" id="bgjob" hidden><span id="bgjob-text"></span><div class="bar"><i id="bgjob-bar"></i></div></div>
 
 <main id="app">
-  <section class="screen" id="screen-start">
-    <div class="drop" id="drop">
-      <h1>Húzd ide a céged mappáját</h1>
-      <p class="muted">Benne lehetnek számlák (PDF), táblázatok (Excel), szkennelt képek – vagy egy ZIP</p>
-      <div class="row">
-        <button class="btn primary big" id="pick-dir" type="button">Mappa kiválasztása</button>
-        <button class="btn big" id="pick-files" type="button">Fájlok kiválasztása</button>
-        <button class="btn big" id="pick-zip" type="button">ZIP fájl</button>
-      </div>
-      <div class="start-err" id="start-err" role="alert" hidden></div>
-      <input type="file" id="in-dir" webkitdirectory directory multiple hidden>
-      <input type="file" id="in-files" multiple hidden>
-      <input type="file" id="in-zip" accept=".zip,application/zip" hidden>
-      <input type="file" id="in-ref" accept=".json,application/json" hidden>
-    </div>
-    <ol class="howto">
-      <li><b>1</b>Mappa</li>
-      <li><b>2</b>Pár kérdés</li>
-      <li><b>3</b>Kész jelentés</li>
-    </ol>
-  </section>
-
-  <section class="screen" id="screen-proc" hidden>
-    <div class="proc-head">
-      <h2 id="proc-title">Feldolgozás</h2>
-      <div class="row" style="gap:16px"><span class="muted" id="proc-sum"></span><button class="btn primary big" id="proc-go" type="button" hidden>Tovább</button></div>
-    </div>
-    <div class="proc-what" id="proc-what"></div>
-    <div class="bar big"><i id="proc-bar"></i></div>
-    <ul class="files" id="files"></ul>
-  </section>
-
-  <section class="screen" id="screen-questions" hidden>
-    <div class="q-layout">
-      <aside class="q-list" id="q-list"></aside>
-      <div class="q-main">
-        <div class="q-count muted" id="q-count"></div>
-        <div class="q-card" id="q-card"></div>
-        <div class="q-nav">
-          <button class="btn" id="q-prev" type="button">Vissza</button>
-          <span class="kbd-hint muted"><kbd>I</kbd> igen · <kbd>N</kbd> nem · <kbd>Enter</kbd> tovább</span>
-          <button class="btn primary" id="q-next" type="button">Tovább</button>
+  <section class="screen" id="screen-doc">
+    <div class="band">
+      <div class="wrap">
+        <div class="lead" id="lead-start">
+          <h1>Húzd ide a céged mappáját.</h1>
+          <div class="row">
+            <button class="btn primary" id="pick-dir" type="button">Mappa</button>
+            <button class="btn" id="pick-files" type="button">Fájlok</button>
+            <button class="btn" id="pick-zip" type="button">ZIP</button>
+          </div>
+          <div class="start-err" id="start-err" role="alert" hidden></div>
+          <input type="file" id="in-dir" webkitdirectory directory multiple hidden>
+          <input type="file" id="in-files" multiple hidden>
+          <input type="file" id="in-zip" accept=".zip,application/zip" hidden>
+          <input type="file" id="in-ref" accept=".json,application/json" hidden>
+        </div>
+        <div class="lead run" id="lead-run" hidden>
+          <div class="kicker">ESG-jelentés 2025</div>
+          <div class="headrow">
+            <h1 id="co"></h1>
+            <div class="row actions">
+              <button class="link" id="btn-selfcheck" type="button">Önellenőrzés</button>
+              <button class="btn" id="btn-pdf" type="button">PDF</button>
+              <button class="btn" id="btn-csv" type="button">CSV</button>
+              <button class="btn primary" id="btn-json" type="button">JSON</button>
+            </div>
+          </div>
+          <div class="runline"><span id="proc-what"></span><span id="proc-sum"></span></div>
+          <div class="keys" id="keys"></div>
         </div>
       </div>
+      <div class="progress"><i id="proc-bar"></i></div>
+    </div>
+
+    <div class="wrap">
+      <div class="notes" id="notes"></div>
+      <article class="paper" id="paper">
+        <section id="xq"></section>
+        <table class="doc" id="doc"></table>
+        <section class="docsec" id="anoms"></section>
+        <section class="docsec" id="whatif"></section>
+      </article>
+      <details class="filelist" id="filelist" hidden>
+        <summary id="files-sum">Fájlok</summary>
+        <ul class="files" id="files"></ul>
+      </details>
     </div>
   </section>
 
-  <section class="screen" id="screen-review" hidden>
-    <div class="res-head">
+  <section class="screen wrap" id="screen-review" hidden>
+    <button class="link" id="rv-back" type="button">Vissza</button>
+    <div class="rv-head">
       <div>
-        <div class="muted" id="rv-sub">Szkennelt sorok ellenőrzése</div>
-        <h2 id="rv-title">Szkennelt sorok ellenőrzése</h2>
+        <h2 class="rv-title" id="rv-title">Szkennelt sorok</h2>
+        <div class="quiet" id="rv-sub"></div>
       </div>
       <div class="row">
-        <span class="kbd-hint muted"><kbd>Tab</kbd> mező · <kbd>Enter</kbd> rendben, következő</span>
-        <button class="btn" id="rv-skip" type="button">Kihagyás</button>
+        <button class="btn" id="rv-skip" type="button">Kihagyom</button>
         <button class="btn primary" id="rv-done" type="button">Kész</button>
       </div>
     </div>
     <div id="rv-groups"></div>
   </section>
-
-  <section class="screen" id="screen-result" hidden>
-    <div class="res-head">
-      <div>
-        <div class="muted" id="res-sub"></div>
-        <h2 id="res-title"></h2>
-      </div>
-      <div class="row">
-        <button class="btn" id="btn-questions" type="button">Kérdések</button>
-        <button class="btn" id="btn-selfcheck" type="button">Önellenőrzés</button>
-        <button class="btn" id="btn-csv" type="button">CSV</button>
-        <button class="btn" id="btn-pdf" type="button">PDF jelentés</button>
-        <button class="btn primary" id="btn-json" type="button">Beadandó JSON</button>
-      </div>
-    </div>
-    <div class="kpis" id="kpis"></div>
-    <div class="score" id="score" hidden></div>
-    <div class="notice req" id="rq-notice" hidden></div>
-    <div class="notice" id="rv-notice" hidden></div>
-    <div class="res-grid">
-      <div>
-        <nav class="tabs" id="tabs"></nav>
-        <table class="fields" id="fields"></table>
-      </div>
-      <aside class="side">
-        <section class="panel" id="anoms"></section>
-        <section class="panel" id="whatif"></section>
-      </aside>
-    </div>
-  </section>
 </main>
+<footer class="disclaimer">MI-vel készült, nem szakértői tanács.</footer>
 
 <aside class="drawer" id="drawer" aria-hidden="true">
   <div class="drawer-head">
@@ -139,9 +105,8 @@
   <h4>Adatvédelem</h4>
   <dl>
     <dt>Hálózati kérés</dt><dd id="np-req">0</dd>
-    <dt>Megakadályozott kísérlet</dt><dd id="np-blk">0</dd>
-    <dt>Feldolgozás helye</dt><dd>ez a böngésző, a te gépeden</dd>
-    <dt>Szabály</dt><dd>connect-src blob: data: · nincs külső szkript, betűtípus, kép</dd>
+    <dt>Megakadályozva</dt><dd id="np-blk">0</dd>
+    <dt>Feldolgozás helye</dt><dd>ez a gép</dd>
   </dl>
   <section id="np-cost" hidden>
     <h4>Költség</h4>
@@ -151,7 +116,7 @@
     <div class="muted small" id="np-cost-src"></div>
   </section>
   <ul id="np-log"></ul>
-  <button class="btn small" id="np-test" type="button">Próba: adatküldés külföldi szerverre</button>
+  <button class="btn small" id="np-test" type="button">Próba: adatküldés kifelé</button>
 </div>
 
 <div id="report" class="report"></div>

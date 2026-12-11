@@ -47,6 +47,12 @@ számszerű, helyben számolt „mi lenne, ha” (pl. a gázfelhasználás 30%-a
   a letöltött JSON/CSV/PDF oda kerül, ahová a felhasználó menti.
 - A `tulajdonosi_valaszok.md` fájlt a program nem olvassa be – ezeket kérdésként teszi fel.
 
+## Megjelenés
+
+A felület a rendszer betűtípusát használja (Macen SF Pro, Windowson Segoe UI), beágyazott betűkészlet nincs.
+A fejlécben a Magyar Kereskedelmi és Iparkamara logója látszik (`assets/mkik-logo.png`, az mkik.hu-ról),
+a build data URI-ként teszi a fájlba, így ehhez sem kell hálózat.
+
 ## Fejlesztőknek
 
 ```

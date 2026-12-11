@@ -24,7 +24,7 @@ const E = process.argv[2], OUT = process.argv[3];
   await page.evaluate(() => window.__labnyom && 0);
   console.log('files:', await page.evaluate(() => Array.from(document.querySelectorAll('#files li')).map(l => l.innerText.replace(/\n/g, ' → '))));
   console.log('what:', await page.evaluate(() => document.getElementById('proc-what').innerText), '| step:', await page.evaluate(() => window.__labnyom.state.step));
-  await page.evaluate(() => { window.__labnyom.state.step = 'x'; document.getElementById('screen-proc').hidden = false; ['questions', 'result'].forEach(s => document.getElementById('screen-' + s).hidden = true); });
+  await page.evaluate(() => { document.getElementById('filelist').open = true; document.getElementById('filelist').scrollIntoView(); });
   await shot('err_files');
   // 4 only multi-file selection
   await page.goto(url);

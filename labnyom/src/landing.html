@@ -5,66 +5,43 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lábnyom – letöltés</title>
+<title>Lábnyom</title>
 <style>
-:root{--fg:#111;--fg2:#555;--fg3:#8a8a8e;--line:#e5e5ea;--bg2:#f5f5f7;--acc:#0a6e4f;
-  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--fg);-webkit-font-smoothing:antialiased}
+:root{--text:#000;--text2:#6e6e73;--line:#e5e5ea;--fill:#ebebef;--accent:#1f7a45;--brand:#14532d;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+  --display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+  font-family:var(--font);color:var(--text);-webkit-font-smoothing:antialiased}
 *{box-sizing:border-box}
 body{margin:0;background:#fff}
-main{max-width:980px;margin:0 auto;padding:72px 24px 64px;text-align:center}
-.brand{font-weight:700;font-size:15px;letter-spacing:-.01em;color:var(--fg2);margin-bottom:28px}
-h1{font-size:46px;letter-spacing:-.03em;line-height:1.08;margin:0 0 14px}
-.lead{font-size:19px;color:var(--fg2);margin:0 auto 36px;max-width:560px;line-height:1.45}
-.dl{display:inline-flex;align-items:center;gap:14px;background:var(--fg);color:#fff;text-decoration:none;font-size:22px;font-weight:600;padding:20px 40px;border-radius:16px;min-height:64px}
-.dl:hover{background:#333}
-.dl:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-.dl small{font-size:15px;font-weight:400;color:#bbb}
-.alt{margin-top:14px;font-size:14px;color:var(--fg3)}
-.alt a{color:var(--fg2)}
-.req{margin-top:10px;font-size:14px;color:var(--fg2)}
-.req i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-right:6px;vertical-align:1px}
-ol{list-style:none;padding:0;margin:72px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;text-align:left}
-li{display:flex;flex-direction:column}
-li .shot{margin-top:auto}
-li b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--fg);color:#fff;font-size:15px;margin-right:10px}
-li h2{font-size:19px;margin:0 0 6px;display:flex;align-items:center;letter-spacing:-.01em}
-li p{margin:0 0 14px 40px;color:var(--fg2);font-size:15px;line-height:1.4}
-li .shot{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg2);aspect-ratio:16/10}
-li .shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
-li .file{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;height:100%;color:var(--fg2);font-size:14px}
-li .file span{display:block;width:54px;height:68px;border:2px solid var(--fg);border-radius:6px;position:relative;background:#fff}
-li .file span:after{content:"HTML";position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:11px;font-weight:700;color:var(--fg)}
-footer{margin-top:64px;font-size:13px;color:var(--fg3)}
-@media (max-width:760px){ol{grid-template-columns:1fr}h1{font-size:34px}}
+.top{display:flex;align-items:center;gap:14px;height:64px;max-width:1144px;margin:0 auto;padding:0 32px;font:600 15px/1 var(--display)}
+.top img{display:block;height:40px;width:auto}
+.top span{padding-left:14px;border-left:1px solid var(--line);line-height:26px}
+main{max-width:1144px;margin:0 auto;padding:72px 32px 64px}
+h1{font:700 64px/1.04 var(--display);letter-spacing:-.034em;margin:0}
+p{font-size:21px;line-height:1.4;margin:18px 0 32px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+a.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:14px;text-decoration:none;font-weight:600;font-size:17px;background:var(--fill);color:var(--text);transition:background .15s}
+a.btn:hover{background:#dfdfe4}
+a.btn.primary{background:var(--accent);color:#fff}
+a.btn.primary:hover{background:var(--brand)}
+a.btn:focus-visible{outline:3px solid rgba(31,122,69,.45);outline-offset:2px}
+.req{margin-left:10px;font-size:14px;color:var(--text2);font-variant-numeric:tabular-nums}
+figure{margin:64px 0 0}
+figure img{display:block;width:100%;border-radius:16px;box-shadow:0 0 0 1px var(--line),0 24px 64px rgba(0,0,0,.12)}
+@media (max-width:860px){.top,main{padding-left:16px;padding-right:16px}main{padding-top:40px}h1{font-size:40px}p{font-size:18px}figure{margin-top:40px}.req{margin-left:0;flex-basis:100%}}
 </style>
 </head>
 <body>
+<header class="top"><img src="@LOGO@" alt="Magyar Kereskedelmi és Iparkamara" width="84" height="40"><span>Lábnyom</span></header>
 <main>
-  <div class="brand">Lábnyom</div>
-  <h1>ESG-jelentés a céged számláiból.</h1>
-  <p class="lead">Egyetlen fájl. Nem kell telepíteni, és semmi nem megy fel az internetre.</p>
-  <a class="dl" href="Labnyom.html" download="Labnyom.html">Letöltés <small>Labnyom.html · ≈@SIZE@ MB</small></a>
-  <div class="alt">vagy <a href="Labnyom.zip" download="Labnyom.zip">ZIP-ben e-mailhez, pendrive-ra (@ZIPSIZE@ MB)</a></div>
-  <div class="req"><i></i>Windows, Mac · Chrome vagy Edge · internet nem kell</div>
-
-  <ol>
-    <li>
-      <h2><b>1</b>Töltsd le</h2>
-      <p>A <strong>Labnyom.html</strong> a Letöltések mappába kerül.</p>
-      <div class="shot"><div class="file"><span></span>Labnyom.html</div></div>
-    </li>
-    <li>
-      <h2><b>2</b>Nyisd meg</h2>
-      <p>Dupla kattintás – a böngésződben nyílik meg, internet nélkül is.</p>
-      <div class="shot"><img src="@IMG_START@" alt="A Lábnyom kezdőképernyője"></div>
-    </li>
-    <li>
-      <h2><b>3</b>Húzd rá a céged mappáját</h2>
-      <p>Pár kérdés, és kész a jelentés minden szám forrásával.</p>
-      <div class="shot"><img src="@IMG_RESULT@" alt="A kész jelentés"></div>
-    </li>
-  </ol>
-  <footer>Gépi számítás, nem szakértői tanács — ellenőrizd a forrásokat.</footer>
+  <h1>ESG-jelentés a számláidból.</h1>
+  <p>Töltsd le, nyisd meg, húzd rá a céged mappáját.</p>
+  <div class="row">
+    <a class="btn primary" href="Labnyom.html" download="Labnyom.html">Letöltés</a>
+    <a class="btn" href="Labnyom.zip" download="Labnyom.zip">ZIP</a>
+    <span class="req">@SIZE@ MB · Chrome vagy Edge</span>
+  </div>
+  <figure><img src="@IMG_RESULT@" alt="Kitöltött ESG-jelentés a Lábnyomban"></figure>
 </main>
 </body>
 </html>

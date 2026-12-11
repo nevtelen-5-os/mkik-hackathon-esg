@@ -61,14 +61,14 @@ SLOTS = {
 # Crop boxes (left, top, right, bottom) in px of a 2880x1800 screenshot;
 # scaled to the real image size. Missing key = whole image.
 CROPS = {
-    "start": (560, 200, 2320, 1300),        # drop zone + 3 steps
-    "questions": (200, 230, 2180, 1467),    # question list + current question
-    "results": (190, 226, 2690, 1789),      # KPIs, 30/30, OCR notice, table
-    "trace": (1360, 0, 2880, 1800),         # the trace drawer only
-    "review": (202, 416, 2678, 583),        # "Σ sorok = kivonat végösszege ✓" band
-    "privacy": (1850, 0, 2880, 730),        # red badge + privacy popover
-    "cost": (2077, 505, 2827, 870),         # popover "Költség" block: 0 API-hívás, 0 Ft
-    "download": (666, 107, 2213, 833),      # download page hero
+    "start": (300, 0, 2600, 1450),          # headline + the empty report
+    "questions": (320, 0, 2560, 1425),      # yes/no rows inside the report
+    "results": (300, 150, 2580, 1800),      # report head, four key figures, 30/30
+    "trace": (1320, 0, 2880, 1800),         # the trace drawer only
+    "review": (360, 505, 2520, 650),        # "sorok = végösszeg, egyezik" band
+    "privacy": (1820, 0, 2880, 760),        # blocked-send bar + privacy popover
+    "cost": (1930, 415, 2830, 855),         # popover "Költség" block: 0 API-hívás, 0 Ft
+    "download": (300, 40, 1900, 791),       # download page hero
 }
 
 FONT = "Arial"  # metric-safe: Arial in PowerPoint/Keynote, Liberation Sans in LibreOffice
@@ -495,7 +495,7 @@ s = prs.slides.add_slide(BLANK)
 bg(s, WHITE)
 header(s, "Kipróbálás", "Letöltés, dupla katt, húzd rá a mappát.")
 steps = [
-    ("1", "Töltsd le", "Labnyom.html, ≈6,8 MB (ZIP-ben 4,1 MB)."),
+    ("1", "Töltsd le", "Labnyom.html, ≈6,8 MB (ZIP-ben 4,2 MB)."),
     ("2", "Dupla katt", "Megnyílik a böngészőben, Windowson és Macen, internet nélkül."),
     ("3", "Húzd rá a céged mappáját", "Pár kérdés, és kész a jelentés, minden szám forrásával."),
 ]
