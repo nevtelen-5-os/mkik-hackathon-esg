@@ -55,9 +55,9 @@ class HrAdat:
 
 def _nem(v) -> str:
     n = norm(v)
-    if n in {"ferfi", "f", "m", "male", "ferfiak"}:
+    if n in {"ferfi", "f", "m", "male", "man", "ferfiak", "ffi", "fi", "1"}:
         return "ferfi"
-    if n in {"no", "n", "female", "nok"}:
+    if n in {"no", "n", "female", "woman", "nok", "noi", "2"}:
         return "no"
     return n
 
@@ -70,32 +70,38 @@ def dolgozok_beolvas(tablazatok: list[Tablazat]) -> HrAdat:
         for h in t.fejlec:
             if norm(h) in {"nem", "neme"}:
                 c_nem = h
-        c_be = oszlop(t, "belépés", "belepes", "munkaviszony kezdete")
-        c_ki = oszlop(t, "kilépés", "kilepes", "munkaviszony vége", "megszűnés")
+        c_be = oszlop(t, "belépés", "belepes", "munkaviszony kezdete", "jogviszony kezdete", "munkába lépés", "kezdete",
+                      kizar=("oka",))
+        c_ki = oszlop(t, "kilépés", "kilepes", "munkaviszony vége", "jogviszony vége", "megszűnés", kizar=("oka", "mod"))
         c_szerz = oszlop(t, "munkaszerződés", "szerződés típusa", "szerzodes", kizar=("kollektív",))
-        c_heti = oszlop(t, "heti munkaóra", "heti óra", "heti")
+        c_heti = oszlop(t, "heti munkaóra", "heti óra", "heti", "óra/hét", "munkaidő", "munkaido")
+        napi = 5.0 if c_heti and "napi" in norm(c_heti) else 1.0        # napi munkaidő -> heti (5 nap)
         c_ber = oszlop(t, "alapbér", "alapber", "bruttó bér", "ber")
+        ezer = 1000.0 if c_ber and ("ezer" in norm(c_ber) or "eft" in norm(c_ber)) else 1.0  # "Alapbér (ezer Ft)"
         c_kepz = oszlop(t, "képzés", "kepzes", "tréning")
         c_koll = oszlop(t, "kollektív", "kollektiv")
         c_tsz = oszlop(t, "törzsszám", "azonosító")
-        if not (c_nem and c_be):
+        if not (c_nem or c_be):
             continue
         hr.forrasok.append(Forras(fajl=t.fajl, lap=t.lap))
         for s in t.sorok:
             e = s.ertekek
             if osszesito_sor(e):
                 continue
-            nem = _nem(e.get(c_nem))
+            nem = _nem(e.get(c_nem)) if c_nem else ""
             if nem not in {"ferfi", "no"}:
-                continue
+                # ismeretlen nem: a létszámban benne marad, ha valódi dolgozósor (van belépés vagy törzsszám)
+                if not ((c_be and datum(e.get(c_be))) or (c_tsz and e.get(c_tsz))):
+                    continue
+                nem = ""
             szerz = norm(e.get(c_szerz)) if c_szerz else ""
             hr.dolgozok.append(Dolgozo(
                 nem=nem,
-                belepes=datum(e.get(c_be)),
+                belepes=datum(e.get(c_be)) if c_be else None,
                 kilepes=datum(e.get(c_ki)) if c_ki else None,
                 hatarozatlan=(None if not szerz else szerz.startswith("hatarozatlan")),
-                heti_ora=szam(e.get(c_heti)) if c_heti else None,
-                alapber=szam(e.get(c_ber)) if c_ber else None,
+                heti_ora=(h * napi if (h := szam(e.get(c_heti)) if c_heti else None) is not None else None),
+                alapber=(b * ezer if (b := szam(e.get(c_ber)) if c_ber else None) is not None else None),
                 kepzes=szam(e.get(c_kepz)) if c_kepz else None,
                 kollektiv=igen(e.get(c_koll)) if c_koll else False,
                 forras=sor_forras(t, s.sor),
@@ -193,15 +199,21 @@ def _balesetek(g: Gyujto, tablazatok: list[Tablazat]) -> None:
     vannak = False
     for t in tablak(tablazatok, "munkabaleset"):
         vannak = True
-        c_nap = oszlop(t, "munkaképtelenség", "munkakeptelenseg", "kiesett nap", "nap")
+        c_nap = oszlop(t, "munkaképtelenség", "munkakeptelenseg", "keresőképtelen", "kiesett nap", "kieső nap", "nap",
+                       kizar=("napja", "datum", "idopont"))
         c_hal = oszlop(t, "halálos", "halalos")
+        c_kim = None if c_hal else oszlop(t, "kimenetel", "súlyosság", "sulyossag")
         c_leir = oszlop(t, "leírás", "leiras", "megnevezés")
+        c_dat = oszlop(t, "dátum", "datum", "napja", "időpont", "idopont")
         for s in t.sorok:
             e = s.ertekek
             if osszesito_sor(e):
                 continue
+            d = datum(e.get(c_dat)) if c_dat else None
+            if d is not None and d.year != TARGYEV:   # csak a tárgyévi baleset
+                continue
             nap = szam(e.get(c_nap)) if c_nap else None
-            hal = igen(e.get(c_hal)) if c_hal else False
+            hal = igen(e.get(c_hal)) if c_hal else ("halal" in norm(e.get(c_kim)) if c_kim else False)
             leiras = norm(e.get(c_leir)) if c_leir else ""
             if hal:
                 halalos += 1

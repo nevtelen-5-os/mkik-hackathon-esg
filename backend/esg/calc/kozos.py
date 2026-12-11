@@ -7,7 +7,7 @@ from __future__ import annotations
 import math
 import re
 import unicodedata
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from typing import Any, Iterable, Optional
 
 from ..models import Forras, Tablazat, Tetel
@@ -31,7 +31,10 @@ def szam(v: Any) -> Optional[float]:
         return None
     if isinstance(v, (int, float)):
         return float(v)
-    s = str(v).strip().replace(" ", "").replace(" ", "")
+    s = str(v).strip()
+    # mértékegység-utótag a cellában: "375 500 Ft", "40 óra", "6 nap", "1 175 kg" -> csak a szám
+    s = re.sub(r"\s*(ft|huf|óra|ora|nap|kg|tonna|t|db|fő|fo|kwh|m3|m³|liter|l|%)\.?$", "", s, flags=re.I)
+    s = re.sub(r"[\s\u00a0\u202f]", "", s)
     if not s:
         return None
     if re.fullmatch(r"-?\d{1,3}(\.\d{3})+", s):  # magyar ezres pont: "375.500" = 375 500
@@ -55,13 +58,24 @@ def datum(v: Any) -> Optional[date]:
         return v.date()
     if isinstance(v, date):
         return v
-    m = re.search(r"(\d{4})[.\-/ ]\s*(\d{1,2})[.\-/ ]\s*(\d{1,2})", str(v))
+    if isinstance(v, (int, float)) and not isinstance(v, bool):
+        # Excel dátum-sorszám (pl. 45654 = 2024-12-28); csak hihető tartományban
+        if 20000 <= v <= 80000:
+            return date(1899, 12, 30) + timedelta(days=int(v))
+        return None
+    s = str(v)
+    m = re.search(r"(\d{4})[.\-/ ]\s*(\d{1,2})[.\-/ ]\s*(\d{1,2})", s)
     if m:
-        try:
-            return date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
-        except ValueError:
+        e, h, n = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    else:
+        m = re.search(r"(\d{1,2})[.\-/]\s*(\d{1,2})[.\-/]\s*(\d{4})", s)  # NN.HH.ÉÉÉÉ (magyar/európai sorrend)
+        if not m:
             return None
-    return None
+        n, h, e = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    try:
+        return date(e, h, n)
+    except ValueError:
+        return None
 
 
 def igen(v: Any) -> bool:
@@ -99,7 +113,7 @@ def sor_forras(t: Tablazat, sor: int, szoveg: str | None = None) -> Forras:
 def osszesito_sor(ertekek: dict) -> bool:
     """'Összesen' / 'Total' sor (nem adat)."""
     return any(isinstance(v, str) and (norm(v).startswith(("osszesen", "osszes", "total", "mindosszesen", "evesossz"))
-                                       or norm(v) == "ossz" or v.strip() in ("Σ", "∑"))
+                                       or norm(v) == "ossz" or norm(v).endswith("osszesen") or v.strip() in ("Σ", "∑"))
                for v in ertekek.values())
 
 

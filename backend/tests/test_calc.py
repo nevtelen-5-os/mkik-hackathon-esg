@@ -206,3 +206,49 @@ def test_valasz_mertekegysege_es_ezres_pont():
     assert energia.valasz_szam({"k": "1000 m3"}, "k") is None
     assert energia.valasz_szam({"k": "1000 m3"}, "k", viz=True) == 1000
     assert szam("375.500") == 375500 and szam("3,161") == pytest.approx(3.161) and szam("nan") is None
+
+
+def _tabla(kat, fejlec, sorok):
+    from esg.models import Tablazat, TablazatSor
+    return Tablazat(kategoria=kat, fajl=f"{kat}.xlsx", lap="L", fejlec=fejlec,
+                    sorok=[TablazatSor(sor=i + 2, ertekek=dict(zip(fejlec, r))) for i, r in enumerate(sorok)])
+
+
+def _gyujt(fn, *args):
+    from esg.calc.gyujto import Gyujto
+    g = Gyujto()
+    fn(g, *args)
+    return g.ertekek
+
+
+def test_hulladek_tonna_fejlecben_suly_fejlec_es_osszesito_sor():
+    from esg.calc import hulladek
+    tb = _tabla("hulladek", ["HAK", "Mennyiség (t)", "Kezelés"],
+                [["15 01 01", "2,5", "R3 hasznosítás"], ["08 03 12*", "0,5", "D10"], ["Éves összesen", "3", ""]])
+    e = _gyujt(lambda g: hulladek._hulladek(g, [], [tb]))
+    assert e["H01"] == pytest.approx(3.0) and e["H02"] == pytest.approx(0.5)
+    assert e["H04"] == pytest.approx(2.5) and e["H06"] == pytest.approx(0.5)
+    tb2 = _tabla("hulladek", ["Kód", "Súly (kg)"], [["15 01 01", "1 175 kg"]])
+    assert _gyujt(lambda g: hulladek._hulladek(g, [], [tb2]))["H01"] == pytest.approx(1.175)
+    # tétel (PDF-ből) tonnában, ha nincs tábla
+    tt = t(tipus="hulladek", mennyiseg=2, egyseg="t", datum="2025-06-01", termek="15 01 01 papír R3")
+    e3 = _gyujt(lambda g: hulladek._hulladek(g, [tt], []))
+    assert e3["H01"] == pytest.approx(2.0) and e3["H04"] == pytest.approx(2.0)
+
+
+def test_hr_ismeretlen_nem_es_baleset_targyev():
+    from esg.calc import munkaero
+    hr = _tabla("hr_munkavallalok", ["Törzsszám", "Nem", "Jogviszony kezdete", "Kilépés oka", "Kilépés dátuma"],
+                [["1", "ffi", "2020.01.01", "", ""], ["2", "Női", "2021.01.01", "", ""], ["3", "?", "2022.01.01", "", ""],
+                 ["4", "F", "15.03.2019", "felmondás", "2025.06.30"]])
+    bal = _tabla("munkabaleset", ["Baleset napja", "Keresőképtelen napok", "Kimenetel"],
+                 [["2024.12.20", "6 nap", "gyógyult"], ["2025.03.02", "6 nap", "gyógyult"], ["2025.05.05", "0", "halálos"]])
+    e = _gyujt(munkaero.szamol, [hr, bal])
+    assert (e["M01"], e["M02"], e["M03"], e["M09"]) == (3, 1, 1, 1)
+    assert (e["S01"], e["S02"]) == (2, 1)
+
+
+def test_napelem_termelt_minusz_betaplalt():
+    d = energia.elokeszit([], [_tabla("napelem", ["Hónap", "Termelt (kWh)", "Betáplált (kWh)"],
+                                      [["2025-06", "1000", "300"], ["2025-07", "1200", "500"]])])
+    assert d.napelem_kwh == pytest.approx(1400)

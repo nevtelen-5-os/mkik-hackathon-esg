@@ -7,8 +7,9 @@
 from __future__ import annotations
 
 import re
+from dataclasses import dataclass
 
-from ..models import Tablazat, Tetel
+from ..models import Forras, Tablazat, Tetel
 from .gyujto import Gyujto
 from .kozos import (TARGYEV, datum, ervenyes_szamlak, osszesito_sor, oszlop, sor_forras, szam, tablak,
                     targyev_arany, norm)
@@ -71,41 +72,101 @@ def _kezeles_kod(v) -> tuple[str, int] | None:
     return m.group(1).upper(), int(m.group(2))
 
 
-def _hulladek(g: Gyujto, tetelek: list[Tetel], tablazatok: list[Tablazat]) -> None:
-    ossz = veszelyes = ujra = energ = artalm = 0.0
-    f_ossz, f_vesz, f_ujra, f_energ, f_art = [], [], [], [], []
-    van = False
+@dataclass
+class HulladekSor:
+    tonna: float
+    kod: str                      # HAK/EWC kód (csillag = veszélyes)
+    veszelyes: bool
+    kezeles: tuple[str, int] | None
+    tonnaban_adott: bool          # az eredeti egység tonna volt (MERTEKEGYSEG_TONNA)
+    forras: Forras
+
+
+def _egyseg_tonna(egys: str) -> bool | None:
+    """True: tonna, False: kg, None: nem derül ki."""
+    n = norm(egys)
+    if n in {"t", "tonna", "to"}:
+        return True
+    if n in {"kg", "kilogramm"}:
+        return False
+    return None
+
+
+def hulladek_sorok(tetelek: list[Tetel], tablazatok: list[Tablazat]) -> list[HulladekSor]:
+    """A tárgyévi hulladéktételek egységesen tonnában: az xlsx-táblákból, ha nincs ilyen tábla, a tételekből."""
+    out: list[HulladekSor] = []
     for t in tablak(tablazatok, "hulladek"):
-        c_menny = oszlop(t, "mennyiség", "mennyiseg", "tömeg")
-        c_egys = oszlop(t, "mértékegység", "mertekegyseg", "egység")
-        c_kod = oszlop(t, "hulladékkód", "hak", "ewc", "kód", kizar=("kezel",))
+        c_menny = oszlop(t, "mennyiség", "mennyiseg", "tömeg", "tomeg", "súly", "suly", "átadott")
+        c_egys = oszlop(t, "mértékegység", "mertekegyseg", "egység", "egyseg", kizar=("ar",))
+        c_kod = oszlop(t, "hulladékkód", "hulladekkod", "hak", "ewc", "azonosító kód", "kód", kizar=("kezel",))
         c_vesz = oszlop(t, "veszélyes", "veszelyes")
-        c_kez = oszlop(t, "kezelési kód", "kezelesi kod", "r/d", "kezelés kód")
-        c_dat = oszlop(t, "dátum", "datum", "átadás")
+        c_kez = oszlop(t, "kezelési kód", "kezelesi kod", "r/d", "kezelés", "kezeles", "hasznosítás", "művelet")
+        c_dat = oszlop(t, "dátum", "datum", "átadás", "atadas", kizar=("mennyis", "tomeg", "suly"))
         if not c_menny:
             continue
-        van = True
+        fej_tonna = _egyseg_tonna(re.sub(r".*\((.*)\).*", r"\1", c_menny)) if "(" in c_menny else (
+            True if "tonna" in norm(c_menny) else None)
         for s in t.sorok:
             e = s.ertekek
             if osszesito_sor(e):
                 continue
-            m = szam(e.get(c_menny))
+            nyers = e.get(c_menny)
+            m = szam(nyers)
             if m is None:
                 continue
             d = datum(e.get(c_dat)) if c_dat else None
             if d is not None and d.year != TARGYEV:
                 continue
-            egys = norm(e.get(c_egys)) if c_egys else "kg"
-            tonna = m / 1000 if egys in {"kg", "kilogramm", ""} else (m if egys in {"t", "tonna"} else m / 1000)
+            cella = re.search(r"([a-zA-Z]+)\.?\s*$", str(nyers)) if isinstance(nyers, str) else None
+            ton = _egyseg_tonna(e.get(c_egys)) if c_egys else None
+            if ton is None and cella:
+                ton = _egyseg_tonna(cella.group(1))
+            if ton is None:
+                ton = fej_tonna
+            tonna = m if ton else m / 1000
             kod = str(e.get(c_kod) or "") if c_kod else ""
-            vesz = "*" in kod if kod else (norm(e.get(c_vesz)) == "igen" if c_vesz else False)
-            f = sor_forras(t, s.sor, f"{kod} {e.get(c_menny)} {e.get(c_egys) or ''}".strip())
+            vesz = "*" in kod if kod else (norm(e.get(c_vesz)) in {"igen", "i", "x", "yes"} if c_vesz else False)
+            kk = _kezeles_kod(e.get(c_kez)) if c_kez else None
+            if kk is None:  # a kezelési kód más oszlopban is állhat (pl. „Kezelő / R3”)
+                for h, v in e.items():
+                    if h not in (c_kod, c_menny, c_dat) and isinstance(v, str):
+                        kk = _kezeles_kod(v)
+                        if kk:
+                            break
+            f = sor_forras(t, s.sor, f"{kod} {nyers} {e.get(c_egys) or ''}".strip())
+            out.append(HulladekSor(tonna, kod, vesz, kk, bool(ton), f))
+    if out or any(True for _ in tablak(tablazatok, "hulladek")):
+        return out
+    # nincs hulladéktábla: a PDF-ből kinyert hulladék-tételek (szerződés: tipus="hulladek", egyseg kg vagy t)
+    for t in tetelek:
+        if t.tipus != "hulladek":
+            continue
+        d = datum(t.datum or t.idoszak_ig or t.idoszak_tol)
+        if d is not None and d.year != TARGYEV:
+            continue
+        ton = _egyseg_tonna(t.egyseg)
+        szoveg = " ".join(str(x) for x in (t.termek, t.alfajta, t.megjegyzes, t.forras.szoveg) if x)
+        kod_m = re.search(r"\d{2}\s?\d{2}\s?\d{2}\s?\*?", szoveg)
+        kod = kod_m.group(0) if kod_m else ""
+        out.append(HulladekSor(t.mennyiseg if ton else t.mennyiseg / 1000, kod, "*" in kod,
+                               _kezeles_kod(szoveg), bool(ton), t.forras))
+    return out
+
+
+def _hulladek(g: Gyujto, tetelek: list[Tetel], tablazatok: list[Tablazat]) -> None:
+    ossz = veszelyes = ujra = energ = artalm = 0.0
+    f_ossz, f_vesz, f_ujra, f_energ, f_art = [], [], [], [], []
+    sorok = hulladek_sorok(tetelek, tablazatok)
+    van = bool(sorok) or any(True for _ in tablak(tablazatok, "hulladek"))
+    for hs in sorok:
+        tonna, f = hs.tonna, hs.forras
+        if True:
             ossz += tonna
             f_ossz.append(f)
-            if vesz:
+            if hs.veszelyes:
                 veszelyes += tonna
                 f_vesz.append(f)
-            kk = _kezeles_kod(e.get(c_kez)) if c_kez else None
+            kk = hs.kezeles
             if kk:
                 betu, sz = kk
                 if betu == "R" and sz == 1:

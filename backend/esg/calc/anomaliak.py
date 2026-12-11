@@ -129,7 +129,9 @@ def elemez(tetelek: list[Tetel], tablazatok: list[Tablazat], valaszok: Valaszok 
     # FLOTTA_VALTOZAS – tankolt rendszám nincs a flottalistán (év közben eladott / új jármű)
     flotta = set()
     for tb in tablak(tablazatok, "flotta"):
-        c = oszlop(tb, "rendszám", "rendszam", "azonosító") or tb.fejlec[0]
+        c = oszlop(tb, "rendszám", "rendszam", "azonosító") or (tb.fejlec[0] if tb.fejlec else None)
+        if c is None:
+            continue
         for s in tb.sorok:
             v = s.ertekek.get(c)
             if v:
@@ -158,14 +160,12 @@ def elemez(tetelek: list[Tetel], tablazatok: list[Tablazat], valaszok: Valaszok 
                                f"({t.mennyiseg:g} palack × {t.palack_kg or 11.5:g} kg).", [t.forras]))
         if t.tipus == "hulladek" and t.egyseg == "t":
             out.append(Talalat("MERTEKEGYSEG_TONNA", f"{t.forras.fajl}: hulladék tonnában.", [t.forras]))
-    for tb in tablak(tablazatok, "hulladek"):
-        c = oszlop(tb, "mértékegység", "mertekegyseg", "egység")
-        if not c:
-            continue
-        ton = [s for s in tb.sorok if norm(s.ertekek.get(c)) in {"t", "tonna"}]
+    if tablak(tablazatok, "hulladek"):
+        from .hulladek import hulladek_sorok  # ugyanaz a tonna-felismerés, mint a számolásban (oszlop, cella, fejléc)
+        ton = [h for h in hulladek_sorok([], tablazatok) if h.tonnaban_adott]
         if ton:
-            out.append(Talalat("MERTEKEGYSEG_TONNA", f"{tb.fajl}: {len(ton)} hulladéktétel tonnában, a többi kg-ban "
-                               "– egységesen tonnára váltva.", [sor_forras(tb, s.sor) for s in ton[:5]]))
+            out.append(Talalat("MERTEKEGYSEG_TONNA", f"{ton[0].forras.fajl}: {len(ton)} hulladéktétel tonnában, a többi "
+                               "kg-ban – egységesen tonnára váltva.", [h.forras for h in ton[:5]]))
 
     # MINIMALBER_ALATT
     alatt = minimalber_alatt(dolgozok_beolvas(tablazatok))

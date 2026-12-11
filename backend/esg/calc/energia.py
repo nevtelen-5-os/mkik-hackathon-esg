@@ -265,15 +265,33 @@ def elokeszit(tetelek: list[Tetel], tablazatok: list[Tablazat], egyeb: Optional[
     else:
         for tb in tablak(tablazatok, "napelem"):
             c = oszlop(tb, "helyben felhasznált", "helyben", "sajat felhasznalas", "felhasznált")
-            if not c:
+            c_t = None if c else oszlop(tb, "termelt", "termelés", "termeles")
+            c_b = None if c else oszlop(tb, "betáplált", "betaplalt", "hálózatba", "halozatba")
+            if not (c or (c_t and c_b)):
                 continue
+            def ertek(sor, h):  # MWh-s fejlécnél × 1000
+                v = szam(sor.ertekek.get(h))
+                return None if v is None else v * (1000 if "mwh" in norm(h) else 1)
             for s in tb.sorok:
                 if osszesito_sor(s.ertekek):
                     continue
-                v = szam(s.ertekek.get(c))
+                if c:
+                    v = ertek(s, c)
+                    szoveg = f"helyben felhasznált {v:g} kWh" if v is not None else ""
+                else:  # nincs „helyben felhasznált” oszlop: termelt − betáplált
+                    te, be = ertek(s, c_t), ertek(s, c_b)
+                    v = None if te is None else max(te - (be or 0.0), 0.0)
+                    szoveg = f"termelt {te:g} − betáplált {be or 0:g} kWh" if te is not None else ""
                 if v is not None:
                     d.napelem_kwh += v
-                    d.napelem_forras.append(sor_forras(tb, s.sor, f"helyben felhasznált {v:g} kWh"))
+                    d.napelem_forras.append(sor_forras(tb, s.sor, szoveg))
+        if not d.napelem_forras:  # tételből: termelt − betáplált, ha nincs napelem_sajat
+            ter = [t for t in vill if villamos_fajta(t) == "napelem_termelt"]
+            bet = [t for t in vill if villamos_fajta(t) == "napelem_betaplalt"]
+            if ter:
+                ossz = lambda ls: sum((kwh(t) or 0.0) * targyev_arany(datum(t.idoszak_tol), datum(t.idoszak_ig)) for t in ls)
+                d.napelem_kwh = max(ossz(ter) - ossz(bet), 0.0)
+                d.napelem_forras += [t.forras for t in ter + bet]
 
     # üzemanyag (tranzakciók és összesítő számlák), tárgyévre szűrve
     for t in egyedi(tetelek):
