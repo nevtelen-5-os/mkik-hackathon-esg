@@ -126,15 +126,9 @@ main{padding-bottom:40px}
 .qm-unit{font-size:17px;color:var(--text2);margin-right:6px}
 .qm-nav{display:flex;gap:22px;margin-top:22px}
 
-/* the report: what needs attention stays visible, the 54 rows sit behind one disclosure */
+/* the report: what needs attention stays visible, the full report follows as pages */
 body.is-empty #paper{display:none}
 body.is-empty .band{border-bottom:0}
-.all{margin-top:44px;border-top:1px solid var(--line)}
-.all:not([open]){border-bottom:1px solid var(--line)}
-.all>summary{cursor:pointer;padding:18px 0;font:600 17px/1.3 var(--display)}
-.all>summary .quiet{font-weight:500;margin-left:6px;font-variant-numeric:tabular-nums}
-.all>summary:focus-visible{outline:3px solid rgba(27,127,84,.45);outline-offset:2px;border-radius:6px}
-.all-foot{padding:28px 0 4px}
 table{border-collapse:collapse;width:100%}
 #doc{table-layout:fixed}
 #doc col.c-id{width:52px}#doc col.c-v{width:160px}#doc col.c-u{width:140px}#doc col.c-src{width:32%}#doc col.c-chk{width:32px}
@@ -265,7 +259,16 @@ table{border-collapse:collapse;width:100%}
 .ctab td.noeu{color:var(--bad)}
 
 .report{display:none}
+
+/* the downloadable PDF, page by page */
+.pdfview{background:var(--sub);margin-top:56px;padding:40px 16px 72px}
+.pv-bar{max-width:794px;margin:0 auto 20px;display:flex;align-items:center;gap:12px}
+.pv-bar h2{font-size:22px;letter-spacing:-.018em}
+.pv-bar .quiet{font-variant-numeric:tabular-nums}
+.pv-pages{max-width:794px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+.sheet{display:block;width:100%;height:auto;background:#fff;border-radius:2px;box-shadow:0 1px 2px rgba(18,24,26,.08),0 12px 32px rgba(18,24,26,.10)}
 @media (max-width:900px){
+  .pdfview{margin-top:40px;padding:24px 16px 48px}.pv-pages{gap:14px}
   .wrap,.top{padding-left:16px;padding-right:16px}
   .lead{padding:44px 0 48px}.lead h1{font-size:34px}#lead-start{padding:4px 0 16px}.drop{min-height:max(320px,calc(100vh - 230px));padding:36px 20px;border-radius:22px}.lead .start-h{font-size:34px;margin-bottom:20px}#lead-start{padding-top:12px}.lead .drop-t{font-size:24px}.lead.run{padding-top:24px}.lead.run h1{font-size:30px}.key .kv{font-size:28px}.key:nth-child(3){padding-left:0;border-left:0}.key:nth-child(n+3){border-top:1px solid var(--line)}
   .keys{grid-template-columns:repeat(2,1fr)}
@@ -391,15 +394,20 @@ table{border-collapse:collapse;width:100%}
       <section class="qmode" id="qmode" hidden></section>
       <article class="paper" id="paper">
         <section class="docsec" id="anoms"></section>
-        <details class="all" id="all">
-          <summary>Minden adat <span class="quiet">54</span></summary>
+        <div id="all" hidden>
           <section id="xq"></section>
           <table class="doc" id="doc"></table>
           <section class="docsec" id="anoms-all"></section>
           <section class="docsec" id="whatif"></section>
           <div class="all-foot"><button class="link" id="btn-selfcheck" type="button">Önellenőrzés</button></div>
-        </details>
+        </div>
       </article>
+    </div>
+    <section class="pdfview" id="pdfview" hidden>
+      <div class="pv-bar"><h2>Jelentés</h2><span class="quiet" id="pv-count"></span><span class="topsp"></span><button class="btn primary" id="pv-dl" type="button">PDF letöltése</button></div>
+      <div class="pv-pages" id="pv-pages"></div>
+    </section>
+    <div class="wrap">
       <details class="filelist" id="filelist" hidden>
         <summary id="files-sum">Fájlok</summary>
         <ul class="files" id="files"></ul>
@@ -3935,6 +3943,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
     if (r && S.extractDone) { renderAnoms(); renderWhatIf(); } else { $('anoms').innerHTML = ''; $('anoms-all').innerHTML = ''; $('whatif').innerHTML = ''; }
     renderQMode();
     renderNotes();
+    renderPdfView();
   }
   function renderNotes() {
     var n = $('notes'); n.innerHTML = '';
@@ -4577,8 +4586,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
     var f = K_MAP[k.id]; if (!f) return '–';
     return fmtField(f, val(f)) + (unit(f) ? ' ' + unit(f) : '');
   }
-  function buildReport() {
-    var r = S.result, rep = $('report'); rep.innerHTML = '';
+  function buildReport(into) {
+    var r = S.result, rep = into || $('report'); rep.innerHTML = '';
     rep.appendChild(h('h1', { text: 'Fenntarthatósági jelentés 2025' }));
     rep.appendChild(h('div', { class: 'meta', text: (r.cegnev || S.root) + ' · VSME alapmodul (B1–B11, egyszerűsített) · készült: ' + new Date().toLocaleDateString('hu-HU') + ' · Kamara ESG, offline' }));
     rep.appendChild(h('div', { class: 'disc', text: 'Minden érték mellett a forrásdokumentum szerepel.' }));
@@ -4604,6 +4613,46 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
     rep.appendChild(kt);
     rep.appendChild(h('div', { class: 'foot', text: (r.cegnev || '') + ' · Kamara ESG' }));
   }
+  // the downloadable PDF itself, drawn page by page with pdf.js in place of the raw field list
+  var PV = { bytes: null, t: 0, job: 0 };
+  function renderPdfView() {
+    var box = $('pdfview');
+    if (!isReady() || !pdfjs) { box.hidden = true; PV.bytes = null; $('pv-pages').innerHTML = ''; return; }
+    clearTimeout(PV.t);
+    PV.t = setTimeout(drawPdfView, 0);
+  }
+  function drawPdfView() {
+    var box = $('pdfview'), pages = $('pv-pages'), f;
+    if (!isReady()) return;
+    try { f = buildOut('pdf'); } catch (e) { console.error(e); box.hidden = true; return; }
+    if (f.bytes === PV.bytes) return;
+    PV.bytes = f.bytes;
+    var job = ++PV.job;
+    pdfjs.getDocument({ data: f.bytes.slice(), isEvalSupported: false, verbosity: 0 }).promise.then(function (doc) {
+      if (job !== PV.job) return;
+      var frag = document.createDocumentFragment(), sheets = [];
+      for (var i = 1; i <= doc.numPages; i++) {
+        var c = h('canvas', { class: 'sheet', role: 'img', 'aria-label': i + '. oldal' });
+        frag.appendChild(c); sheets.push(c);
+      }
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      return sheets.reduce(function (p, c, i) {
+        return p.then(function () { return doc.getPage(i + 1); }).then(function (pg) {
+          if (job !== PV.job) return;
+          var vp = pg.getViewport({ scale: 794 / pg.getViewport({ scale: 1 }).width * dpr });
+          c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+          c.style.aspectRatio = vp.width + ' / ' + vp.height;
+          return pg.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+        });
+      }, Promise.resolve()).then(function () {
+        if (job !== PV.job) return;
+        pages.innerHTML = ''; pages.appendChild(frag);
+        $('pv-count').textContent = doc.numPages + ' oldal';
+        box.hidden = false;
+      });
+    }).catch(function (e) { console.error(e); if (job === PV.job) box.hidden = true; });
+  }
+  $('pv-dl').onclick = function () { deliver('pdf'); };
   window.addEventListener('beforeprint', function () { if (S.result) buildReport(); });
 
   // debug / test surface

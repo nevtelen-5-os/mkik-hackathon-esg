@@ -80,15 +80,20 @@
       <section class="qmode" id="qmode" hidden></section>
       <article class="paper" id="paper">
         <section class="docsec" id="anoms"></section>
-        <details class="all" id="all">
-          <summary>Minden adat <span class="quiet">54</span></summary>
+        <div id="all" hidden>
           <section id="xq"></section>
           <table class="doc" id="doc"></table>
           <section class="docsec" id="anoms-all"></section>
           <section class="docsec" id="whatif"></section>
           <div class="all-foot"><button class="link" id="btn-selfcheck" type="button">Önellenőrzés</button></div>
-        </details>
+        </div>
       </article>
+    </div>
+    <section class="pdfview" id="pdfview" hidden>
+      <div class="pv-bar"><h2>Jelentés</h2><span class="quiet" id="pv-count"></span><span class="topsp"></span><button class="btn primary" id="pv-dl" type="button">PDF letöltése</button></div>
+      <div class="pv-pages" id="pv-pages"></div>
+    </section>
+    <div class="wrap">
       <details class="filelist" id="filelist" hidden>
         <summary id="files-sum">Fájlok</summary>
         <ul class="files" id="files"></ul>

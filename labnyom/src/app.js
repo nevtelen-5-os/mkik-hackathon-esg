@@ -736,6 +736,7 @@
     if (r && S.extractDone) { renderAnoms(); renderWhatIf(); } else { $('anoms').innerHTML = ''; $('anoms-all').innerHTML = ''; $('whatif').innerHTML = ''; }
     renderQMode();
     renderNotes();
+    renderPdfView();
   }
   function renderNotes() {
     var n = $('notes'); n.innerHTML = '';
@@ -1378,8 +1379,8 @@
     var f = K_MAP[k.id]; if (!f) return '–';
     return fmtField(f, val(f)) + (unit(f) ? ' ' + unit(f) : '');
   }
-  function buildReport() {
-    var r = S.result, rep = $('report'); rep.innerHTML = '';
+  function buildReport(into) {
+    var r = S.result, rep = into || $('report'); rep.innerHTML = '';
     rep.appendChild(h('h1', { text: 'Fenntarthatósági jelentés 2025' }));
     rep.appendChild(h('div', { class: 'meta', text: (r.cegnev || S.root) + ' · VSME alapmodul (B1–B11, egyszerűsített) · készült: ' + new Date().toLocaleDateString('hu-HU') + ' · Kamara ESG, offline' }));
     rep.appendChild(h('div', { class: 'disc', text: 'Minden érték mellett a forrásdokumentum szerepel.' }));
@@ -1405,6 +1406,46 @@
     rep.appendChild(kt);
     rep.appendChild(h('div', { class: 'foot', text: (r.cegnev || '') + ' · Kamara ESG' }));
   }
+  // the downloadable PDF itself, drawn page by page with pdf.js in place of the raw field list
+  var PV = { bytes: null, t: 0, job: 0 };
+  function renderPdfView() {
+    var box = $('pdfview');
+    if (!isReady() || !pdfjs) { box.hidden = true; PV.bytes = null; $('pv-pages').innerHTML = ''; return; }
+    clearTimeout(PV.t);
+    PV.t = setTimeout(drawPdfView, 0);
+  }
+  function drawPdfView() {
+    var box = $('pdfview'), pages = $('pv-pages'), f;
+    if (!isReady()) return;
+    try { f = buildOut('pdf'); } catch (e) { console.error(e); box.hidden = true; return; }
+    if (f.bytes === PV.bytes) return;
+    PV.bytes = f.bytes;
+    var job = ++PV.job;
+    pdfjs.getDocument({ data: f.bytes.slice(), isEvalSupported: false, verbosity: 0 }).promise.then(function (doc) {
+      if (job !== PV.job) return;
+      var frag = document.createDocumentFragment(), sheets = [];
+      for (var i = 1; i <= doc.numPages; i++) {
+        var c = h('canvas', { class: 'sheet', role: 'img', 'aria-label': i + '. oldal' });
+        frag.appendChild(c); sheets.push(c);
+      }
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      return sheets.reduce(function (p, c, i) {
+        return p.then(function () { return doc.getPage(i + 1); }).then(function (pg) {
+          if (job !== PV.job) return;
+          var vp = pg.getViewport({ scale: 794 / pg.getViewport({ scale: 1 }).width * dpr });
+          c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+          c.style.aspectRatio = vp.width + ' / ' + vp.height;
+          return pg.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+        });
+      }, Promise.resolve()).then(function () {
+        if (job !== PV.job) return;
+        pages.innerHTML = ''; pages.appendChild(frag);
+        $('pv-count').textContent = doc.numPages + ' oldal';
+        box.hidden = false;
+      });
+    }).catch(function (e) { console.error(e); if (job === PV.job) box.hidden = true; });
+  }
+  $('pv-dl').onclick = function () { deliver('pdf'); };
   window.addEventListener('beforeprint', function () { if (S.result) buildReport(); });
 
   // debug / test surface
