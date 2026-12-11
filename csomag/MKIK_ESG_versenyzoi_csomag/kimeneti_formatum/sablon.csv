@@ -1,0 +1,58 @@
+#formatum;MKIK-ESG-2026
+#ceg;01
+mezo;ertek;megnevezes;mertekegyseg;tizedes
+E01;;Hálózatból vételezett villamos energia;MWh;3
+E02;;Saját napelemes termelés, helyben felhasználva;MWh;3
+E03;;Földgáz;MWh;3
+E04;;Távhő;MWh;3
+E05;;Gázolaj;MWh;3
+E06;;Benzin;MWh;3
+E07;;LPG / PB-gáz;MWh;3
+E08;;Teljes energiafelhasználás;MWh;3
+E09;;Ebből megújuló;MWh;3
+E10;;Ebből nem megújuló;MWh;3
+E11;;Megújuló energia aránya;%;1
+G01;;Scope 1 kibocsátás;tCO2e;2
+G02;;Scope 2 kibocsátás (helyalapú);tCO2e;2
+G03;;Scope 1 + 2 összesen;tCO2e;2
+G04;;ÜHG-intenzitás;tCO2e / millió Ft árbevétel;4
+T01;;Telephely összterülete;m²;0
+T02;;Beépített vagy burkolt terület;m²;0
+T03;;Telephely védett terület közelében (1 km-en belül);–;
+V01;;Vízkivétel;m³;0
+H01;;Keletkezett hulladék összesen;t;3
+H02;;Ebből veszélyes;t;3
+H03;;Ebből nem veszélyes;t;3
+H04;;Újrahasznosításra átadott (R2–R11);t;3
+H05;;Energetikai hasznosításra átadott (R1);t;3
+H06;;Ártalmatlanított (D kódok);t;3
+H07;;Újrahasznosítási arány;%;1
+M01;;Létszám 2025.12.31-én;fő;0
+M02;;Ebből férfi;fő;0
+M03;;Ebből nő;fő;0
+M04;;A nők aránya;%;1
+M05;;Határozatlan idejű szerződéssel;fő;0
+M06;;Határozott idejű szerződéssel;fő;0
+M07;;Teljes munkaidős;fő;0
+M08;;Részmunkaidős;fő;0
+M09;;2025-ben kilépők;fő;0
+M10;;Fluktuáció;%;1
+S01;;Munkabalesetek száma;db;0
+S02;;Halálos munkabalesetek;db;0
+S03;;Ledolgozott órák;óra;0
+S04;;Baleseti ráta;eset / 1 000 000 óra;2
+J01;;Minden munkavállaló legalább minimálbért kap;–;
+J02;;Nemek közötti bérszakadék;%;1
+J03;;Kollektív szerződés lefedettsége;%;1
+J04;;Átlagos képzési óra – férfiak;óra/fő;1
+J05;;Átlagos képzési óra – nők;óra/fő;1
+J06;;Átlagos képzési óra – összesen;óra/fő;1
+C01;;Korrupció/vesztegetés miatti elítélések;db;0
+C02;;Korrupció/vesztegetés miatti bírságok;Ft;0
+P01;;Írásos környezetvédelmi szabályzat;–;
+P02;;ISO 14001 tanúsítás;–;
+P03;;Írásos munkavédelmi szabályzat;–;
+P04;;Etikai kódex / korrupcióellenes szabályzat;–;
+P05;;Visszaélés-bejelentési rendszer;–;
+P06;;Beszállítói magatartási kódex;–;
+#anomaliak;

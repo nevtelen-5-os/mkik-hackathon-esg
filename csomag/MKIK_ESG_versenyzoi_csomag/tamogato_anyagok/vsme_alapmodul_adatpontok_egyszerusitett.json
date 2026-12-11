@@ -1,0 +1,94 @@
+{
+  "_megjegyzes": "A VSME alapmodul (Recommendation (EU) 2025/1710, I. melléklet) adatpontjainak a hackatonhoz EGYSZERŰSÍTETT, nem hivatalos munkaváltozata. Mérvadó a hivatalos szöveg.",
+  "B1": {
+    "cim": "Az összeállítás alapja",
+    "adatpontok": [
+      "választott modul (alap/átfogó)",
+      "jogi forma",
+      "TEÁOR/NACE kód",
+      "mérlegfőösszeg",
+      "nettó árbevétel",
+      "létszám",
+      "működési ország",
+      "telephelyek",
+      "fenntarthatósági tanúsítványok"
+    ]
+  },
+  "B2": {
+    "cim": "Gyakorlatok, szabályzatok és jövőbeli kezdeményezések",
+    "adatpontok": [
+      "vannak-e írásos gyakorlatok/szabályzatok a fenntarthatósági témákban",
+      "nyilvánosak-e",
+      "célok és tervezett intézkedések"
+    ]
+  },
+  "B3": {
+    "cim": "Energia és üvegházhatású gázok",
+    "adatpontok": [
+      "teljes energiafelhasználás (MWh), megújuló/nem megújuló bontásban",
+      "Scope 1 bruttó kibocsátás (tCO2e)",
+      "Scope 2 helyalapú kibocsátás (tCO2e)",
+      "ÜHG-intenzitás az árbevételhez viszonyítva"
+    ]
+  },
+  "B4": {
+    "cim": "Levegő-, víz- és talajszennyezés",
+    "adatpontok": [
+      "kibocsátott szennyezőanyagok – csak ha jogszabály szerint már jelentik"
+    ]
+  },
+  "B5": {
+    "cim": "Biodiverzitás",
+    "adatpontok": [
+      "telephelyek védett/biodiverzitás szempontjából érzékeny területen vagy annak közelében",
+      "földhasználat: teljes terület, burkolt/beépített terület"
+    ]
+  },
+  "B6": {
+    "cim": "Víz",
+    "adatpontok": [
+      "teljes vízkivétel (m³)",
+      "vízfogyasztás – ha vízstresszes területen működik"
+    ]
+  },
+  "B7": {
+    "cim": "Erőforrás-felhasználás, körforgásos gazdaság, hulladék",
+    "adatpontok": [
+      "körforgásos gyakorlatok",
+      "keletkezett hulladék összesen (t), veszélyes/nem veszélyes",
+      "újrahasznosításra/hasznosításra átadott mennyiség"
+    ]
+  },
+  "B8": {
+    "cim": "Saját munkaerő – általános jellemzők",
+    "adatpontok": [
+      "létszám szerződéstípus szerint",
+      "létszám nemek szerint",
+      "létszám országonként",
+      "fluktuáció (≥50 fő esetén)"
+    ]
+  },
+  "B9": {
+    "cim": "Saját munkaerő – munkahelyi egészség és biztonság",
+    "adatpontok": [
+      "nyilvántartott munkabalesetek száma és rátája",
+      "halálos balesetek"
+    ]
+  },
+  "B10": {
+    "cim": "Javadalmazás, kollektív tárgyalás, képzés",
+    "adatpontok": [
+      "minimálbér-megfelelés",
+      "nemek közötti bérszakadék (≥150 fő esetén kötelező, egyébként önkéntes)",
+      "kollektív szerződés lefedettsége (%)",
+      "átlagos képzési órák nemenként"
+    ]
+  },
+  "B11": {
+    "cim": "Korrupció és vesztegetés miatti elítélések és bírságok",
+    "adatpontok": [
+      "elítélések száma",
+      "bírságok összege"
+    ]
+  }
+}
