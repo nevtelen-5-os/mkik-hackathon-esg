@@ -124,3 +124,13 @@ def test_pb_palack_es_nem_uzemanyag():
     assert d.lpg_kg == pytest.approx(115)
     assert d.liter["gazolaj"] == pytest.approx(40)
     assert len(d.kizart) == 1
+
+
+@pytest.mark.parametrize("ceg", sorted(CEGEK))
+def test_hivatalos_pont_30(ceg):
+    """Ugyanazzal a szabállyal, mint a hackx (tools/osszevet.py): 30/30 pont."""
+    import sys
+    sys.path.insert(0, str(GYOKER / "tools"))
+    from osszevet import osszevet
+    e = osszevet(futtat(ceg).beadando(), referencia(ceg))
+    assert e["pont"] == 30, (e["pont"], e["anomalia_hianyzik"], e["anomalia_felesleges"])
