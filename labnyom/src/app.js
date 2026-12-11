@@ -87,16 +87,16 @@
     var nf = window.fetch;
     if (nf) window.fetch = function (input, init) {
       var u = typeof input === 'string' ? input : (input && input.url) || '';
-      if (!/^(blob:|data:)/i.test(u)) { signalBlocked(u, 'fetch'); return Promise.reject(new TypeError('Lábnyom: hálózati kérés letiltva')); }
+      if (!/^(blob:|data:)/i.test(u)) { signalBlocked(u, 'fetch'); return Promise.reject(new TypeError('Kamara ESG: hálózati kérés letiltva')); }
       return nf.apply(this, arguments);
     };
     var xo = XMLHttpRequest.prototype.open;
     XMLHttpRequest.prototype.open = function (m, u) {
-      if (!/^(blob:|data:)/i.test(String(u))) { signalBlocked(u, 'XHR'); throw new Error('Lábnyom: hálózati kérés letiltva'); }
+      if (!/^(blob:|data:)/i.test(String(u))) { signalBlocked(u, 'XHR'); throw new Error('Kamara ESG: hálózati kérés letiltva'); }
       return xo.apply(this, arguments);
     };
     if (navigator.sendBeacon) navigator.sendBeacon = function (u) { signalBlocked(u, 'beacon'); return false; };
-    if (window.WebSocket) { var WS = window.WebSocket; window.WebSocket = function (u) { signalBlocked(u, 'WebSocket'); throw new Error('Lábnyom: hálózati kérés letiltva'); }; window.WebSocket.prototype = WS.prototype; }
+    if (window.WebSocket) { var WS = window.WebSocket; window.WebSocket = function (u) { signalBlocked(u, 'WebSocket'); throw new Error('Kamara ESG: hálózati kérés letiltva'); }; window.WebSocket.prototype = WS.prototype; }
   })();
   try {
     // a request only counts if data actually left/arrived (a CSP-blocked attempt has no response and is listed as blocked instead)
@@ -127,7 +127,7 @@
       var ft = o.ft_per_oldal != null ? pages * o.ft_per_oldal : o.ft_per_dokumentum != null ? docs * o.ft_per_dokumentum : o.ft_per_ceg;
       return { nev: o.nev, ft: ft, eu: o.eu, regio: o.regio };
     }).filter(function (r) { return r.ft != null; }).sort(function (x, y) { return x.ft - y.ft; });
-    rows.unshift({ nev: (KOLTSEG.labnyom && KOLTSEG.labnyom.nev) || 'Lábnyom (ez a gép)', ft: 0, eu: true, regio: 'helyben', me: true });
+    rows.unshift({ nev: (KOLTSEG.labnyom && KOLTSEG.labnyom.nev) || 'Kamara ESG (ez a gép)', ft: 0, eu: true, regio: 'helyben', me: true });
     t.appendChild(h('tr', null, [h('th', { text: 'Megoldás' }), h('th', { text: 'Adat helye' }), h('th', { class: 'n', text: 'Költség' })]));
     rows.forEach(function (r) {
       var short = function (x) { return String(x || '').split(' (')[0].split(' – ')[0 === 1 ? 1 : 0]; };
@@ -1182,7 +1182,7 @@
   function buildReport() {
     var r = S.result, rep = $('report'); rep.innerHTML = '';
     rep.appendChild(h('h1', { text: 'Fenntarthatósági jelentés 2025' }));
-    rep.appendChild(h('div', { class: 'meta', text: (r.cegnev || S.root) + ' · VSME alapmodul (B1–B11, egyszerűsített) · készült: ' + new Date().toLocaleDateString('hu-HU') + ' · Lábnyom, offline' }));
+    rep.appendChild(h('div', { class: 'meta', text: (r.cegnev || S.root) + ' · VSME alapmodul (B1–B11, egyszerűsített) · készült: ' + new Date().toLocaleDateString('hu-HU') + ' · Kamara ESG, offline' }));
     rep.appendChild(h('div', { class: 'disc', text: 'Gépi számítás, nem szakértői tanács — ellenőrizze a forrásokat. Minden érték mellett a forrásdokumentum szerepel.' }));
     GROUPS.forEach(function (g) {
       rep.appendChild(h('h2', { text: g[1] }));
@@ -1204,7 +1204,7 @@
     var kt = h('table', { class: 'kt' }, [h('colgroup', null, [h('col', { class: 'c1' }), h('col', { class: 'c2' }), h('col', { class: 'c3' })])]);
     KERDOIV.forEach(function (k) { kt.appendChild(h('tr', null, [h('td', { class: 'id', text: k.id }), h('td', { text: k.kerdes }), h('td', { class: 'n', text: kAnswer(k) })])); });
     rep.appendChild(kt);
-    rep.appendChild(h('div', { class: 'foot', text: 'Gépi számítás, nem szakértői tanács — ellenőrizze a forrásokat. · ' + (r.cegnev || '') + ' · Lábnyom' }));
+    rep.appendChild(h('div', { class: 'foot', text: 'Gépi számítás, nem szakértői tanács — ellenőrizze a forrásokat. · ' + (r.cegnev || '') + ' · Kamara ESG' }));
   }
   window.addEventListener('beforeprint', function () { if (S.result) buildReport(); });
 

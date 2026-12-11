@@ -55,8 +55,11 @@ const data = [
 
 let html = read(P('src/index.html'));
 // A Kamara logója (assets/mkik-logo.png, az mkik.hu-ról) data URI-ként – a CSP csak data: képet enged
-const LOGO = 'data:image/png;base64,' + fs.readFileSync(P('assets/mkik-logo.png')).toString('base64');
-html = html.replace(/<!--@STYLE ([^>]+)-->/, (_, f) => `<style>\n${read(P('src', f.trim()))}\n</style>`);
+const LOGO = 'data:image/svg+xml;base64,' + fs.readFileSync(P('assets/kamaraesg-logo.svg')).toString('base64');
+// Kamara ESG arculat: Geist betű beágyazva (font-src data:), így minden gépen ugyanúgy néz ki
+const FONT = (f) => 'data:font/woff2;base64,' + fs.readFileSync(P('assets/' + f)).toString('base64');
+const FONTS = `@font-face{font-family:"Geist";src:url(${FONT('Geist-latin-hu.woff2')}) format("woff2");font-weight:100 900;font-display:swap}\n@font-face{font-family:"Geist Mono";src:url(${FONT('GeistMono-latin-hu.woff2')}) format("woff2");font-weight:100 900;font-display:swap}`;
+html = html.replace(/<!--@STYLE ([^>]+)-->/, (_, f) => `<style>\n${FONTS}\n${read(P('src', f.trim()))}\n</style>`);
 html = html.replace(/@LOGO@/g, () => LOGO);
 html = html.replace('<!--@DATA-->', () => data + '\n' + worker);
 html = html.replace('<!--@SCRIPTS-->', () => parts.join('\n'));
@@ -78,7 +81,7 @@ const olvass = 'Lábnyom – ESG-jelentés a céged számláiból, internet nél
 const zip = fflate.zipSync({ 'Labnyom.html': [Buffer.from(html), { level: 9 }], 'OLVASSEL.txt': [Buffer.from(olvass), { level: 0 }] });
 fs.writeFileSync(P('dist/Labnyom.zip'), zip);
 const img = (f) => exists(P('assets/landing', f)) ? 'data:image/jpeg;base64,' + fs.readFileSync(P('assets/landing', f)).toString('base64') : '';
-let landing = read(P('src/landing.html')).replace(/@LOGO@/g, () => LOGO)
+let landing = read(P('src/landing.html')).replace(/@LOGO@/g, () => LOGO).replace('/*@FONTS*/', () => FONTS)
   .replace(/@SIZE@/g, mb.replace('.', ','))
   .replace(/@ZIPSIZE@/g, (zip.length / 1048576).toFixed(1).replace('.', ','))
   .replace(/@IMG_(\w+)@/g, (_, n) => img(n.toLowerCase() + '.jpg'));

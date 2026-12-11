@@ -1,5 +1,13 @@
-# docker compose up  ->  http://localhost:8000 (felület + API, /docs); más port: PORT=8010 docker compose up
+# docker compose up -d --build
+#   -> http://<szerver>:8080  Kamara ESG (a termék: számlákból ESG-jelentés, minden a böngészőben fut)
+#   -> http://localhost:8000  fejlesztői API (/docs); más port: PORT=8010 / WEB_PORT=80
 services:
+  kamaraesg:
+    build: ./labnyom
+    image: kamaraesg:latest
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    restart: unless-stopped
   app:
     build: .
     image: mkik-esg:latest
