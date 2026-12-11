@@ -33,6 +33,10 @@ const add = (file, name, optional) => {
 add(P('node_modules/pdfjs-dist/build/pdf.min.js'), 'pdf.js 3.11.174');
 add(P('node_modules/xlsx/dist/xlsx.full.min.js'), 'SheetJS');
 add(P('node_modules/fflate/umd/index.js'), 'fflate');
+// PDF-jelentés valódi fájlként (nem nyomtatási ablak): jsPDF + táblázat-plugin, Geist statikus TTF (latin + magyar)
+add(P('node_modules/jspdf/dist/jspdf.umd.min.js'), 'jsPDF 4.2.1');
+add(P('node_modules/jspdf-autotable/dist/jspdf.plugin.autotable.min.js'), 'jspdf-autotable 5.0.9');
+parts.push(`<script>window.LABNYOM_PDFFONT={r:"${fs.readFileSync(P('assets/fonts/Geist-Regular.ttf')).toString('base64')}",b:"${fs.readFileSync(P('assets/fonts/Geist-SemiBold.ttf')).toString('base64')}"};</script>`);
 const ocrAssets = add(P('vendor/ocr/ocr-assets.js'), 'ocr-assets', true);
 // 2) our modules
 add(P('src/pdftext.js'), 'pdftext.js', true);

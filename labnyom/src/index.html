@@ -44,9 +44,7 @@
           <div class="headrow">
             <h1 id="co"></h1>
             <div class="row actions">
-              <button class="btn" id="btn-pdf" type="button">PDF</button>
-              <button class="btn" id="btn-csv" type="button">CSV</button>
-              <button class="btn primary" id="btn-json" type="button">JSON</button>
+              <button class="btn primary" id="btn-dl" type="button">Jelentés letöltése</button>
             </div>
           </div>
           <div class="runline"><span id="proc-what"></span><span id="proc-sum"></span></div>
@@ -58,6 +56,27 @@
 
     <div class="wrap">
       <div class="notes" id="notes"></div>
+      <section class="ready" id="ready" hidden>
+        <h2 class="ready-t"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M7 12.4l3.2 3.1L17 8.8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kész a jelentés</h2>
+        <ul class="outfiles">
+          <li class="outfile" data-kind="pdf">
+            <span class="ft pdf">PDF</span>
+            <span class="of-txt"><b>Fenntarthatósági jelentés</b><span class="of-sub" id="of-pdf"></span></span>
+            <button class="btn primary" id="btn-pdf" type="button">Letöltés</button>
+          </li>
+          <li class="outfile" data-kind="json">
+            <span class="ft json">JSON</span>
+            <span class="of-txt"><b>Beadandó adatfájl</b><span class="of-sub" id="of-json"></span></span>
+            <button class="btn" id="btn-json" type="button">Letöltés</button>
+          </li>
+          <li class="outfile" data-kind="csv">
+            <span class="ft csv">CSV</span>
+            <span class="of-txt"><b>Táblázat</b><span class="of-sub" id="of-csv"></span></span>
+            <button class="btn" id="btn-csv" type="button">Letöltés</button>
+          </li>
+        </ul>
+        <div class="ready-foot"><button class="link" id="btn-zip" type="button">Mindhárom egyben (ZIP)</button><span class="saved" id="ready-saved" hidden></span></div>
+      </section>
       <section class="qmode" id="qmode" hidden></section>
       <article class="paper" id="paper">
         <section class="docsec" id="anoms"></section>

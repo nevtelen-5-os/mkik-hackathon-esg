@@ -741,7 +741,7 @@
     var n = $('notes'); n.innerHTML = '';
     if (!S.result || !S.extractDone) return;
     var mr = missingRequired(), open = questions().filter(function (q) { return !isAnswered(q); }).length;
-    ['btn-json', 'btn-csv', 'btn-pdf'].forEach(function (b) { $(b).classList.toggle('blocked', mr.length > 0); $(b).title = mr.length ? mr.length + ' kötelező kérdés vár válaszra' : ''; });
+    renderReady();
     if (mr.length && !S.qcur) n.appendChild(h('div', { class: 'note' }, [h('span', { text: mr.length + ' kérdés vár válaszra' }), h('button', { class: 'link', type: 'button', text: 'Mutasd', onclick: function () { focusNextQuestion(); } })]));
     if (S.ocrPending) n.appendChild(h('div', { class: 'note' }, [h('span', { text: 'Szkennelt oldalak olvasása ' + Math.min((S.ocrDone || 0) + 1, S.ocrTotal) + ' / ' + S.ocrTotal })]));
     var pend = pendingReview();
@@ -1162,20 +1162,215 @@
     var n = deaccent(S.result.cegnev || S.root).replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '');
     return (S.result.cegId || S.cegId || '00') + '_esg_' + n;
   }
-  function download(name, text, type) {
-    var url = URL.createObjectURL(new Blob([text], { type: type }));
+  function saveBlob(name, blob) {
+    var url = URL.createObjectURL(blob);
     var a = h('a', { href: url, download: name }); document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
   }
   function gate() {
+    if (!S.result || !S.extractDone) return false;
     var m = missingRequired();
-    if (!m.length) return true;
-    S.qcur = null; focusNextQuestion();
-    return false;
+    if (m.length) { S.qcur = null; focusNextQuestion(); return false; }
+    if (S.ocrPending) { $('notes').scrollIntoView({ behavior: 'smooth', block: 'center' }); return false; }
+    return true;
   }
-  $('btn-json').onclick = function () { if (!gate()) return; download(fileBase() + '.json', JSON.stringify(submission(), null, 2), 'application/json'); };
-  $('btn-csv').onclick = function () { if (!gate()) return; download(fileBase() + '.csv', '﻿' + LabnyomEngine.toCSV(S.result), 'text/csv;charset=utf-8'); };
-  $('btn-pdf').onclick = function () { if (!gate()) return; buildReport(); setTimeout(function () { window.print(); }, 50); };
+  function isReady() { return !!(S.result && S.extractDone && !S.ocrPending && !missingRequired().length); }
+
+  // The three deliverables are built as real files the moment the report is complete, so a click saves
+  // instantly and the "Kész" block can show each file's real name, page count and size before anyone clicks.
+  var OUT = { key: null, files: {}, done: {}, err: null, t: 0 };
+  var enc = new TextEncoder();
+  function outKey() { return JSON.stringify(submission()) + '|' + JSON.stringify(S.result.anomaliaReszletek || S.result.anomaliak || []) + '|' + JSON.stringify(S.result.forrasok || {}); }
+  function buildOut(kind) {
+    if (OUT.files[kind]) return OUT.files[kind];
+    var base = fileBase(), f;
+    if (kind === 'json') f = { name: base + '.json', bytes: enc.encode(JSON.stringify(submission(), null, 2)), type: 'application/json' };
+    else if (kind === 'csv') f = { name: base + '.csv', bytes: enc.encode('﻿' + LabnyomEngine.toCSV(S.result)), type: 'text/csv;charset=utf-8' };
+    else { var p = makePdf(); f = { name: base + '.pdf', bytes: p.bytes, pages: p.pages, type: 'application/pdf' }; }
+    return (OUT.files[kind] = f);
+  }
+  function fmtSize(n) { return n < 1024 ? n + ' B' : n < 1048576 ? Math.max(1, Math.round(n / 1024)) + ' KB' : (n / 1048576).toFixed(1).replace('.', ',') + ' MB'; }
+  function renderReady() {
+    var ok = isReady(), dl = $('btn-dl');
+    $('ready').hidden = !ok;
+    dl.classList.toggle('blocked', !ok);
+    var mr = S.result && S.extractDone ? missingRequired().length : 0;
+    dl.title = ok ? '' : mr ? mr + ' kötelező kérdés vár válaszra' : 'A fájlok olvasása még tart';
+    if (!ok) { OUT.key = null; OUT.files = {}; OUT.done = {}; return; }
+    var k = outKey();
+    if (k !== OUT.key) {
+      OUT.key = k; OUT.files = {}; OUT.done = {}; OUT.err = null;
+      clearTimeout(OUT.t);
+      // PDF in the next task so the result paints first; JSON/CSV are a few KB and built now
+      OUT.t = setTimeout(function () { try { buildOut('pdf'); } catch (e) { OUT.err = e; console.error(e); } paintReady(); }, 0);
+      buildOut('json'); buildOut('csv');
+    }
+    paintReady();
+  }
+  function paintReady() {
+    if ($('ready').hidden) return;
+    var base = fileBase(), mezok = MEZOK.length;
+    var sub = {
+      pdf: function (f) { return f ? [f.name, f.pages + ' oldal', fmtSize(f.bytes.length)] : [base + '.pdf', OUT.err ? 'nem sikerült elkészíteni' : 'készül…']; },
+      json: function (f) { return [f.name, mezok + ' mező, versenyformátum', fmtSize(f.bytes.length)]; },
+      csv: function (f) { return [f.name, 'Excelben megnyitható', fmtSize(f.bytes.length)]; }
+    };
+    ['pdf', 'json', 'csv'].forEach(function (kind) {
+      var parts = sub[kind](OUT.files[kind]), el = $('of-' + kind); el.innerHTML = '';
+      el.appendChild(h('span', { class: 'fn', text: parts[0] }));
+      el.appendChild(h('span', { class: 'fm' }, [h('span', { class: 'sep', text: ' · ' }), document.createTextNode(parts.slice(1).join(' · '))]));
+      var b = $('btn-' + kind), d = !!OUT.done[kind];
+      b.textContent = d ? 'Letöltve' : 'Letöltés';
+      b.classList.toggle('done', d);
+    });
+    var any = Object.keys(OUT.done).length;
+    $('ready-saved').hidden = !any;
+    $('ready-saved').textContent = any ? 'A Letöltések mappába mentve.' : '';
+    $('btn-dl').textContent = OUT.done.pdf ? 'Letöltve' : 'Jelentés letöltése';
+    $('btn-dl').classList.toggle('done', !!OUT.done.pdf);
+  }
+  function deliver(kind) {
+    if (!gate()) return;
+    renderReady();
+    var f;
+    try { f = buildOut(kind); }
+    catch (e) {
+      console.error(e); OUT.err = e; paintReady();
+      if (kind === 'pdf') { buildReport(); setTimeout(function () { window.print(); }, 50); } // last resort: the browser's own PDF
+      return;
+    }
+    saveBlob(f.name, new Blob([f.bytes], { type: f.type }));
+    OUT.done[kind] = true; paintReady();
+  }
+  function deliverZip() {
+    if (!gate()) return;
+    renderReady();
+    var z = {}, kinds = ['pdf', 'json', 'csv'];
+    try { kinds.forEach(function (k) { var f = buildOut(k); z[f.name] = [f.bytes, { level: k === 'pdf' ? 0 : 6 }]; }); }
+    catch (e) { console.error(e); OUT.err = e; paintReady(); return; }
+    saveBlob(fileBase() + '.zip', new Blob([window.fflate.zipSync(z)], { type: 'application/zip' }));
+    kinds.forEach(function (k) { OUT.done[k] = true; }); paintReady();
+  }
+  $('btn-dl').onclick = function () { deliver('pdf'); };
+  $('btn-pdf').onclick = function () { deliver('pdf'); };
+  $('btn-json').onclick = function () { deliver('json'); };
+  $('btn-csv').onclick = function () { deliver('csv'); };
+  $('btn-zip').onclick = deliverZip;
+
+  // ---- PDF report as a real file (jsPDF + autotable, Geist embedded): same content as the print layout
+  function makePdf() {
+    var JS = window.jspdf && window.jspdf.jsPDF, FONT = window.LABNYOM_PDFFONT;
+    if (!JS || !FONT) throw new Error('A PDF-készítő nincs a fájlba építve');
+    var r = S.result, name = r.cegnev || S.root || '';
+    var doc = new JS({ unit: 'mm', format: 'a4', compress: true });
+    doc.addFileToVFS('Geist-Regular.ttf', FONT.r); doc.addFont('Geist-Regular.ttf', 'Geist', 'normal');
+    doc.addFileToVFS('Geist-SemiBold.ttf', FONT.b); doc.addFont('Geist-SemiBold.ttf', 'Geist', 'bold');
+    doc.setProperties({ title: 'Fenntarthatósági jelentés 2025 – ' + name, subject: 'VSME alapmodul (B1–B11), beszállítói ESG-kérdőív', author: name, creator: 'Kamara ESG' });
+    var W = 210, H = 297, M = 16, CW = W - 2 * M;
+    var INK = [18, 24, 26], GREY = [74, 83, 88], LINE = [225, 229, 228], GREEN = [27, 127, 84];
+    var date = new Date().toLocaleDateString('hu-HU');
+    var font = function (w, size, col) { doc.setFont('Geist', w); doc.setFontSize(size); doc.setTextColor.apply(doc, col || INK); };
+    var y = 14;
+
+    var logo = document.querySelector('#brand img');
+    if (logo && /^data:image\/png/.test(logo.src)) {
+      try { var ip = doc.getImageProperties(logo.src), lh = 11; doc.addImage(logo.src, 'PNG', M, y, lh * ip.width / ip.height, lh); } catch (e) { /* logo is decoration */ }
+    }
+    font('bold', 10); doc.text('Kamara ESG', W - M, y + 7, { align: 'right' });
+    y = 40;
+    font('bold', 10, GREEN); doc.text('ESG-jelentés 2025', M, y);
+    font('bold', 24); var nl = doc.splitTextToSize(name, CW); doc.text(nl, M, y + 10); y += 10 + (nl.length - 1) * 9;
+    font('normal', 9, GREY); doc.text('Fenntarthatósági jelentés · VSME alapmodul (B1–B11, egyszerűsített) · készült: ' + date, M, y + 7);
+    y += 15;
+
+    // headline figures, the same four as on screen
+    var cw = CW / KEYS.length;
+    doc.setDrawColor.apply(doc, LINE); doc.setLineWidth(0.3); doc.line(M, y, W - M, y);
+    KEYS.forEach(function (k, i) {
+      var x = M + i * cw + (i ? 4 : 0), v = val(k[0]), dec = Math.min(1, (FIELD[k[0]] || {}).tizedes || 0);
+      if (i) doc.line(M + i * cw, y, M + i * cw, y + 22);
+      font('normal', 8.5, GREY); doc.text(k[1], x, y + 7);
+      font('bold', 20, k[0] === 'G03' ? GREEN : INK); var t = fmtNum(v, dec); doc.text(t, x, y + 17);
+      var tw = doc.getTextWidth(t);
+      font('normal', 9, GREY); doc.text(unit(k[0]), x + tw + 1.5, y + 17);
+    });
+    y += 22; doc.line(M, y, W - M, y);
+    y += 7;
+    font('normal', 8.5, GREY);
+    doc.text('Gépi számítás, nem szakértői tanács. Minden érték mellett a forrásdokumentum szerepel; ellenőrizze a forrásokat.', M, y);
+    y += 6;
+
+    var AT = window.jspdfAutoTable && window.jspdfAutoTable.autoTable;
+    var table = function (o) {
+      var base = {
+        theme: 'plain', margin: { left: M, right: M, top: 18, bottom: 18 }, startY: y, rowPageBreak: 'avoid',
+        styles: { font: 'Geist', fontStyle: 'normal', fontSize: 8.5, textColor: INK, cellPadding: { top: 1.7, bottom: 1.7, left: 1.6, right: 1.6 }, lineColor: LINE, lineWidth: { bottom: 0.2 }, valign: 'top', overflow: 'linebreak' },
+        headStyles: { fontStyle: 'bold', fontSize: 7.5, textColor: GREY, lineWidth: { bottom: 0.4 }, lineColor: INK }
+      };
+      for (var k in o) base[k] = o[k];
+      if (AT) AT(doc, base); else doc.autoTable(base);
+      y = doc.lastAutoTable.finalY;
+    };
+    var heading = function (t) {
+      if (y > H - 40) { doc.addPage(); y = 18; }
+      y += 9; font('bold', 13); doc.text(t, M, y); y += 2.5;
+    };
+    var groupRow = function (t) { return [{ content: t, colSpan: 5, styles: { fontStyle: 'bold', fontSize: 10.5, cellPadding: { top: 5.5, bottom: 1.8, left: 1.6, right: 1.6 }, lineWidth: { bottom: 0.4 }, lineColor: INK } }]; };
+
+    var body = [];
+    GROUPS.forEach(function (g) {
+      body.push(groupRow(g[1]));
+      MEZOK.filter(function (f) { return f.id[0] === g[0]; }).forEach(function (f) {
+        body.push([f.id, f.megnevezes, fmtField(f.id, val(f.id)), unit(f.id), String((r.forrasok || {})[f.id] || (answeredField(f.id) ? 'tulajdonosi nyilatkozat' : '')).trim()]);
+      });
+    });
+    heading('Mutatók');
+    table({
+      head: [['Mező', 'Megnevezés', 'Érték', 'Egység', 'Forrás']], body: body,
+      columnStyles: { 0: { cellWidth: 12, textColor: GREY }, 2: { cellWidth: 24, halign: 'right', fontStyle: 'bold' }, 3: { cellWidth: 20, textColor: GREY }, 4: { cellWidth: 52, fontSize: 7.5, textColor: GREY } },
+      didParseCell: function (d) { if (d.section === 'head' && d.column.index === 2) d.cell.styles.halign = 'right'; }
+    });
+
+    var det = r.anomaliaReszletek || [];
+    var anoms = det.length ? det : (r.anomaliak || []).map(function (k) { return { kod: k, uzenet: '' }; });
+    if (anoms.length) {
+      heading('Észlelt eltérések');
+      table({
+        head: [['Eltérés', 'Részletek', 'Forrás']],
+        body: anoms.map(function (d) { return [ANOM_TXT[d.kod] || d.kod, d.uzenet || '', String(d.fajl || '').split('/').pop()]; }),
+        columnStyles: { 0: { cellWidth: 46, fontStyle: 'bold' }, 2: { cellWidth: 44, fontSize: 7.5, textColor: GREY } }
+      });
+    }
+
+    var wi = whatIfs();
+    if (wi.list.length) {
+      heading('Mi változtatna a legtöbbet?');
+      table({
+        head: [['Forrás', 'Részesedés', 'Lépés', 'Megtakarítás']],
+        body: wi.list.map(function (s) { return [s.name, fmtNum(s.share * 100, 0) + '%', s.a.txt, '−' + fmtNum(s.a.t, 1) + ' tCO2e/év']; }),
+        columnStyles: { 0: { cellWidth: 40, fontStyle: 'bold' }, 1: { cellWidth: 22, halign: 'right' }, 3: { cellWidth: 32, halign: 'right', textColor: GREEN, fontStyle: 'bold' } },
+        didParseCell: function (d) { if (d.section === 'head' && (d.column.index === 1 || d.column.index === 3)) d.cell.styles.halign = 'right'; }
+      });
+    }
+
+    heading('Beszállítói ESG-kérdőív (K01–K22)');
+    table({
+      head: [['', 'Kérdés', 'Válasz']],
+      body: KERDOIV.map(function (k) { return [k.id, k.kerdes, kAnswer(k)]; }),
+      columnStyles: { 0: { cellWidth: 12, textColor: GREY }, 2: { cellWidth: 40, halign: 'right', fontStyle: 'bold' } },
+      didParseCell: function (d) { if (d.section === 'head' && d.column.index === 2) d.cell.styles.halign = 'right'; }
+    });
+
+    var n = doc.getNumberOfPages();
+    for (var i = 1; i <= n; i++) {
+      doc.setPage(i);
+      doc.setDrawColor.apply(doc, LINE); doc.setLineWidth(0.2); doc.line(M, H - 12, W - M, H - 12);
+      font('normal', 7.5, GREY);
+      doc.text('Kamara ESG · ' + name + ' · ' + date + ' · gépi számítás, nem szakértői tanács', M, H - 7.5);
+      doc.text(i + ' / ' + n, W - M, H - 7.5, { align: 'right' });
+    }
+    return { bytes: new Uint8Array(doc.output('arraybuffer')), pages: n };
+  }
 
   var K_MAP = { K01: 'P01', K02: 'P02', K03: 'E08', K04: 'E11', K05: 'G01', K06: 'G02', K07: 'V01', K08: 'H01', K09: 'H02', K10: 'H07', K11: 'T03', K12: 'M01', K13: 'M04', K14: 'S01', K15: 'S02', K16: 'P03', K17: 'J03', K18: 'J06', K19: 'P04', K21: 'P05', K22: 'P06' };
   function kAnswer(k) {
