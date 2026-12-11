@@ -42,7 +42,6 @@ ceg:
 	  -o ../kimenet/kimenet_$(AZON).json --csv ../kimenet/kimenet_$(AZON).csv \
 	  --reszletes ../kimenet/reszletes_$(AZON).json --jelentes ../kimenet \
 	  $(if $(VALASZOK),--valaszok "$(abspath $(VALASZOK))")
-	-@sh tools/pdf.sh "$(CURDIR)/kimenet/jelentes_$(AZON).html" "$(CURDIR)/kimenet/jelentes_$(AZON).pdf"
 	python3 -I $(CSOMAG)/kimeneti_formatum/ellenorzo.py kimenet/kimenet_$(AZON).json
 	@ls -l kimenet/*_$(AZON).*
 

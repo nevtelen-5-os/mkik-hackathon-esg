@@ -20,3 +20,7 @@ def test_feltoltes_es_letoltes(tmp_path, monkeypatch):
     assert c.get(f"/api/futtatas/{d['id']}/kimenet.json").json()["formatum"] == "MKIK-ESG-2026"
     assert c.get(f"/api/futtatas/{d['id']}/kimenet.csv").text.startswith("#formatum;MKIK-ESG-2026")
     assert len(c.get(f"/api/futtatas/{d['id']}/jelentes").json()["vsme"]) == 11
+    pdf = c.get(f"/api/futtatas/{d['id']}/jelentes.pdf")
+    assert pdf.status_code == 200 and pdf.headers["content-type"] == "application/pdf"
+    assert pdf.content.startswith(b"%PDF-") and 'jelentes_01.pdf' in pdf.headers["content-disposition"]
+    assert "B11" in c.get(f"/api/futtatas/{d['id']}/jelentes.html").text

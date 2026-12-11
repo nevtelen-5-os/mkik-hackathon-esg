@@ -1,5 +1,5 @@
 """CLI:  python -m esg futtat <ceg_mappa> -o kimenet.json [--csv kimenet.csv] [--valaszok v.json]
-                             [--reszletes r.json] [--jelentes <mappa>] [--ceg 04]"""
+                             [--reszletes r.json] [--jelentes <mappa>: PDF + HTML + JSON] [--ceg 04]"""
 from __future__ import annotations
 
 import argparse
@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 from . import jelentes as je
+from . import jelentes_pdf
 from . import kimenet as ki
 from .models import Valaszok
 from .pipeline import futtat
@@ -23,7 +24,7 @@ def main(argv: list[str] | None = None) -> int:
     f.add_argument("--valaszok", help="cégvezetői válaszok JSON (Valaszok modell)")
     f.add_argument("--reszletes", help="részletes kimenet (képlet + források + tételek) JSON útja")
     f.add_argument("--jelentes", metavar="MAPPA",
-                   help="VSME + kérdőív ide: jelentes_<ceg>.html (nyomtatható) és jelentes_<ceg>.json")
+                   help="VSME + kérdőív ide: jelentes_<ceg>.pdf, .html és .json")
     f.add_argument("--ceg", help="cégazonosító felülírása (pl. 04); alapból a cégadatokból/mappanévből")
     a = p.parse_args(argv)
 
@@ -47,6 +48,8 @@ def main(argv: list[str] | None = None) -> int:
         jm.mkdir(parents=True, exist_ok=True)
         (jm / f"jelentes_{k.ceg}.html").write_text(
             je.html_jelentes(k, b.cegadatok, b.fajlok, b.figyelmeztetesek), encoding="utf-8")
+        (jm / f"jelentes_{k.ceg}.pdf").write_bytes(
+            jelentes_pdf.pdf_jelentes(k, b.cegadatok, b.fajlok, b.figyelmeztetesek))
         (jm / f"jelentes_{k.ceg}.json").write_text(json.dumps(
             {"ceg": k.ceg, "cegnev": b.cegadatok.get("cegnev"), "vsme": je.vsme_jelentes(k, b.cegadatok),
              "kerdoiv": je.kerdoiv_valaszok(k), "anomaliak": k.anomaliak},
