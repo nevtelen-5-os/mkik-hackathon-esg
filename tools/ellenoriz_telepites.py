@@ -109,17 +109,23 @@ def utmutato_tesseract(minden: bool) -> str:
 
 
 def utmutato_hun(tessdata: str | None, minden: bool) -> str:
+    """tessdata: a helyi tesseract által kiírt mappa – csak a saját OS útmutatójában használjuk."""
+    def hol(os_nev: str, alap: str) -> str:
+        return tessdata if (tessdata and os_nev == OS) else alap
     sorok = []
     if OS == "mac" or minden:
         sorok.append("macOS:  brew install tesseract-lang   (minden nyelv)  vagy csak a magyar:\n"
-                     f"  curl -L -o \"{tessdata or '$(brew --prefix)/share/tessdata'}/hun.traineddata\" {HUN_URL}")
+                     f"  curl -L -o \"{hol('mac', '$(brew --prefix)/share/tessdata')}/hun.traineddata\" {HUN_URL}")
     if OS == "linux" or minden:
         sorok.append("Linux:  sudo apt install tesseract-ocr-hun  (Fedora: tesseract-langpack-hun, Arch: tesseract-data-hun)  vagy:\n"
-                     f"  sudo curl -L -o \"{tessdata or '/usr/share/tesseract-ocr/5/tessdata'}/hun.traineddata\" {HUN_URL}")
+                     f"  sudo curl -L -o \"{hol('linux', '/usr/share/tesseract-ocr/5/tessdata')}/hun.traineddata\" {HUN_URL}")
     if OS == "win" or minden:
         sorok.append("Windows:  a UB-Mannheim telepítőt újrafuttatva: Additional language data -> Hungarian;  vagy töltsd le:\n"
                      f"  {HUN_URL}\n"
-                     f"  és másold ide (rendszergazdaként): {tessdata or r'C:\Program Files\Tesseract-OCR\tessdata'}\\hun.traineddata")
+                     f"  és másold ide (rendszergazdaként): {hol('win', r'C:\Program Files\Tesseract-OCR\tessdata')}\\hun.traineddata")
+    if os.environ.get("TESSDATA_PREFIX"):
+        sorok.append(f"A TESSDATA_PREFIX be van állítva ({os.environ['TESSDATA_PREFIX']}) – a tesseract csak ott keres; "
+                     "ellenőrizd, vagy töröld a változót.")
     if VENDOR_TESSDATA.is_dir():
         sorok.append(f"Rendszermódosítás nélkül: másold a hun.traineddata-t ide: {VENDOR_TESSDATA}")
     return "\n".join(sorok)
@@ -228,8 +234,9 @@ def tess_nyelvek(exe: str, tessdata_dir: str | None = None) -> tuple[list[str], 
     cmd = [exe, "--list-langs"] + (["--tessdata-dir", tessdata_dir] if tessdata_dir else [])
     p = _futtat(cmd)
     szoveg = (p.stdout or "") + "\n" + (p.stderr or "")
-    m = re.search(r'languages in "?(.+?)"?\s*\(\d+\)\s*:', szoveg)
-    mappa = m.group(1).rstrip("/\\") if m else None
+    # 5.x: List of available languages in "/usr/share/tessdata/" (3):   4.x: List of available languages (3):
+    m = re.search(r'available languages(?: in "?(.+?)"?)?\s*\(\d+\)\s*:', szoveg)
+    mappa = m.group(1).rstrip("/\\") if m and m.group(1) else None
     nyelvek = []
     if m:
         for s in szoveg[m.end():].splitlines():
