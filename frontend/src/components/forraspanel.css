@@ -1,0 +1,150 @@
+/* Forrás panel — jobb oldali lap a számla-előnézettel */
+.fp-root { position: fixed; inset: 0; z-index: 100; }
+.fp-hatter {
+  position: absolute; inset: 0; background: rgba(0,0,0,.28);
+  animation: fp-be-hatter .22s var(--ease) both;
+}
+.fp-panel {
+  position: absolute; top: 0; right: 0; bottom: 0; width: min(580px, 100vw);
+  display: flex; flex-direction: column; background: var(--bg);
+  box-shadow: -1px 0 0 var(--line), -24px 0 60px rgba(0,0,0,.12);
+  animation: fp-be .32s var(--ease) both; outline: none;
+}
+.fp-zar .fp-panel { animation: fp-ki .18s ease-in both; }
+.fp-zar .fp-hatter { animation: fp-ki-hatter .18s ease-in both; }
+@keyframes fp-be { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes fp-ki { to { transform: translateX(100%); } }
+@keyframes fp-be-hatter { from { opacity: 0; } }
+@keyframes fp-ki-hatter { to { opacity: 0; } }
+
+/* Fejléc */
+.fp-fej { padding: 16px 24px 14px; border-bottom: 1px solid var(--line); }
+.fp-fej-sor { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.fp-felirat { font-size: 12px; font-weight: 500; color: var(--text-2); letter-spacing: .02em; }
+.fp-x {
+  width: 28px; height: 28px; border: 0; border-radius: 50%; background: var(--fill);
+  display: grid; place-items: center; cursor: pointer; color: var(--text-2);
+}
+.fp-x:hover { color: var(--text); }
+.fp-fej h2 { margin: 0; font-size: 15px; font-weight: 500; color: var(--text-2); letter-spacing: -.005em; }
+.fp-ertek {
+  font-size: 34px; font-weight: 600; letter-spacing: -.025em; line-height: 1.15; margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.fp-ertek span { font-size: 20px; font-weight: 500; color: var(--text-2); letter-spacing: -.01em; }
+.fp-keplet {
+  margin-top: 6px; font-size: 13px; color: var(--text-2);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.fp-lepesek { margin: 8px 0 0; display: grid; gap: 0; font-size: 12px; }
+.fp-lepesek > div { display: flex; justify-content: space-between; gap: 12px; }
+.fp-lepesek dt { color: var(--text-2); }
+.fp-lepesek dd { margin: 0; }
+.fp-lepesek > div:last-child { border-top: 1px solid var(--line); padding-top: 4px; margin-top: 2px; font-weight: 600; }
+.fp-lepesek > div:last-child dt { color: var(--text); }
+
+/* Figyelmeztetés */
+.fp-figy {
+  display: flex; gap: 10px; align-items: flex-start; margin: 12px 24px 0; padding: 10px 12px;
+  border-radius: var(--radius-sm); background: var(--warn-soft); color: var(--warn); font-size: 13px; line-height: 1.4;
+}
+.fp-figy svg { flex: none; margin-top: 1px; }
+.fp-figy span { color: #6b3000; }
+
+/* Forráslista */
+.fp-lista-wrap { padding: 12px 24px 0; }
+.fp-lista-fej { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-2); padding: 0 2px 6px; }
+.fp-tipp { color: var(--text-3); }
+.fp-lista-fej b { color: var(--text); font-weight: 600; }
+.fp-lista {
+  list-style: none; margin: 0 -24px; padding: 2px 24px 4px; display: flex; gap: 6px;
+  overflow-x: auto; scroll-padding: 0 24px; scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 20px, #000 calc(100% - 20px), transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 20px, #000 calc(100% - 20px), transparent);
+}
+.fp-lista::-webkit-scrollbar { display: none; }
+.fp-lista li { flex: none; }
+.fp-elem {
+  display: grid; gap: 1px; text-align: left; border: 0; cursor: pointer;
+  padding: 7px 12px; border-radius: var(--radius-sm); background: var(--bg-sub); color: var(--text);
+  transition: background .15s var(--ease);
+}
+.fp-elem:hover { background: var(--fill); }
+.fp-elem[aria-selected="true"] { background: var(--accent); color: #fff; }
+.fp-elem-nev { font-size: 11px; color: var(--text-2); white-space: nowrap; }
+.fp-elem-ertek { font-size: 13px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fp-elem[aria-selected="true"] .fp-elem-nev { color: rgba(255,255,255,.8); }
+
+/* Dokumentum */
+.fp-dok-sav {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 10px 24px 8px; font-size: 12px;
+}
+.fp-dok-nev { font-family: var(--mono); color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; direction: rtl; text-align: left; }
+.fp-dok-sav a { flex: none; font-weight: 500; }
+.fp-dok {
+  position: relative; flex: 1; min-height: 0; overflow: auto; background: var(--bg-sub);
+  padding: 20px; border-top: 1px solid var(--line);
+}
+.fp-lap {
+  position: relative; margin: 0 auto; background: #fff; border-radius: 4px;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.05), 0 6px 24px rgba(0,0,0,.08); overflow: hidden;
+}
+.fp-lap-ures { background: #fff; }
+.fp-vaszon, .fp-vaszon canvas { display: block; }
+.fp-jel {
+  position: absolute; border-radius: 3px; background: var(--mark); mix-blend-mode: multiply; pointer-events: none;
+  animation: fp-filc .55s var(--ease) .12s both, fp-pulzus 1.4s ease-out .5s 1;
+}
+@keyframes fp-filc { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes fp-pulzus {
+  0% { box-shadow: 0 0 0 0 rgba(255, 204, 0, .55); }
+  100% { box-shadow: 0 0 0 12px rgba(255, 204, 0, 0); }
+}
+.fp-tolt {
+  position: sticky; bottom: 8px; width: max-content; margin: -36px auto 0; padding: 5px 12px;
+  border-radius: 980px; background: rgba(0,0,0,.72); color: #fff; font-size: 12px;
+}
+.fp-megj { text-align: center; font-size: 12px; color: var(--text-2); padding-top: 12px; }
+.fp-ures { padding: 40px 0; text-align: center; color: var(--text-2); font-size: 14px; }
+
+/* Kártyák (nem-PDF) */
+.fp-kartya {
+  background: var(--bg); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+  display: grid; gap: 16px; animation: fp-fel .3s var(--ease) both;
+}
+@keyframes fp-fel { from { opacity: 0; transform: translateY(6px); } }
+.fp-kartya-cim { font-size: 12px; font-weight: 500; color: var(--text-2); }
+.fp-idezet { margin: 0; }
+.fp-idezet blockquote {
+  margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -.02em; line-height: 1.25;
+  border-left: 3px solid var(--accent); padding-left: 14px;
+}
+.fp-idezet figcaption { font-size: 12px; color: var(--text-2); }
+.fp-xlsx { display: flex; gap: 14px; align-items: center; }
+.fp-xlsx-nev { font-weight: 600; }
+.fp-xlsx-meta { font-size: 13px; color: var(--text-2); }
+.fp-xlsx-meta b { color: var(--text); font-weight: 500; background: var(--mark); padding: 0 3px; border-radius: 3px; }
+.fp-kartya .btn { justify-self: start; }
+.fp-json dl { margin: 0; display: grid; }
+.fp-json dl > div {
+  display: flex; justify-content: space-between; gap: 16px; padding: 7px 8px; font-size: 13px;
+  border-bottom: 1px solid var(--line); border-radius: 4px;
+}
+.fp-json dl > div:last-child { border-bottom: 0; }
+.fp-json dt { color: var(--text-2); }
+.fp-json dd { margin: 0; text-align: right; overflow-wrap: anywhere; }
+.fp-json .fp-json-jo { background: var(--mark); border-bottom-color: transparent; }
+.fp-json .fp-json-jo dt, .fp-json .fp-json-jo dd { color: var(--text); font-weight: 600; }
+
+@media (max-width: 640px) {
+  .fp-panel { width: 100vw; }
+  .fp-fej, .fp-lista-wrap, .fp-dok-sav { padding-left: 16px; padding-right: 16px; }
+  .fp-lista { margin: 0 -16px; padding-left: 16px; padding-right: 16px; }
+  .fp-figy { margin-left: 16px; margin-right: 16px; }
+  .fp-dok { padding: 12px; }
+  .fp-ertek { font-size: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fp-panel, .fp-hatter, .fp-jel, .fp-kartya { animation: none !important; }
+}

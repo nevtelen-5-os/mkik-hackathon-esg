@@ -1,16 +1,79 @@
-:root { font-family: system-ui, sans-serif; color: #1d2433; background: #f6f7f9; }
-main { max-width: 1200px; margin: 0 auto; padding: 16px; }
-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
-h1 { font-size: 1.4rem; margin: 0 0 12px; }
-h2 { font-size: 1.1rem; margin: 20px 0 8px; }
-section { background: #fff; border: 1px solid #dde1e7; border-radius: 6px; padding: 12px; margin-bottom: 12px; }
-.feltoltes, .osszegzes { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
-.rendszer { font-size: 0.85rem; color: #5a6473; }
-.hiba { color: #a4161a; }
-.allapot { color: #5a6473; }
-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-th, td { text-align: left; padding: 4px 6px; border-bottom: 1px solid #eef0f3; vertical-align: top; }
-td.szam { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-tr.nincs td { color: #9aa3af; }
-.kerdes { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; }
-button { padding: 6px 12px; margin-top: 8px; }
+/* Design tokens — minden képernyő CSAK ezeket használja. */
+:root {
+  --bg: #ffffff;
+  --bg-sub: #f5f5f7;
+  --fill: #ebebef;
+  --text: #000000;
+  --text-2: #6e6e73;
+  --text-3: #aeaeb2;
+  --line: #e5e5ea;
+  --accent: #0071e3;
+  --accent-soft: #e8f1fc;
+  --ok: #248a3d;
+  --ok-soft: #e9f6ec;
+  --warn: #b25000;
+  --warn-soft: #fff4e5;
+  --bad: #d70015;
+  --bad-soft: #ffebed;
+  --mark: rgba(255, 204, 0, 0.45);
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.06);
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --ease: cubic-bezier(.2,.8,.2,1);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.45 var(--font); -webkit-font-smoothing: antialiased;
+  font-feature-settings: "tnum" 0;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+.num { font-variant-numeric: tabular-nums; }
+a { color: var(--accent); text-decoration: none; }
+
+/* Gombok */
+.btn {
+  appearance: none; border: 0; border-radius: 980px; padding: 9px 18px;
+  font-weight: 500; cursor: pointer; background: var(--fill); color: var(--text);
+  transition: background .15s var(--ease), transform .1s var(--ease);
+  display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+}
+.btn:active { transform: scale(.98); }
+.btn:disabled { opacity: .4; cursor: default; }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: #0077ed; }
+.btn-dark { background: #000; color: #fff; }
+.btn-ghost { background: transparent; color: var(--accent); padding: 9px 10px; }
+.btn-ghost:hover { background: var(--accent-soft); }
+
+/* Shell */
+.shell { min-height: 100%; display: flex; flex-direction: column; }
+.topbar {
+  position: sticky; top: 0; z-index: 20; height: 52px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 0 24px; background: rgba(255,255,255,.8);
+  backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--line);
+}
+.brand { font-weight: 600; letter-spacing: -.01em; display: flex; align-items: center; gap: 10px; }
+.steps { display: flex; gap: 4px; }
+.step {
+  border: 0; background: transparent; padding: 6px 12px; border-radius: 980px;
+  color: var(--text-2); font-size: 13px; font-weight: 500; cursor: pointer;
+}
+.step[aria-current="step"] { background: var(--fill); color: var(--text); }
+.step:disabled { color: var(--text-3); cursor: default; }
+.privacy { font-size: 12px; color: var(--text-2); display: flex; align-items: center; gap: 6px; }
+.privacy .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+.page { flex: 1; width: 100%; max-width: 1180px; margin: 0 auto; padding: 32px 24px 64px; }
+.disclaimer { text-align: center; font-size: 12px; color: var(--text-2); padding: 16px 24px 24px; }
+
+@media (max-width: 720px) {
+  .topbar { padding: 0 16px; }
+  .privacy span.label { display: none; }
+  .page { padding: 20px 16px 48px; }
+}
