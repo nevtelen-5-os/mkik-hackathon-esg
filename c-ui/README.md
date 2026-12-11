@@ -1,23 +1,22 @@
-# C számítómotor: ellenőrző pult
+# C számítómotor: parancssor, offline fájl, pult
 
-Egyoldalas pult a számítómotorhoz (`backend/esg/calc`): a 01–03 mintacégre kiszámolja mind az 54 mezőt, és megmutatja
-a pontot a referenciához mérve, az anomáliákat, a cégvezetőnek szóló kérdéseket, valamint mezőnként a képletet és a forrást.
-Ez nem a termék felülete (az a `frontend/`), hanem a számolás gyors, szemmel is ellenőrizhető bemutatója.
+A számítómotor (`backend/esg/calc`) egy sima Python-függvény (`calc.szamol`): bemenet a tétellista, a cégadatok, a
+táblák és a cégvezető válaszai, kimenet mind az 54 mező képlettel és forrással, az anomáliák és a kérdések.
+Nem kell hozzá szerver, böngésző vagy internet; webalkalmazásként futtatni nem szükséges.
 
-## Indítás
+## Használat (a repó gyökeréből, ha a backend függőségei telepítve vannak: `pip install -r backend/requirements.txt`)
 
-A repó gyökeréből, ha a backend függőségei már telepítve vannak (`make install`, vagy `pip install -r backend/requirements.txt`):
-
-```
-python c-ui/szerver.py
-```
-
-Utána nyisd meg: http://127.0.0.1:8862 . Más port: `ESG_C_UI_PORT=8870 python c-ui/szerver.py`.
+| Mire | Parancs |
+|---|---|
+| Saját cégmappa, beadandó-formátumú kimenet (B + C, a teljes folyamat) | `cd backend` majd `python -m esg futtat <cégmappa> -o ki.json` |
+| A C a 01–03 mintacégen: pont, anomáliák, kérdések | `python c-ui/szamol.py` |
+| Egy mintacég az eltérő mezőkkel | `python c-ui/szamol.py 02` |
+| Egyfájlos, offline eredménylap (telefonra is átküldhető) | `python c-ui/statikus.py` → `c-ui/dist/esg-pult.html` |
+| Böngészős pult (nem kötelező) | `python c-ui/szerver.py` → http://127.0.0.1:8862 |
 
 ## Amit érdemes tudni
 
-- Csak helyben fut, külső szolgáltatást és nyelvi modellt nem hív, CDN-t sem tölt be: egy számolás költsége nulla API-hívás.
-- Egy cég kiszámolása egyszer történik meg, utána a gyorsítótárból jön. Akkor számol újra, ha a tételfájl, a válaszok,
-  a cég Excel-táblái vagy a `backend/esg/calc` kódja megváltozott.
-- A bemenet a tesztadat (`backend/tests/fixtures/tetelek_0X.json`), amíg a PDF-kinyerő (B) el nem készül.
-- Hibánál a pult érthető üzenetet ad, nem programhibát.
+- Csak helyben fut, külső szolgáltatást és nyelvi modellt nem hív: egy számolás 30–50 ms, nulla API-hívás.
+- Az offline fájl megnyitáskor sem hív hálózatot, és nem kell hozzá telepítés.
+- A mintacégeknél a bemenet a tesztadat (`backend/tests/fixtures/tetelek_0X.json`), amíg a PDF-kinyerő (B) el nem készül.
+- Hibánál érthető üzenetet ad, nem programhibát.
