@@ -1,0 +1,12 @@
+{
+  "kornyezetvedelmi_szabalyzat": false,
+  "iso14001": false,
+  "munkavedelmi_szabalyzat": true,
+  "etikai_kodex": false,
+  "visszaeles_bejelentes": false,
+  "beszallitoi_kodex": false,
+  "korrupcios_eliteles_db": 0,
+  "korrupcios_birsag_ft": 0,
+  "vedett_terulet_1km": false,
+  "egyeb": {"hianyzo_villamos_2025_05": "Elveszett; a júniusi számlán rajta van a nyitó mérőállás."}
+}

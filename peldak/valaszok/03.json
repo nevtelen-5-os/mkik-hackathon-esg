@@ -1,0 +1,12 @@
+{
+  "kornyezetvedelmi_szabalyzat": true,
+  "iso14001": true,
+  "munkavedelmi_szabalyzat": true,
+  "etikai_kodex": true,
+  "visszaeles_bejelentes": false,
+  "beszallitoi_kodex": false,
+  "korrupcios_eliteles_db": 0,
+  "korrupcios_birsag_ft": 0,
+  "vedett_terulet_1km": true,
+  "egyeb": {"MNT-399": "2025.06.30-án eladva; előtte céges kártyával tankolva."}
+}
