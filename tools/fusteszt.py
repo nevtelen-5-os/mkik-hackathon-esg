@@ -9,6 +9,7 @@ import json
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import uuid
 from pathlib import Path
@@ -66,6 +67,14 @@ def main() -> int:
         print("HIBA: a felület (/) nem a buildelt frontendet adja", file=sys.stderr)
         return 1
     print("felulet: / ->", r.status, f"{len(html)} bájt")
+    demo = sorted((GYOKER / "frontend" / "public").glob("demo/*/szamlak/*/*.pdf"))[:1]
+    for f in demo:
+        ut = f.relative_to(GYOKER / "frontend" / "public").as_posix()
+        with urllib.request.urlopen(f"{a.url}/{urllib.parse.quote(ut)}", timeout=10) as r:
+            if not r.read(5).startswith(b"%PDF"):
+                print(f"HIBA: /{ut} nem a PDF-et adja", file=sys.stderr)
+                return 1
+        print("statikus:", f"/{ut} -> PDF")
     mappa = MINTA / a.ceg
     fajlok = [(f"{a.ceg}/{f.relative_to(mappa).as_posix()}", f.read_bytes())
               for f in sorted(mappa.rglob("*")) if f.is_file() and f.name not in TILTOTT]
@@ -79,6 +88,11 @@ def main() -> int:
     print(f"futtatas: id={d['id']} ceg={d['ceg']} fajlok={len(fajlok)} mezok={len(d['ertekek'])} "
           f"anomaliak={[x['kod'] for x in d['anomaliak']]} ({time.time() - t0:.1f} s)")
     ki = keres(f"{a.url}/api/futtatas/{d['id']}/kimenet.json")
+    with urllib.request.urlopen(f"{a.url}/api/futtatas/{d['id']}/kimenet.pdf", timeout=60) as r:
+        if not r.read(5).startswith(b"%PDF"):
+            print("HIBA: kimenet.pdf nem PDF", file=sys.stderr)
+            return 1
+    print("pdf: kimenet.pdf rendben")
     Path(a.kimenet).write_text(json.dumps(ki, ensure_ascii=False, indent=2), encoding="utf-8")
     torles = keres(f"{a.url}/api/futtatas/{d['id']}", method="DELETE")
     print("torles:", torles)
