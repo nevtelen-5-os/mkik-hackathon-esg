@@ -1,0 +1,4 @@
+node_modules
+dist
+deck_assets
+test/pdftotext_dump

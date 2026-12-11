@@ -1,0 +1,36 @@
+                         FIKTÍV MINTAADAT – MKIK AI HACKATON – NEM VALÓS DOKUMENTUM
+
+
+
+  Alföldi Minta Vízközmű Kft.
+  5000 Szolnok, Kútfő u. 8.
+  Adószám: 99999172-2-41 (fiktív)
+
+
+  Víz- és csatornaszolgáltatási számla
+  Számla sorszáma                          AMV-2025-0400034
+  Számla kelte                             2026.01.10.
+  Fizetési határidő                        2026.01.25.
+  Vevő                                     Tiszaút Trans Kft.
+                                           5000 Szolnok, Kamionos út 31.
+                                           Adószám: 99304941-2-16
+  Felhasználási hely                       5000 Szolnok, Kamionos út 31.
+  Elszámolási időszak                      2025.10.01. – 2025.12.31.
+  Nyitó mérőállás                          3 807 m³
+  Záró mérőállás                           3 904 m³
+  Vízfogyasztás                            97 m³
+  Csatornahasználat                        97 m³
+
+
+  Tétel                                               Mennyiség               Egységár (nettó)   Nettó összeg (Ft)
+  Ivóvíz díj                                          97 m³                   412,00 Ft/m³       39 964
+  Csatornadíj                                         97 m³                   498,50 Ft/m³       48 354
+                                                                              Nettó összesen     88 318
+                                                                              ÁFA 27%            23 846
+                                                                              Fizetendő bruttó   112 164
+
+
+
+
+FIKTÍV MINTAADAT – MKIK AI HACKATON – nem valós dokumentum, kizárólag oktatási/verseny célra.                    1. oldal
+

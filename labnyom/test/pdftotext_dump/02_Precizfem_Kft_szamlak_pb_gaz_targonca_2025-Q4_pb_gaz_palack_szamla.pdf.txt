@@ -1,0 +1,32 @@
+                         FIKTÍV MINTAADAT – MKIK AI HACKATON – NEM VALÓS DOKUMENTUM
+
+
+
+  PB-Minta Palackforgalmazó Bt.
+  8000 Székesfehérvár, Palack u. 9.
+  Adószám: 99999782-2-41 (fiktív)
+
+
+  Számla – PB-gáz palackcsere
+  Számla sorszáma                          PBM-2025-00504
+  Számla kelte                             2025.12.28.
+  Fizetési határidő                        2026.01.12.
+  Vevő                                     Precízfém Kft.
+                                           8000 Székesfehérvár, Esztergályos út 7.
+                                           Adószám: 99200562-2-07
+  Teljesítési időszak                      2025.10.01. – 2025.12.31.
+  Felhasználás                             Targonca-üzemanyag (Linde H25)
+
+
+  Tétel                                               Mennyiség               Egységár (nettó)      Nettó összeg (Ft)
+  Targoncagáz palack 11,5 kg (töltetcsere)            20 db                   9 850,00 Ft/db        197 000
+  Kiszállítási díj                                    1 alkalom               6 500,00 Ft/alkalom   6 500
+                                                                              Nettó összesen        203 500
+                                                                              ÁFA 27%               54 945
+                                                                              Fizetendő bruttó      258 445
+
+
+
+
+FIKTÍV MINTAADAT – MKIK AI HACKATON – nem valós dokumentum, kizárólag oktatási/verseny célra.                       1. oldal
+

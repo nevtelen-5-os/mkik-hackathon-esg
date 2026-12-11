@@ -1,0 +1,40 @@
+                         FIKTÍV MINTAADAT – MKIK AI HACKATON – NEM VALÓS DOKUMENTUM
+
+
+
+  FlottaMinta Kártya Kft.
+  2040 Budaörs, Kártyás u. 5.
+
+  Üzemanyagkártya havi tranzakciós kivonat – 2025.
+  október
+  Ügyfél                             Precízfém Kft., 8000 Székesfehérvár, Esztergályos út 7.
+  Kivonat száma                      FMK-K-202510-02
+  Tranzakciók száma                  14
+
+Dátum           Kút                             Rendszám       Termék                       Menny.    Egységár Összeg
+                                                                                                      (br.)    (br.)
+2025.10.01.     Szeged, Kossuth Lajos sgt.      MNT-203        Gázolaj                      54,45 l   620,03     33 760
+2025.10.02.     M3 Füzesabony pihenő            MNT-202        Autómosó – prémium           1,00 db   4 990,00   4 990
+                                                               program
+2025.10.04.     Szolnok, Thököly út             MNT-203        Gázolaj                      50,03 l   608,99     30 468
+2025.10.05.     M5 Kiskunfélegyháza P+K         MNT-201        Benzin 95                    42,60 l   584,89     24 916
+2025.10.06.     Szolnok, Thököly út             MNT-203        Autómosó – prémium           1,00 db   4 990,00   4 990
+                                                               program
+2025.10.07.     Székesfehérvár, Budai út        MNT-202        Benzin 95                    30,59 l   585,66     17 915
+2025.10.08.     Szeged, Kossuth Lajos sgt.      MNT-201        Benzin 95                    40,92 l   604,54     24 738
+2025.10.08.     Székesfehérvár, Budai út        MNT-203        Gázolaj                      48,33 l   605,43     29 260
+2025.10.09.     M3 Füzesabony pihenő            MNT-201        Autómosó – prémium           1,00 db   4 990,00   4 990
+                                                               program
+2025.10.13.     Győr, Fehérvári út              MNT-202        Benzin 95                    32,49 l   612,72     19 907
+2025.10.17.     Hatvan, Rákóczi út              MNT-203        Gázolaj                      47,13 l   598,65     28 214
+2025.10.22.     Cegléd, Pesti út                MNT-201        Benzin 95                    38,08 l   584,18     22 246
+2025.10.26.     M3 Füzesabony pihenő            MNT-203        Gázolaj                      52,44 l   611,52     32 068
+2025.10.31.     Szolnok, Thököly út             MNT-202        Benzin 95                    27,11 l   613,50     16 632
+
+  Kivonat végösszege (bruttó): 295 095 Ft. A kivonat nem számla; a gyűjtőszámlát külön küldjük.
+
+
+
+
+FIKTÍV MINTAADAT – MKIK AI HACKATON – nem valós dokumentum, kizárólag oktatási/verseny célra.                            1. oldal
+

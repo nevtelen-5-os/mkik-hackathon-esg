@@ -1,0 +1,7 @@
+## sheet Munkabalesetek
+["Tiszaút Trans Kft. – munkabaleseti nyilvántartás és eseménynapló, 2025","","","",""]
+["","","","",""]
+["Dátum","Munkakör","Leírás","Munkaképtelenség (nap)","Halálos"]
+["2025-09-07","nemzetközi gépkocsivezető","Rakodás közben a rakfelületről leesve bokatörés (Ausztria)",41,"nem"]
+["","","","",""]
+["FIKTÍV MINTAADAT – MKIK AI HACKATON","","","",""]

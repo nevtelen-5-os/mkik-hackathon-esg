@@ -1,0 +1,37 @@
+                         FIKTÍV MINTAADAT – MKIK AI HACKATON – NEM VALÓS DOKUMENTUM
+
+
+
+  Kárpát Minta Gázszolgáltató Zrt.
+  1117 Budapest, Próbaút 22.
+  Adószám: 99999716-2-41 (fiktív)
+
+
+  Földgázszámla
+  Számla sorszáma                          KMG-2025-0203006
+  Számla kelte                             2025.07.07.
+  Fizetési határidő                        2025.07.22.
+  Vevő                                     Tiszaút Trans Kft.
+                                           5000 Szolnok, Kamionos út 31.
+                                           Adószám: 99304941-2-16
+  Felhasználási hely                       5000 Szolnok, Kamionos út 31.
+  Elszámolási időszak                      2025.06.01. – 2025.06.30.
+  Nyitó mérőállás                          59 966 m³
+  Záró mérőállás                           60 074 m³
+  Elfogyasztott gázmennyiség               108 m³
+  Elszámolási hőérték                      33,98 MJ/m³
+  Elszámolt energia                        1 019 kWh (= 3 670 MJ)
+
+
+  Tétel                                               Mennyiség               Egységár (nettó)   Nettó összeg (Ft)
+  Földgáz energiadíj                                  1 019 kWh               21,40 Ft/kWh       21 807
+  Rendszerhasználati díj                              1 019 kWh               3,90 Ft/kWh        3 974
+                                                                              Nettó összesen     25 781
+                                                                              ÁFA 27%            6 961
+                                                                              Fizetendő bruttó   32 742
+
+
+
+
+FIKTÍV MINTAADAT – MKIK AI HACKATON – nem valós dokumentum, kizárólag oktatási/verseny célra.                    1. oldal
+

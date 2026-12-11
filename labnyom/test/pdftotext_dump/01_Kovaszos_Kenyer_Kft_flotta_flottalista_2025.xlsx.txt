@@ -1,0 +1,10 @@
+## sheet Flotta
+["Kovászos Kenyér Kft. – gépjármű- és gépflotta nyilvántartás (2025.12.31.)","","","",""]
+["","","","",""]
+["Rendszám / azonosító","Típus","Üzemanyag","Tulajdonviszony","Gyártási év"]
+["MNT-101","Ford Transit (kisteherautó)","gázolaj","saját",2019]
+["MNT-102","Ford Transit (kisteherautó)","gázolaj","saját",2021]
+["MNT-103","Renault Kangoo (kisteherautó)","gázolaj","lízing",2022]
+["MNT-104","Škoda Octavia (személyautó)","benzin","saját",2020]
+["","","","",""]
+["FIKTÍV MINTAADAT – MKIK AI HACKATON","","","",""]

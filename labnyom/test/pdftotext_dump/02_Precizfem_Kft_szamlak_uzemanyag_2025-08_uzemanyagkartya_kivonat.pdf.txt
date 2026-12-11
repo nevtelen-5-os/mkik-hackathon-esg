@@ -1,0 +1,34 @@
+                         FIKTÍV MINTAADAT – MKIK AI HACKATON – NEM VALÓS DOKUMENTUM
+
+
+
+  FlottaMinta Kártya Kft.
+  2040 Budaörs, Kártyás u. 5.
+
+  Üzemanyagkártya havi tranzakciós kivonat – 2025.
+  augusztus
+  Ügyfél                             Precízfém Kft., 8000 Székesfehérvár, Esztergályos út 7.
+  Kivonat száma                      FMK-K-202508-02
+  Tranzakciók száma                  10
+
+Dátum           Kút                             Rendszám       Termék                       Menny.    Egységár Összeg
+                                                                                                      (br.)    (br.)
+2025.08.04.     M0 Gyál pihenő                  MNT-201        Benzin 95                    27,91 l   582,57     16 259
+2025.08.06.     M1 Tatabánya pihenő             MNT-203        Gázolaj                      48,91 l   628,63     30 746
+2025.08.10.     Szolnok, Thököly út             MNT-203        Gázolaj                      45,33 l   616,15     27 930
+2025.08.11.     Cegléd, Pesti út                MNT-202        Benzin 95                    34,96 l   598,41     20 920
+2025.08.14.     Hegyeshalom határ               MNT-201        Benzin 95                    24,82 l   606,34     15 049
+2025.08.15.     Hatvan, Rákóczi út              MNT-203        Gázolaj                      58,07 l   607,77     35 293
+2025.08.18.     Cegléd, Pesti út                MNT-201        Benzin 95                    41,87 l   602,53     25 228
+2025.08.20.     Győr, Fehérvári út              MNT-202        Benzin 95                    37,25 l   589,87     21 973
+2025.08.20.     Kecskemét, Izsáki út            MNT-203        Gázolaj                      37,77 l   625,03     23 607
+2025.08.26.     Cegléd, Pesti út                MNT-201        Autómosó – prémium           1,00 db   4 990,00   4 990
+                                                               program
+
+  Kivonat végösszege (bruttó): 221 997 Ft. A kivonat nem számla; a gyűjtőszámlát külön küldjük.
+
+
+
+
+FIKTÍV MINTAADAT – MKIK AI HACKATON – nem valós dokumentum, kizárólag oktatási/verseny célra.                            1. oldal
+

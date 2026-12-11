@@ -1,0 +1,37 @@
+                         FIKTÍV MINTAADAT – MKIK AI HACKATON – NEM VALÓS DOKUMENTUM
+
+
+
+  Kárpát Minta Gázszolgáltató Zrt.
+  1117 Budapest, Próbaút 22.
+  Adószám: 99999716-2-41 (fiktív)
+
+
+  Földgázszámla
+  Számla sorszáma                          KMG-2025-0201009
+  Számla kelte                             2025.10.07.
+  Fizetési határidő                        2025.10.22.
+  Vevő                                     Kovászos Kenyér Kft.
+                                           6000 Kecskemét, Sütőház utca 14.
+                                           Adószám: 99100071-2-03
+  Felhasználási hely                       6000 Kecskemét, Sütőház utca 14.
+  Elszámolási időszak                      2025.09.01. – 2025.09.30.
+  Nyitó mérőállás                          255 315 m³
+  Záró mérőállás                           258 460 m³
+  Elfogyasztott gázmennyiség               3 145 m³
+  Elszámolási hőérték                      34,22 MJ/m³
+  Elszámolt energia                        29 895 kWh (= 107 622 MJ)
+
+
+  Tétel                                               Mennyiség               Egységár (nettó)   Nettó összeg (Ft)
+  Földgáz energiadíj                                  29 895 kWh              21,40 Ft/kWh       639 753
+  Rendszerhasználati díj                              29 895 kWh              3,90 Ft/kWh        116 590
+                                                                              Nettó összesen     756 343
+                                                                              ÁFA 27%            204 213
+                                                                              Fizetendő bruttó   960 556
+
+
+
+
+FIKTÍV MINTAADAT – MKIK AI HACKATON – nem valós dokumentum, kizárólag oktatási/verseny célra.                    1. oldal
+

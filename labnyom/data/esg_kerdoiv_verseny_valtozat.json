@@ -1,0 +1,151 @@
+{
+  "_megjegyzes": "A magyar ESG-törvény szerinti beszállítói kérdőívet MODELLEZŐ, a hackatonhoz egyszerűsített változat. NEM a hivatalos kérdőív; ha a kamara a hivatalos szerkezetet kiadja, a csapatok azzal cseréljék le (ezért legyen konfigurálható!).",
+  "kerdesek": [
+    {
+      "id": "K01",
+      "terulet": "E",
+      "kerdes": "Rendelkezik-e a vállalkozás írásos környezetvédelmi szabályzattal vagy politikával?",
+      "tipus": "igen/nem"
+    },
+    {
+      "id": "K02",
+      "terulet": "E",
+      "kerdes": "Rendelkezik-e tanúsított környezetirányítási rendszerrel (pl. ISO 14001)?",
+      "tipus": "igen/nem"
+    },
+    {
+      "id": "K03",
+      "terulet": "E",
+      "kerdes": "Teljes energiafelhasználás a tárgyévben",
+      "tipus": "szám",
+      "mertekegyseg": "MWh"
+    },
+    {
+      "id": "K04",
+      "terulet": "E",
+      "kerdes": "A megújuló energia aránya a teljes energiafelhasználásban",
+      "tipus": "szám",
+      "mertekegyseg": "%"
+    },
+    {
+      "id": "K05",
+      "terulet": "E",
+      "kerdes": "Scope 1 üvegházhatásúgáz-kibocsátás",
+      "tipus": "szám",
+      "mertekegyseg": "tCO2e"
+    },
+    {
+      "id": "K06",
+      "terulet": "E",
+      "kerdes": "Scope 2 (helyalapú) üvegházhatásúgáz-kibocsátás",
+      "tipus": "szám",
+      "mertekegyseg": "tCO2e"
+    },
+    {
+      "id": "K07",
+      "terulet": "E",
+      "kerdes": "Vízfelhasználás (vízkivétel)",
+      "tipus": "szám",
+      "mertekegyseg": "m³"
+    },
+    {
+      "id": "K08",
+      "terulet": "E",
+      "kerdes": "Keletkezett hulladék összesen",
+      "tipus": "szám",
+      "mertekegyseg": "t"
+    },
+    {
+      "id": "K09",
+      "terulet": "E",
+      "kerdes": "Ebből veszélyes hulladék",
+      "tipus": "szám",
+      "mertekegyseg": "t"
+    },
+    {
+      "id": "K10",
+      "terulet": "E",
+      "kerdes": "Az újrahasznosításra átadott hulladék aránya",
+      "tipus": "szám",
+      "mertekegyseg": "%"
+    },
+    {
+      "id": "K11",
+      "terulet": "E",
+      "kerdes": "Működik-e telephely védett természeti terület (pl. Natura 2000) közelében (1 km-en belül)?",
+      "tipus": "igen/nem"
+    },
+    {
+      "id": "K12",
+      "terulet": "S",
+      "kerdes": "Foglalkoztatottak száma az év végén",
+      "tipus": "szám",
+      "mertekegyseg": "fő"
+    },
+    {
+      "id": "K13",
+      "terulet": "S",
+      "kerdes": "A nők aránya a foglalkoztatottak között",
+      "tipus": "szám",
+      "mertekegyseg": "%"
+    },
+    {
+      "id": "K14",
+      "terulet": "S",
+      "kerdes": "Munkabalesetek száma a tárgyévben",
+      "tipus": "szám",
+      "mertekegyseg": "db"
+    },
+    {
+      "id": "K15",
+      "terulet": "S",
+      "kerdes": "Halálos munkabalesetek száma",
+      "tipus": "szám",
+      "mertekegyseg": "db"
+    },
+    {
+      "id": "K16",
+      "terulet": "S",
+      "kerdes": "Van-e írásos munkavédelmi szabályzat?",
+      "tipus": "igen/nem"
+    },
+    {
+      "id": "K17",
+      "terulet": "S",
+      "kerdes": "Kollektív szerződés hatálya alá tartozó munkavállalók aránya",
+      "tipus": "szám",
+      "mertekegyseg": "%"
+    },
+    {
+      "id": "K18",
+      "terulet": "S",
+      "kerdes": "Egy főre jutó átlagos képzési óraszám",
+      "tipus": "szám",
+      "mertekegyseg": "óra/fő"
+    },
+    {
+      "id": "K19",
+      "terulet": "G",
+      "kerdes": "Van-e etikai kódex vagy korrupcióellenes szabályzat?",
+      "tipus": "igen/nem"
+    },
+    {
+      "id": "K20",
+      "terulet": "G",
+      "kerdes": "Volt-e korrupció vagy vesztegetés miatti elítélés vagy bírság az elmúlt 3 évben?",
+      "tipus": "igen/nem"
+    },
+    {
+      "id": "K21",
+      "terulet": "G",
+      "kerdes": "Működik-e visszaélés-bejelentési rendszer?",
+      "tipus": "igen/nem"
+    },
+    {
+      "id": "K22",
+      "terulet": "G",
+      "kerdes": "Van-e beszállítói magatartási kódex?",
+      "tipus": "igen/nem"
+    }
+  ]
+}

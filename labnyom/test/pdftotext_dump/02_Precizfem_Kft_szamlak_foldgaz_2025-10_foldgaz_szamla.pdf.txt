@@ -1,0 +1,34 @@
+                         FIKTÍV MINTAADAT – MKIK AI HACKATON – NEM VALÓS DOKUMENTUM
+
+
+
+  Kárpát Minta Gázszolgáltató Zrt.
+  1117 Budapest, Próbaút 22.
+  Adószám: 99999716-2-41 (fiktív)
+
+
+  Földgázszámla
+  Számla sorszáma                          KMG-2025-0202010
+  Számla kelte                             2025.11.07.
+  Fizetési határidő                        2025.11.22.
+  Vevő                                     Precízfém Kft.
+                                           8000 Székesfehérvár, Esztergályos út 7.
+                                           Adószám: 99200562-2-07
+  Felhasználási hely                       8000 Székesfehérvár, Esztergályos út 7.
+  Elszámolási időszak                      2025.10.01. – 2025.10.31.
+  Mérési mód                               távleolvasott, órás mérés (nem lakossági felhasználó)
+  Elszámolt hőmennyiség                    16 725 kWh
+
+
+  Tétel                                               Mennyiség               Egységár (nettó)     Nettó összeg (Ft)
+  Földgáz molekuladíj                                 16 725 kWh              21,40 Ft/kWh         357 915
+  Rendszerhasználati díj                              16 725 kWh              3,90 Ft/kWh          65 228
+                                                                              Nettó összesen       423 143
+                                                                              ÁFA 27%              114 249
+                                                                              Fizetendő bruttó     537 392
+
+
+
+
+FIKTÍV MINTAADAT – MKIK AI HACKATON – nem valós dokumentum, kizárólag oktatási/verseny célra.                      1. oldal
+

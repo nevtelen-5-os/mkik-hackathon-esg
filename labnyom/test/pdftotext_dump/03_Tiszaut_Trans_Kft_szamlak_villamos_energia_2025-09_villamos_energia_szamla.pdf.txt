@@ -1,0 +1,39 @@
+                         FIKTÍV MINTAADAT – MKIK AI HACKATON – NEM VALÓS DOKUMENTUM
+
+
+
+  Duna-Tisza Minta Energia Zrt.
+  1095 Budapest, Mintakapu u. 1.
+  Adószám: 99999626-2-41 (fiktív)
+
+
+  Villamosenergia-számla
+  Számla sorszáma                          DTM-2025-0103009
+  Számla kelte                             2025.10.06.
+  Fizetési határidő                        2025.10.21.
+  Vevő                                     Tiszaút Trans Kft.
+                                           5000 Szolnok, Kamionos út 31.
+                                           Adószám: 99304941-2-16
+  Felhasználási hely                       5000 Szolnok, Kamionos út 31.
+  POD azonosító                            HU000130F11-S7360696618
+  Mérő gyári száma                         47876855
+  Elszámolási időszak                      2025.09.01. – 2025.09.30.
+  Nyitó mérőállás                          692 989 kWh
+  Záró mérőállás                           695 131 kWh
+  Elszámolt fogyasztás                     2 142 kWh
+
+
+  Tétel                                               Mennyiség               Egységár (nettó)   Nettó összeg (Ft)
+  Villamos energia díj                                2 142 kWh               48,60 Ft/kWh       104 101
+  Rendszerhasználati díjak                            2 142 kWh               21,35 Ft/kWh       45 732
+  Pénzeszközök (KÁT, szénipari,                       2 142 kWh               3,12 Ft/kWh        6 683
+  kedvezményes)
+                                                                              Nettó összesen     156 516
+                                                                              ÁFA 27%            42 259
+                                                                              Fizetendő bruttó   198 775
+
+
+
+
+FIKTÍV MINTAADAT – MKIK AI HACKATON – nem valós dokumentum, kizárólag oktatási/verseny célra.                    1. oldal
+

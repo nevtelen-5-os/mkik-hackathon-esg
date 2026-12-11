@@ -1,0 +1,36 @@
+                         FIKTÍV MINTAADAT – MKIK AI HACKATON – NEM VALÓS DOKUMENTUM
+
+
+
+  Alföldi Minta Vízközmű Kft.
+  6000 Kecskemét, Kútfő u. 2.
+  Adószám: 99999172-2-41 (fiktív)
+
+
+  Víz- és csatornaszolgáltatási számla
+  Számla sorszáma                          AMV-2025-0400011
+  Számla kelte                             2025.04.10.
+  Fizetési határidő                        2025.04.25.
+  Vevő                                     Kovászos Kenyér Kft.
+                                           6000 Kecskemét, Sütőház utca 14.
+                                           Adószám: 99100071-2-03
+  Felhasználási hely                       6000 Kecskemét, Sütőház utca 14.
+  Elszámolási időszak                      2025.01.01. – 2025.03.31.
+  Nyitó mérőállás                          2 881 m³
+  Záró mérőállás                           3 061 m³
+  Vízfogyasztás                            180 m³
+  Csatornahasználat                        180 m³
+
+
+  Tétel                                               Mennyiség               Egységár (nettó)   Nettó összeg (Ft)
+  Ivóvíz díj                                          180 m³                  412,00 Ft/m³       74 160
+  Csatornadíj                                         180 m³                  498,50 Ft/m³       89 730
+                                                                              Nettó összesen     163 890
+                                                                              ÁFA 27%            44 250
+                                                                              Fizetendő bruttó   208 140
+
+
+
+
+FIKTÍV MINTAADAT – MKIK AI HACKATON – nem valós dokumentum, kizárólag oktatási/verseny célra.                    1. oldal
+

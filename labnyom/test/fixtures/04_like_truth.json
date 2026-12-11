@@ -1,0 +1,3249 @@
+{
+ "villamos": [
+  {
+   "month": 1,
+   "start": "2025-01-01",
+   "end": "2025-01-31",
+   "kwh": 13420,
+   "open": 1284350,
+   "close": 1297770,
+   "green": false,
+   "present": true
+  },
+  {
+   "month": 2,
+   "start": "2025-02-01",
+   "end": "2025-02-28",
+   "kwh": 12980,
+   "open": 1297770,
+   "close": 1310750,
+   "green": false,
+   "present": true
+  },
+  {
+   "month": 3,
+   "start": "2025-03-01",
+   "end": "2025-03-31",
+   "kwh": 13655,
+   "open": 1310750,
+   "close": 1324405,
+   "green": false,
+   "present": true
+  },
+  {
+   "month": 4,
+   "start": "2025-04-01",
+   "end": "2025-04-30",
+   "kwh": 12870,
+   "open": 1324405,
+   "close": 1337275,
+   "green": true,
+   "present": true
+  },
+  {
+   "month": 5,
+   "start": "2025-05-01",
+   "end": "2025-05-31",
+   "kwh": 13110,
+   "open": 1337275,
+   "close": 1350385,
+   "green": true,
+   "present": true
+  },
+  {
+   "month": 6,
+   "start": "2025-06-01",
+   "end": "2025-06-30",
+   "kwh": 12640,
+   "open": 1350385,
+   "close": 1363025,
+   "green": true,
+   "present": true
+  },
+  {
+   "month": 7,
+   "start": "2025-07-01",
+   "end": "2025-07-31",
+   "kwh": 12205,
+   "open": 1363025,
+   "close": 1375230,
+   "green": true,
+   "present": false
+  },
+  {
+   "month": 8,
+   "start": "2025-08-01",
+   "end": "2025-08-31",
+   "kwh": 11930,
+   "open": 1375230,
+   "close": 1387160,
+   "green": true,
+   "present": true
+  },
+  {
+   "month": 9,
+   "start": "2025-09-01",
+   "end": "2025-09-30",
+   "kwh": 13275,
+   "open": 1387160,
+   "close": 1400435,
+   "green": true,
+   "present": true
+  },
+  {
+   "month": 10,
+   "start": "2025-10-01",
+   "end": "2025-10-31",
+   "kwh": 31480,
+   "open": 1400435,
+   "close": 1431915,
+   "green": true,
+   "present": true
+  },
+  {
+   "month": 11,
+   "start": "2025-11-01",
+   "end": "2025-11-30",
+   "kwh": 13960,
+   "open": 1431915,
+   "close": 1445875,
+   "green": true,
+   "present": true
+  },
+  {
+   "month": 12,
+   "start": "2025-12-01",
+   "end": "2026-01-15",
+   "kwh": 20490,
+   "open": 1445875,
+   "close": 1466365,
+   "green": true,
+   "present": true
+  }
+ ],
+ "foldgaz": [
+  {
+   "month": 0,
+   "start": "2024-12-01",
+   "end": "2024-12-31",
+   "m3": 4810,
+   "hv": 34.18,
+   "mj": 164406,
+   "open": 381240,
+   "close": 386050,
+   "file": "2024-12_foldgaz_szamla.pdf"
+  },
+  {
+   "month": 1,
+   "start": "2025-01-01",
+   "end": "2025-01-31",
+   "m3": 5520,
+   "hv": 34.21,
+   "mj": 188839,
+   "open": 386050,
+   "close": 391570,
+   "file": "2025-01_foldgaz_szamla.pdf"
+  },
+  {
+   "month": 2,
+   "start": "2025-02-01",
+   "end": "2025-02-28",
+   "m3": 5040,
+   "hv": 34.07,
+   "mj": 171713,
+   "open": 391570,
+   "close": 396610,
+   "file": "2025-02_foldgaz_szamla.pdf"
+  },
+  {
+   "month": 3,
+   "start": "2025-03-01",
+   "end": "2025-03-31",
+   "m3": 4205,
+   "hv": 34.12,
+   "mj": 143475,
+   "open": 396610,
+   "close": 400815,
+   "file": "2025-03_foldgaz_szamla.pdf"
+  },
+  {
+   "month": 4,
+   "start": "2025-04-01",
+   "end": "2025-04-30",
+   "m3": 2890,
+   "hv": 33.96,
+   "mj": 98144,
+   "open": 400815,
+   "close": 403705,
+   "file": "2025-04_foldgaz_szamla.pdf"
+  },
+  {
+   "month": 5,
+   "start": "2025-05-01",
+   "end": "2025-05-31",
+   "m3": 1890,
+   "hv": 34.02,
+   "mj": 64298,
+   "open": 403705,
+   "close": 405595,
+   "file": "2025-05_foldgaz_szamla.pdf"
+  },
+  {
+   "month": 6,
+   "start": "2025-06-01",
+   "end": "2025-06-30",
+   "m3": 1512,
+   "hv": 34.08,
+   "mj": null,
+   "open": 405595,
+   "close": 407107,
+   "file": "2025-06_foldgaz_szamla.pdf"
+  },
+  {
+   "month": 7,
+   "start": "2025-07-01",
+   "end": "2025-07-31",
+   "m3": 1388,
+   "hv": 33.97,
+   "mj": null,
+   "open": 407107,
+   "close": 408495,
+   "file": "2025-07_foldgaz_szamla.pdf"
+  },
+  {
+   "month": 8,
+   "start": "2025-08-01",
+   "end": "2025-08-31",
+   "m3": 1455,
+   "hv": 34.15,
+   "mj": null,
+   "open": 408495,
+   "close": 409950,
+   "file": "2025-08_foldgaz_szamla.pdf"
+  },
+  {
+   "month": 9,
+   "start": "2025-09-01",
+   "end": "2025-09-30",
+   "m3": 2110,
+   "hv": 34.11,
+   "mj": 71972,
+   "open": 409950,
+   "close": 412060,
+   "file": "2025-09_foldgaz_szamla.pdf"
+  },
+  {
+   "month": 10,
+   "start": "2025-10-01",
+   "end": "2025-10-31",
+   "m3": 3470,
+   "hv": 34.25,
+   "mj": 118848,
+   "open": 412060,
+   "close": 415530,
+   "file": "2025-10_foldgaz_szamla.pdf"
+  },
+  {
+   "month": 11,
+   "start": "2025-11-01",
+   "end": "2025-11-30",
+   "m3": 4760,
+   "hv": 34.19,
+   "mj": 162744,
+   "open": 415530,
+   "close": 420290,
+   "file": "2025-11_foldgaz_szamla.pdf"
+  },
+  {
+   "month": 12,
+   "start": "2025-12-01",
+   "end": "2025-12-31",
+   "m3": 5180,
+   "hv": 34.3,
+   "mj": 177674,
+   "open": 419635,
+   "close": 424815,
+   "file": "2025-12_foldgaz_szamla.pdf"
+  }
+ ],
+ "foldgaz_helyesbito": {
+  "month": 11,
+  "m3": 4105,
+  "mj": 140350,
+  "orig_m3": 4760,
+  "orig_mj": 162744
+ },
+ "tavho": [
+  {
+   "month": 1,
+   "start": "2024-12-16",
+   "end": "2025-01-31",
+   "gj": 52.4,
+   "open": 2318.6,
+   "close": 2371.0
+  },
+  {
+   "month": 2,
+   "start": "2025-02-01",
+   "end": "2025-02-28",
+   "gj": 41.8,
+   "open": 2371.0,
+   "close": 2412.8
+  },
+  {
+   "month": 3,
+   "start": "2025-03-01",
+   "end": "2025-03-31",
+   "gj": 33.6,
+   "open": 2412.8,
+   "close": 2446.4
+  },
+  {
+   "month": 4,
+   "start": "2025-04-01",
+   "end": "2025-04-30",
+   "gj": 18.2,
+   "open": 2446.4,
+   "close": 2464.6
+  },
+  {
+   "month": 5,
+   "start": "2025-05-01",
+   "end": "2025-05-31",
+   "gj": 4.1,
+   "open": 2464.6,
+   "close": 2468.7
+  },
+  {
+   "month": 6,
+   "start": "2025-06-01",
+   "end": "2025-06-30",
+   "gj": 2.3,
+   "open": 2468.7,
+   "close": 2471.0
+  },
+  {
+   "month": 7,
+   "start": "2025-07-01",
+   "end": "2025-07-31",
+   "gj": 2.1,
+   "open": 2471.0,
+   "close": 2473.1
+  },
+  {
+   "month": 8,
+   "start": "2025-08-01",
+   "end": "2025-08-31",
+   "gj": 2.2,
+   "open": 2473.1,
+   "close": 2475.3
+  },
+  {
+   "month": 9,
+   "start": "2025-09-01",
+   "end": "2025-09-30",
+   "gj": 3.9,
+   "open": 2475.3,
+   "close": 2479.2
+  },
+  {
+   "month": 10,
+   "start": "2025-10-01",
+   "end": "2025-10-31",
+   "gj": 21.7,
+   "open": 2479.2,
+   "close": 2500.9
+  },
+  {
+   "month": 11,
+   "start": "2025-11-01",
+   "end": "2025-11-30",
+   "gj": 36.5,
+   "open": 2500.9,
+   "close": 2537.4
+  },
+  {
+   "month": 12,
+   "start": "2025-12-01",
+   "end": "2025-12-31",
+   "gj": 44.9,
+   "open": 2537.4,
+   "close": 2582.3
+  }
+ ],
+ "viz": [
+  {
+   "q": 1,
+   "start": "2025-01-01",
+   "end": "2025-03-31",
+   "m3": 182,
+   "open": 10422,
+   "close": 10604
+  },
+  {
+   "q": 2,
+   "start": "2025-04-01",
+   "end": "2025-06-30",
+   "m3": 205,
+   "open": 10604,
+   "close": 10809
+  },
+  {
+   "q": 3,
+   "start": "2025-07-01",
+   "end": "2025-09-30",
+   "m3": 231,
+   "open": 10809,
+   "close": 11040
+  },
+  {
+   "q": 4,
+   "start": "2025-10-01",
+   "end": "2025-12-31",
+   "m3": 176,
+   "open": 11040,
+   "close": 11216
+  }
+ ],
+ "pb": [
+  {
+   "q": 1,
+   "bottles": 18,
+   "deposit_bottles": 0
+  },
+  {
+   "q": 2,
+   "bottles": 15,
+   "deposit_bottles": 2
+  },
+  {
+   "q": 3,
+   "bottles": 14,
+   "deposit_bottles": 0
+  },
+  {
+   "q": 4,
+   "bottles": 17,
+   "deposit_bottles": 0
+  }
+ ],
+ "uzemanyag": {
+  "1": [
+   {
+    "date": "2024-12-31",
+    "station": "Vác, Szent László út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 61.37,
+    "unit": "l",
+    "price": 601.9,
+    "total": 36939
+   },
+   {
+    "date": "2025-01-01",
+    "station": "Dunakeszi, Fóti út",
+    "plate": "MNT-403",
+    "product": "Benzin 95",
+    "qty": 40.96,
+    "unit": "l",
+    "price": 589.85,
+    "total": 24160
+   },
+   {
+    "date": "2025-01-03",
+    "station": "Budapest, Váci út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 60.77,
+    "unit": "l",
+    "price": 596.81,
+    "total": 36268
+   },
+   {
+    "date": "2025-01-03",
+    "station": "M2 Sződliget pihenő",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 70.35,
+    "unit": "l",
+    "price": 623.85,
+    "total": 43888
+   },
+   {
+    "date": "2025-01-03",
+    "station": "Veresegyház, Szadai út",
+    "plate": "MNT-402",
+    "product": "Gázolaj",
+    "qty": 35.89,
+    "unit": "l",
+    "price": 593.58,
+    "total": 21304
+   },
+   {
+    "date": "2025-01-04",
+    "station": "Dunakeszi, Fóti út",
+    "plate": "MNT-403",
+    "product": "Benzin 95",
+    "qty": 37.61,
+    "unit": "l",
+    "price": 585.94,
+    "total": 22037
+   },
+   {
+    "date": "2025-01-04",
+    "station": "Vác, Szent László út",
+    "plate": "MNT-401",
+    "product": "AdBlue",
+    "qty": 8.72,
+    "unit": "l",
+    "price": 189.0,
+    "total": 1648
+   },
+   {
+    "date": "2025-01-07",
+    "station": "Budapest, Váci út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 51.39,
+    "unit": "l",
+    "price": 609.23,
+    "total": 31308
+   },
+   {
+    "date": "2025-01-07",
+    "station": "M2 Sződliget pihenő",
+    "plate": "MNT-405",
+    "product": "Autógáz (LPG)",
+    "qty": 40.36,
+    "unit": "l",
+    "price": 321.43,
+    "total": 12973
+   },
+   {
+    "date": "2025-01-09",
+    "station": "Gödöllő, Dózsa György út",
+    "plate": "MNT-402",
+    "product": "Gázolaj",
+    "qty": 40.77,
+    "unit": "l",
+    "price": 621.02,
+    "total": 25319
+   },
+   {
+    "date": "2025-01-10",
+    "station": "Vác, Szent László út",
+    "plate": "MNT-402",
+    "product": "Gázolaj",
+    "qty": 41.94,
+    "unit": "l",
+    "price": 600.15,
+    "total": 25170
+   },
+   {
+    "date": "2025-01-15",
+    "station": "Dunakeszi, Fóti út",
+    "plate": "MNT-405",
+    "product": "Autógáz (LPG)",
+    "qty": 35.83,
+    "unit": "l",
+    "price": 324.2,
+    "total": 11616
+   },
+   {
+    "date": "2025-01-15",
+    "station": "Szentendre, Dózsa Gy. út",
+    "plate": "MNT-405",
+    "product": "Autógáz (LPG)",
+    "qty": 47.75,
+    "unit": "l",
+    "price": 329.58,
+    "total": 15737
+   },
+   {
+    "date": "2025-01-19",
+    "station": "Gödöllő, Dózsa György út",
+    "plate": "MNT-405",
+    "product": "Téli ablakmosó folyadék 4l",
+    "qty": 1.0,
+    "unit": "db",
+    "price": 2390.0,
+    "total": 2390
+   },
+   {
+    "date": "2025-01-22",
+    "station": "Gödöllő, Dózsa György út",
+    "plate": "MNT-405",
+    "product": "Benzin 95",
+    "qty": 27.95,
+    "unit": "l",
+    "price": 614.43,
+    "total": 17173
+   },
+   {
+    "date": "2025-01-22",
+    "station": "Szentendre, Dózsa Gy. út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 62.32,
+    "unit": "l",
+    "price": 602.64,
+    "total": 37557
+   },
+   {
+    "date": "2025-01-25",
+    "station": "Szentendre, Dózsa Gy. út",
+    "plate": "MNT-403",
+    "product": "Benzin 95",
+    "qty": 36.44,
+    "unit": "l",
+    "price": 584.0,
+    "total": 21281
+   },
+   {
+    "date": "2025-01-31",
+    "station": "Dunakeszi, Fóti út",
+    "plate": "MNT-403",
+    "product": "Autómosó – prémium program",
+    "qty": 2.0,
+    "unit": "db",
+    "price": 4990.0,
+    "total": 9980
+   },
+   {
+    "date": "2025-01-31",
+    "station": "Veresegyház, Szadai út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 50.4,
+    "unit": "l",
+    "price": 623.53,
+    "total": 31426
+   }
+  ],
+  "2": [
+   {
+    "date": "2025-02-01",
+    "station": "M0 Gyál pihenő",
+    "plate": "MNT-401",
+    "product": "AdBlue",
+    "qty": 9.75,
+    "unit": "l",
+    "price": 189.0,
+    "total": 1843
+   },
+   {
+    "date": "2025-02-02",
+    "station": "M0 Gyál pihenő",
+    "plate": "MNT-405",
+    "product": "Benzin 95",
+    "qty": 31.34,
+    "unit": "l",
+    "price": 599.92,
+    "total": 18801
+   },
+   {
+    "date": "2025-02-02",
+    "station": "Szentendre, Dózsa Gy. út",
+    "plate": "MNT-405",
+    "product": "Téli ablakmosó folyadék 4l",
+    "qty": 1.0,
+    "unit": "db",
+    "price": 2390.0,
+    "total": 2390
+   },
+   {
+    "date": "2025-02-03",
+    "station": "Budapest, Váci út",
+    "plate": "MNT-405",
+    "product": "Autógáz (LPG)",
+    "qty": 46.2,
+    "unit": "l",
+    "price": 331.98,
+    "total": 15337
+   },
+   {
+    "date": "2025-02-04",
+    "station": "Budapest, Váci út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 54.08,
+    "unit": "l",
+    "price": 605.52,
+    "total": 32747
+   },
+   {
+    "date": "2025-02-05",
+    "station": "Szentendre, Dózsa Gy. út",
+    "plate": "MNT-402",
+    "product": "Gázolaj",
+    "qty": 47.92,
+    "unit": "l",
+    "price": 620.12,
+    "total": 29716
+   },
+   {
+    "date": "2025-02-07",
+    "station": "Dunakeszi, Fóti út",
+    "plate": "MNT-403",
+    "product": "Benzin 95",
+    "qty": 37.88,
+    "unit": "l",
+    "price": 595.86,
+    "total": 22571
+   },
+   {
+    "date": "2025-02-08",
+    "station": "Gödöllő, Dózsa György út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 51.92,
+    "unit": "l",
+    "price": 619.51,
+    "total": 32165
+   },
+   {
+    "date": "2025-02-09",
+    "station": "Szentendre, Dózsa Gy. út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 71.26,
+    "unit": "l",
+    "price": 615.56,
+    "total": 43865
+   },
+   {
+    "date": "2025-02-12",
+    "station": "M2 Sződliget pihenő",
+    "plate": "MNT-403",
+    "product": "Benzin 95",
+    "qty": 31.23,
+    "unit": "l",
+    "price": 591.55,
+    "total": 18474
+   },
+   {
+    "date": "2025-02-15",
+    "station": "M2 Sződliget pihenő",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 48.42,
+    "unit": "l",
+    "price": 616.06,
+    "total": 29830
+   },
+   {
+    "date": "2025-02-20",
+    "station": "Szentendre, Dózsa Gy. út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 61.24,
+    "unit": "l",
+    "price": 627.27,
+    "total": 38414
+   },
+   {
+    "date": "2025-02-22",
+    "station": "Szentendre, Dózsa Gy. út",
+    "plate": "MNT-403",
+    "product": "Benzin 95",
+    "qty": 40.18,
+    "unit": "l",
+    "price": 595.39,
+    "total": 23923
+   },
+   {
+    "date": "2025-02-23",
+    "station": "Vác, Szent László út",
+    "plate": "MNT-405",
+    "product": "Autógáz (LPG)",
+    "qty": 39.85,
+    "unit": "l",
+    "price": 322.51,
+    "total": 12852
+   },
+   {
+    "date": "2025-02-26",
+    "station": "Veresegyház, Szadai út",
+    "plate": "MNT-402",
+    "product": "Gázolaj",
+    "qty": 36.86,
+    "unit": "l",
+    "price": 609.55,
+    "total": 22468
+   },
+   {
+    "date": "2025-02-26",
+    "station": "Vác, Szent László út",
+    "plate": "MNT-405",
+    "product": "Autógáz (LPG)",
+    "qty": 40.2,
+    "unit": "l",
+    "price": 321.6,
+    "total": 12928
+   },
+   {
+    "date": "2025-02-27",
+    "station": "Szentendre, Dózsa Gy. út",
+    "plate": "MNT-402",
+    "product": "Gázolaj",
+    "qty": 36.16,
+    "unit": "l",
+    "price": 593.44,
+    "total": 21459
+   }
+  ],
+  "3": [
+   {
+    "date": "2025-03-03",
+    "station": "M0 Gyál pihenő",
+    "plate": "MNT-402",
+    "product": "Gázolaj",
+    "qty": 46.57,
+    "unit": "l",
+    "price": 610.34,
+    "total": 28424
+   },
+   {
+    "date": "2025-03-05",
+    "station": "M2 Sződliget pihenő",
+    "plate": "MNT-405",
+    "product": "Benzin 95",
+    "qty": 33.83,
+    "unit": "l",
+    "price": 588.23,
+    "total": 19900
+   },
+   {
+    "date": "2025-03-08",
+    "station": "Budapest, Váci út",
+    "plate": "MNT-401",
+    "product": "Bolti tétel (kávé, snack)",
+    "qty": 1.0,
+    "unit": "db",
+    "price": 1290.0,
+    "total": 1290
+   },
+   {
+    "date": "2025-03-08",
+    "station": "Dunakeszi, Fóti út",
+    "plate": "MNT-401",
+    "product": "AdBlue",
+    "qty": 12.34,
+    "unit": "l",
+    "price": 189.0,
+    "total": 2332
+   },
+   {
+    "date": "2025-03-08",
+    "station": "Szentendre, Dózsa Gy. út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 69.84,
+    "unit": "l",
+    "price": 607.57,
+    "total": 42433
+   },
+   {
+    "date": "2025-03-12",
+    "station": "Szentendre, Dózsa Gy. út",
+    "plate": "MNT-402",
+    "product": "Gázolaj",
+    "qty": 42.22,
+    "unit": "l",
+    "price": 627.22,
+    "total": 26481
+   },
+   {
+    "date": "2025-03-15",
+    "station": "M0 Gyál pihenő",
+    "plate": "MNT-403",
+    "product": "Benzin 95",
+    "qty": 41.43,
+    "unit": "l",
+    "price": 584.68,
+    "total": 24223
+   },
+   {
+    "date": "2025-03-16",
+    "station": "Dunakeszi, Fóti út",
+    "plate": "MNT-405",
+    "product": "Autógáz (LPG)",
+    "qty": 41.51,
+    "unit": "l",
+    "price": 323.28,
+    "total": 13419
+   },
+   {
+    "date": "2025-03-17",
+    "station": "Budapest, Váci út",
+    "plate": "MNT-402",
+    "product": "Gázolaj",
+    "qty": 41.07,
+    "unit": "l",
+    "price": 591.43,
+    "total": 24290
+   },
+   {
+    "date": "2025-03-19",
+    "station": "Veresegyház, Szadai út",
+    "plate": "MNT-403",
+    "product": "Benzin 95",
+    "qty": 40.21,
+    "unit": "l",
+    "price": 584.0,
+    "total": 23483
+   },
+   {
+    "date": "2025-03-20",
+    "station": "Vác, Szent László út",
+    "plate": "MNT-405",
+    "product": "Autógáz (LPG)",
+    "qty": 46.62,
+    "unit": "l",
+    "price": 335.41,
+    "total": 15637
+   },
+   {
+    "date": "2025-03-24",
+    "station": "Dunakeszi, Fóti út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 68.46,
+    "unit": "l",
+    "price": 624.54,
+    "total": 42756
+   },
+   {
+    "date": "2025-03-24",
+    "station": "Vác, Szent László út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 59.86,
+    "unit": "l",
+    "price": 590.19,
+    "total": 35329
+   },
+   {
+    "date": "2025-03-25",
+    "station": "Gödöllő, Dózsa György út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 59.95,
+    "unit": "l",
+    "price": 590.55,
+    "total": 35403
+   },
+   {
+    "date": "2025-03-25",
+    "station": "Szentendre, Dózsa Gy. út",
+    "plate": "MNT-403",
+    "product": "Benzin 95",
+    "qty": 36.6,
+    "unit": "l",
+    "price": 589.72,
+    "total": 21584
+   },
+   {
+    "date": "2025-03-27",
+    "station": "Veresegyház, Szadai út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 48.41,
+    "unit": "l",
+    "price": 595.37,
+    "total": 28822
+   },
+   {
+    "date": "2025-03-28",
+    "station": "Dunakeszi, Fóti út",
+    "plate": "MNT-405",
+    "product": "Autógáz (LPG)",
+    "qty": 32.31,
+    "unit": "l",
+    "price": 329.61,
+    "total": 10650
+   }
+  ],
+  "4": [
+   {
+    "date": "2025-04-04",
+    "station": "M0 Gyál pihenő",
+    "plate": "MNT-403",
+    "product": "Benzin 95",
+    "qty": 40.64,
+    "unit": "l",
+    "price": 605.19,
+    "total": 24595
+   },
+   {
+    "date": "2025-04-04",
+    "station": "M0 Gyál pihenő",
+    "plate": "MNT-403",
+    "product": "Autómosó – prémium program",
+    "qty": 1.0,
+    "unit": "db",
+    "price": 4990.0,
+    "total": 4990
+   },
+   {
+    "date": "2025-04-05",
+    "station": "M0 Gyál pihenő",
+    "plate": "MNT-402",
+    "product": "Gázolaj",
+    "qty": 48.34,
+    "unit": "l",
+    "price": 613.74,
+    "total": 29668
+   },
+   {
+    "date": "2025-04-13",
+    "station": "M2 Sződliget pihenő",
+    "plate": "MNT-401",
+    "product": "AdBlue",
+    "qty": 9.39,
+    "unit": "l",
+    "price": 189.0,
+    "total": 1775
+   },
+   {
+    "date": "2025-04-13",
+    "station": "Vác, Szent László út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 54.41,
+    "unit": "l",
+    "price": 625.34,
+    "total": 34025
+   },
+   {
+    "date": "2025-04-16",
+    "station": "Budapest, Váci út",
+    "plate": "MNT-402",
+    "product": "Gázolaj",
+    "qty": 38.9,
+    "unit": "l",
+    "price": 622.42,
+    "total": 24212
+   },
+   {
+    "date": "2025-04-17",
+    "station": "Dunakeszi, Fóti út",
+    "plate": "MNT-403",
+    "product": "Benzin 95",
+    "qty": 43.06,
+    "unit": "l",
+    "price": 613.88,
+    "total": 26434
+   },
+   {
+    "date": "2025-04-17",
+    "station": "M0 Gyál pihenő",
+    "plate": "MNT-405",
+    "product": "Benzin 95",
+    "qty": 26.55,
+    "unit": "l",
+    "price": 596.04,
+    "total": 15825
+   },
+   {
+    "date": "2025-04-18",
+    "station": "Szentendre, Dózsa Gy. út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 50.84,
+    "unit": "l",
+    "price": 603.03,
+    "total": 30658
+   },
+   {
+    "date": "2025-04-21",
+    "station": "Budapest, Váci út",
+    "plate": "MNT-403",
+    "product": "Benzin 95",
+    "qty": 36.03,
+    "unit": "l",
+    "price": 581.89,
+    "total": 20965
+   },
+   {
+    "date": "2025-04-21",
+    "station": "Veresegyház, Szadai út",
+    "plate": "MNT-405",
+    "product": "Autógáz (LPG)",
+    "qty": 32.21,
+    "unit": "l",
+    "price": 321.86,
+    "total": 10367
+   },
+   {
+    "date": "2025-04-23",
+    "station": "Gödöllő, Dózsa György út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 60.82,
+    "unit": "l",
+    "price": 620.85,
+    "total": 37760
+   },
+   {
+    "date": "2025-04-24",
+    "station": "Gödöllő, Dózsa György út",
+    "plate": "MNT-405",
+    "product": "Autógáz (LPG)",
+    "qty": 43.67,
+    "unit": "l",
+    "price": 339.75,
+    "total": 14837
+   },
+   {
+    "date": "2025-04-24",
+    "station": "Gödöllő, Dózsa György út",
+    "plate": "MNT-405",
+    "product": "Autógáz (LPG)",
+    "qty": 42.89,
+    "unit": "l",
+    "price": 323.77,
+    "total": 13886
+   },
+   {
+    "date": "2025-04-27",
+    "station": "Dunakeszi, Fóti út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 51.97,
+    "unit": "l",
+    "price": 601.89,
+    "total": 31280
+   },
+   {
+    "date": "2025-04-28",
+    "station": "M2 Sződliget pihenő",
+    "plate": "MNT-402",
+    "product": "Gázolaj",
+    "qty": 41.59,
+    "unit": "l",
+    "price": 610.89,
+    "total": 25407
+   },
+   {
+    "date": "2025-04-30",
+    "station": "Gödöllő, Dózsa György út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 68.15,
+    "unit": "l",
+    "price": 615.75,
+    "total": 41963
+   }
+  ],
+  "5": [
+   {
+    "date": "2025-05-02",
+    "station": "M2 Sződliget pihenő",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 50.31,
+    "unit": "l",
+    "price": 606.53,
+    "total": 30515
+   },
+   {
+    "date": "2025-05-04",
+    "station": "Veresegyház, Szadai út",
+    "plate": "MNT-401",
+    "product": "AdBlue",
+    "qty": 12.61,
+    "unit": "l",
+    "price": 189.0,
+    "total": 2383
+   },
+   {
+    "date": "2025-05-08",
+    "station": "Vác, Szent László út",
+    "plate": "MNT-402",
+    "product": "Gázolaj",
+    "qty": 51.37,
+    "unit": "l",
+    "price": 591.03,
+    "total": 30361
+   },
+   {
+    "date": "2025-05-10",
+    "station": "M0 Gyál pihenő",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 71.51,
+    "unit": "l",
+    "price": 614.8,
+    "total": 43964
+   },
+   {
+    "date": "2025-05-12",
+    "station": "M2 Sződliget pihenő",
+    "plate": "MNT-403",
+    "product": "Benzin 95",
+    "qty": 39.24,
+    "unit": "l",
+    "price": 581.37,
+    "total": 22813
+   },
+   {
+    "date": "2025-05-13",
+    "station": "Budapest, Váci út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 66.98,
+    "unit": "l",
+    "price": 615.05,
+    "total": 41196
+   },
+   {
+    "date": "2025-05-13",
+    "station": "Veresegyház, Szadai út",
+    "plate": "MNT-403",
+    "product": "Benzin 95",
+    "qty": 42.74,
+    "unit": "l",
+    "price": 600.5,
+    "total": 25665
+   },
+   {
+    "date": "2025-05-15",
+    "station": "Dunakeszi, Fóti út",
+    "plate": "MNT-402",
+    "product": "Gázolaj",
+    "qty": 39.24,
+    "unit": "l",
+    "price": 608.57,
+    "total": 23880
+   },
+   {
+    "date": "2025-05-15",
+    "station": "Szentendre, Dózsa Gy. út",
+    "plate": "MNT-405",
+    "product": "Benzin 95",
+    "qty": 27.25,
+    "unit": "l",
+    "price": 606.57,
+    "total": 16529
+   },
+   {
+    "date": "2025-05-18",
+    "station": "M0 Gyál pihenő",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 58.76,
+    "unit": "l",
+    "price": 622.98,
+    "total": 36606
+   },
+   {
+    "date": "2025-05-18",
+    "station": "M0 Gyál pihenő",
+    "plate": "MNT-402",
+    "product": "Gázolaj",
+    "qty": 44.44,
+    "unit": "l",
+    "price": 622.34,
+    "total": 27657
+   },
+   {
+    "date": "2025-05-20",
+    "station": "Dunakeszi, Fóti út",
+    "plate": "MNT-405",
+    "product": "Autógáz (LPG)",
+    "qty": 40.54,
+    "unit": "l",
+    "price": 333.92,
+    "total": 13537
+   },
+   {
+    "date": "2025-05-21",
+    "station": "Szentendre, Dózsa Gy. út",
+    "plate": "MNT-405",
+    "product": "Autógáz (LPG)",
+    "qty": 45.93,
+    "unit": "l",
+    "price": 326.14,
+    "total": 14980
+   },
+   {
+    "date": "2025-05-25",
+    "station": "Vác, Szent László út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 53.08,
+    "unit": "l",
+    "price": 626.73,
+    "total": 33267
+   },
+   {
+    "date": "2025-05-25",
+    "station": "Vác, Szent László út",
+    "plate": "MNT-403",
+    "product": "Benzin 95",
+    "qty": 34.67,
+    "unit": "l",
+    "price": 608.14,
+    "total": 21084
+   },
+   {
+    "date": "2025-05-29",
+    "station": "Veresegyház, Szadai út",
+    "plate": "MNT-405",
+    "product": "Autógáz (LPG)",
+    "qty": 36.54,
+    "unit": "l",
+    "price": 338.82,
+    "total": 12380
+   }
+  ],
+  "6": [
+   {
+    "date": "2025-06-02",
+    "station": "M0 Gyál pihenő",
+    "plate": "MNT-403",
+    "product": "Benzin 95",
+    "qty": 37.0,
+    "unit": "l",
+    "price": 594.83,
+    "total": 22009
+   },
+   {
+    "date": "2025-06-06",
+    "station": "Budapest, Váci út",
+    "plate": "MNT-401",
+    "product": "AdBlue",
+    "qty": 8.6,
+    "unit": "l",
+    "price": 189.0,
+    "total": 1625
+   },
+   {
+    "date": "2025-06-07",
+    "station": "Budapest, Váci út",
+    "plate": "MNT-405",
+    "product": "Benzin 95",
+    "qty": 33.41,
+    "unit": "l",
+    "price": 595.98,
+    "total": 19912
+   },
+   {
+    "date": "2025-06-07",
+    "station": "M2 Sződliget pihenő",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 59.03,
+    "unit": "l",
+    "price": 606.77,
+    "total": 35818
+   },
+   {
+    "date": "2025-06-13",
+    "station": "M0 Gyál pihenő",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 61.55,
+    "unit": "l",
+    "price": 627.56,
+    "total": 38626
+   },
+   {
+    "date": "2025-06-14",
+    "station": "Veresegyház, Szadai út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 57.54,
+    "unit": "l",
+    "price": 590.31,
+    "total": 33966
+   },
+   {
+    "date": "2025-06-16",
+    "station": "Dunakeszi, Fóti út",
+    "plate": "MNT-405",
+    "product": "Autógáz (LPG)",
+    "qty": 43.94,
+    "unit": "l",
+    "price": 331.2,
+    "total": 14553
+   },
+   {
+    "date": "2025-06-16",
+    "station": "Vác, Szent László út",
+    "plate": "MNT-404",
+    "product": "Gázolaj",
+    "qty": 45.46,
+    "unit": "l",
+    "price": 612.4,
+    "total": 27840
+   },
+   {
+    "date": "2025-06-20",
+    "station": "Dunakeszi, Fóti út",
+    "plate": "MNT-404",
+    "product": "Gázolaj",
+    "qty": 53.68,
+    "unit": "l",
+    "price": 627.88,
+    "total": 33705
+   },
+   {
+    "date": "2025-06-21",
+    "station": "Veresegyház, Szadai út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 66.79,
+    "unit": "l",
+    "price": 603.17,
+    "total": 40286
+   },
+   {
+    "date": "2025-06-22",
+    "station": "Budapest, Váci út",
+    "plate": "MNT-405",
+    "product": "Autógáz (LPG)",
+    "qty": 39.28,
+    "unit": "l",
+    "price": 326.15,
+    "total": 12811
+   },
+   {
+    "date": "2025-06-23",
+    "station": "Szentendre, Dózsa Gy. út",
+    "plate": "MNT-403",
+    "product": "Benzin 95",
+    "qty": 36.97,
+    "unit": "l",
+    "price": 604.06,
+    "total": 22332
+   },
+   {
+    "date": "2025-06-27",
+    "station": "M0 Gyál pihenő",
+    "plate": "MNT-403",
+    "product": "Benzin 95",
+    "qty": 30.21,
+    "unit": "l",
+    "price": 594.27,
+    "total": 17953
+   },
+   {
+    "date": "2025-06-28",
+    "station": "Szentendre, Dózsa Gy. út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 52.77,
+    "unit": "l",
+    "price": 596.5,
+    "total": 31477
+   },
+   {
+    "date": "2025-06-29",
+    "station": "Dunakeszi, Fóti út",
+    "plate": "MNT-405",
+    "product": "Autógáz (LPG)",
+    "qty": 37.2,
+    "unit": "l",
+    "price": 321.43,
+    "total": 11957
+   }
+  ],
+  "7": [
+   {
+    "date": "2025-07-03",
+    "station": "Veresegyház, Szadai út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 50.3,
+    "unit": "l",
+    "price": 601.61,
+    "total": 30261
+   },
+   {
+    "date": "2025-07-04",
+    "station": "Dunakeszi, Fóti út",
+    "plate": "MNT-403",
+    "product": "Benzin 95",
+    "qty": 41.1,
+    "unit": "l",
+    "price": 601.17,
+    "total": 24708
+   },
+   {
+    "date": "2025-07-05",
+    "station": "Budapest, Váci út",
+    "plate": "MNT-405",
+    "product": "Autógáz (LPG)",
+    "qty": 41.97,
+    "unit": "l",
+    "price": 321.38,
+    "total": 13488
+   },
+   {
+    "date": "2025-07-06",
+    "station": "M0 Gyál pihenő",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 61.06,
+    "unit": "l",
+    "price": 609.98,
+    "total": 37245
+   },
+   {
+    "date": "2025-07-06",
+    "station": "Szentendre, Dózsa Gy. út",
+    "plate": "MNT-403",
+    "product": "Benzin 95",
+    "qty": 32.51,
+    "unit": "l",
+    "price": 587.94,
+    "total": 19114
+   },
+   {
+    "date": "2025-07-07",
+    "station": "M0 Gyál pihenő",
+    "plate": "MNT-404",
+    "product": "Gázolaj",
+    "qty": 49.84,
+    "unit": "l",
+    "price": 592.57,
+    "total": 29534
+   },
+   {
+    "date": "2025-07-08",
+    "station": "Szentendre, Dózsa Gy. út",
+    "plate": "MNT-405",
+    "product": "Autógáz (LPG)",
+    "qty": 35.63,
+    "unit": "l",
+    "price": 338.42,
+    "total": 12058
+   },
+   {
+    "date": "2025-07-12",
+    "station": "M2 Sződliget pihenő",
+    "plate": "MNT-405",
+    "product": "Benzin 95",
+    "qty": 36.84,
+    "unit": "l",
+    "price": 594.22,
+    "total": 21891
+   },
+   {
+    "date": "2025-07-16",
+    "station": "Dunakeszi, Fóti út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 65.7,
+    "unit": "l",
+    "price": 623.35,
+    "total": 40954
+   },
+   {
+    "date": "2025-07-17",
+    "station": "Budapest, Váci út",
+    "plate": "MNT-401",
+    "product": "AdBlue",
+    "qty": 14.18,
+    "unit": "l",
+    "price": 189.0,
+    "total": 2680
+   },
+   {
+    "date": "2025-07-18",
+    "station": "M2 Sződliget pihenő",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 63.16,
+    "unit": "l",
+    "price": 597.09,
+    "total": 37712
+   },
+   {
+    "date": "2025-07-20",
+    "station": "Gödöllő, Dózsa György út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 65.57,
+    "unit": "l",
+    "price": 611.03,
+    "total": 40065
+   },
+   {
+    "date": "2025-07-20",
+    "station": "Gödöllő, Dózsa György út",
+    "plate": "MNT-404",
+    "product": "Gázolaj",
+    "qty": 57.79,
+    "unit": "l",
+    "price": 625.39,
+    "total": 36141
+   },
+   {
+    "date": "2025-07-21",
+    "station": "Vác, Szent László út",
+    "plate": "MNT-403",
+    "product": "Benzin 95",
+    "qty": 42.29,
+    "unit": "l",
+    "price": 606.03,
+    "total": 25629
+   },
+   {
+    "date": "2025-07-22",
+    "station": "Vác, Szent László út",
+    "plate": "MNT-405",
+    "product": "Autógáz (LPG)",
+    "qty": 39.21,
+    "unit": "l",
+    "price": 339.18,
+    "total": 13299
+   },
+   {
+    "date": "2025-07-23",
+    "station": "Gödöllő, Dózsa György út",
+    "plate": "MNT-404",
+    "product": "Gázolaj",
+    "qty": 60.23,
+    "unit": "l",
+    "price": 623.44,
+    "total": 37550
+   },
+   {
+    "date": "2025-07-26",
+    "station": "M2 Sződliget pihenő",
+    "plate": "MNT-404",
+    "product": "Gázolaj",
+    "qty": 55.19,
+    "unit": "l",
+    "price": 616.68,
+    "total": 34035
+   }
+  ],
+  "8": [
+   {
+    "date": "2025-08-01",
+    "station": "Dunakeszi, Fóti út",
+    "plate": "MNT-404",
+    "product": "Gázolaj",
+    "qty": 57.07,
+    "unit": "l",
+    "price": 598.83,
+    "total": 34175
+   },
+   {
+    "date": "2025-08-08",
+    "station": "Budapest, Váci út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 48.86,
+    "unit": "l",
+    "price": 601.82,
+    "total": 29405
+   },
+   {
+    "date": "2025-08-08",
+    "station": "Vác, Szent László út",
+    "plate": "MNT-404",
+    "product": "Gázolaj",
+    "qty": 56.78,
+    "unit": "l",
+    "price": 622.2,
+    "total": 35329
+   },
+   {
+    "date": "2025-08-09",
+    "station": "Budapest, Váci út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 57.29,
+    "unit": "l",
+    "price": 592.75,
+    "total": 33959
+   },
+   {
+    "date": "2025-08-11",
+    "station": "Veresegyház, Szadai út",
+    "plate": "MNT-404",
+    "product": "Gázolaj",
+    "qty": 62.59,
+    "unit": "l",
+    "price": 625.65,
+    "total": 39159
+   },
+   {
+    "date": "2025-08-12",
+    "station": "M2 Sződliget pihenő",
+    "plate": "MNT-403",
+    "product": "Benzin 95",
+    "qty": 38.01,
+    "unit": "l",
+    "price": 613.31,
+    "total": 23312
+   },
+   {
+    "date": "2025-08-13",
+    "station": "Budapest, Váci út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 60.06,
+    "unit": "l",
+    "price": 593.67,
+    "total": 35656
+   },
+   {
+    "date": "2025-08-13",
+    "station": "Veresegyház, Szadai út",
+    "plate": "MNT-405",
+    "product": "Autógáz (LPG)",
+    "qty": 40.44,
+    "unit": "l",
+    "price": 338.65,
+    "total": 13695
+   },
+   {
+    "date": "2025-08-14",
+    "station": "Szentendre, Dózsa Gy. út",
+    "plate": "MNT-405",
+    "product": "Benzin 95",
+    "qty": 26.83,
+    "unit": "l",
+    "price": 588.5,
+    "total": 15789
+   },
+   {
+    "date": "2025-08-19",
+    "station": "Szentendre, Dózsa Gy. út",
+    "plate": "MNT-405",
+    "product": "Autógáz (LPG)",
+    "qty": 46.55,
+    "unit": "l",
+    "price": 325.38,
+    "total": 15146
+   },
+   {
+    "date": "2025-08-23",
+    "station": "Veresegyház, Szadai út",
+    "plate": "MNT-404",
+    "product": "Gázolaj",
+    "qty": 48.59,
+    "unit": "l",
+    "price": 616.31,
+    "total": 29947
+   },
+   {
+    "date": "2025-08-24",
+    "station": "Budapest, Váci út",
+    "plate": "MNT-403",
+    "product": "Benzin 95",
+    "qty": 42.34,
+    "unit": "l",
+    "price": 596.54,
+    "total": 25258
+   },
+   {
+    "date": "2025-08-29",
+    "station": "Budapest, Váci út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 58.22,
+    "unit": "l",
+    "price": 606.78,
+    "total": 35327
+   },
+   {
+    "date": "2025-08-29",
+    "station": "Vác, Szent László út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 53.24,
+    "unit": "l",
+    "price": 594.55,
+    "total": 31654
+   },
+   {
+    "date": "2025-08-30",
+    "station": "M2 Sződliget pihenő",
+    "plate": "MNT-401",
+    "product": "AdBlue",
+    "qty": 11.81,
+    "unit": "l",
+    "price": 189.0,
+    "total": 2232
+   },
+   {
+    "date": "2025-08-31",
+    "station": "Gödöllő, Dózsa György út",
+    "plate": "MNT-403",
+    "product": "Benzin 95",
+    "qty": 31.36,
+    "unit": "l",
+    "price": 587.15,
+    "total": 18413
+   },
+   {
+    "date": "2025-08-31",
+    "station": "Veresegyház, Szadai út",
+    "plate": "MNT-405",
+    "product": "Autógáz (LPG)",
+    "qty": 32.05,
+    "unit": "l",
+    "price": 334.07,
+    "total": 10707
+   }
+  ],
+  "9": [
+   {
+    "date": "2025-09-02",
+    "station": "Vác, Szent László út",
+    "plate": "MNT-405",
+    "product": "Téli ablakmosó folyadék 4l",
+    "qty": 2.0,
+    "unit": "db",
+    "price": 2390.0,
+    "total": 4780
+   },
+   {
+    "date": "2025-09-06",
+    "station": "Budapest, Váci út",
+    "plate": "MNT-404",
+    "product": "Gázolaj",
+    "qty": 59.03,
+    "unit": "l",
+    "price": 616.43,
+    "total": 36388
+   },
+   {
+    "date": "2025-09-06",
+    "station": "Gödöllő, Dózsa György út",
+    "plate": "MNT-401",
+    "product": "Bolti tétel (kávé, snack)",
+    "qty": 2.0,
+    "unit": "db",
+    "price": 1290.0,
+    "total": 2580
+   },
+   {
+    "date": "2025-09-09",
+    "station": "Szentendre, Dózsa Gy. út",
+    "plate": "MNT-401",
+    "product": "AdBlue",
+    "qty": 8.68,
+    "unit": "l",
+    "price": 189.0,
+    "total": 1641
+   },
+   {
+    "date": "2025-09-14",
+    "station": "Veresegyház, Szadai út",
+    "plate": "MNT-404",
+    "product": "Gázolaj",
+    "qty": 61.53,
+    "unit": "l",
+    "price": 594.4,
+    "total": 36573
+   },
+   {
+    "date": "2025-09-15",
+    "station": "Gödöllő, Dózsa György út",
+    "plate": "MNT-403",
+    "product": "Benzin 95",
+    "qty": 40.5,
+    "unit": "l",
+    "price": 599.21,
+    "total": 24268
+   },
+   {
+    "date": "2025-09-16",
+    "station": "Veresegyház, Szadai út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 56.88,
+    "unit": "l",
+    "price": 604.41,
+    "total": 34379
+   },
+   {
+    "date": "2025-09-18",
+    "station": "Veresegyház, Szadai út",
+    "plate": "MNT-405",
+    "product": "Autógáz (LPG)",
+    "qty": 47.41,
+    "unit": "l",
+    "price": 321.24,
+    "total": 15230
+   },
+   {
+    "date": "2025-09-19",
+    "station": "M2 Sződliget pihenő",
+    "plate": "MNT-404",
+    "product": "Gázolaj",
+    "qty": 50.1,
+    "unit": "l",
+    "price": 625.54,
+    "total": 31340
+   },
+   {
+    "date": "2025-09-20",
+    "station": "M2 Sződliget pihenő",
+    "plate": "MNT-403",
+    "product": "Benzin 95",
+    "qty": 32.76,
+    "unit": "l",
+    "price": 580.13,
+    "total": 19005
+   },
+   {
+    "date": "2025-09-21",
+    "station": "Veresegyház, Szadai út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 60.08,
+    "unit": "l",
+    "price": 620.77,
+    "total": 37296
+   },
+   {
+    "date": "2025-09-21",
+    "station": "Vác, Szent László út",
+    "plate": "MNT-405",
+    "product": "Benzin 95",
+    "qty": 35.72,
+    "unit": "l",
+    "price": 611.67,
+    "total": 21849
+   },
+   {
+    "date": "2025-09-24",
+    "station": "Szentendre, Dózsa Gy. út",
+    "plate": "MNT-405",
+    "product": "Autógáz (LPG)",
+    "qty": 35.72,
+    "unit": "l",
+    "price": 333.66,
+    "total": 11918
+   },
+   {
+    "date": "2025-09-25",
+    "station": "M0 Gyál pihenő",
+    "plate": "MNT-403",
+    "product": "Autómosó – prémium program",
+    "qty": 1.0,
+    "unit": "db",
+    "price": 4990.0,
+    "total": 4990
+   },
+   {
+    "date": "2025-09-25",
+    "station": "Veresegyház, Szadai út",
+    "plate": "MNT-403",
+    "product": "Benzin 95",
+    "qty": 43.05,
+    "unit": "l",
+    "price": 606.4,
+    "total": 26106
+   },
+   {
+    "date": "2025-09-26",
+    "station": "Szentendre, Dózsa Gy. út",
+    "plate": "MNT-404",
+    "product": "Gázolaj",
+    "qty": 63.68,
+    "unit": "l",
+    "price": 590.58,
+    "total": 37608
+   },
+   {
+    "date": "2025-09-27",
+    "station": "Budapest, Váci út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 54.69,
+    "unit": "l",
+    "price": 609.37,
+    "total": 33326
+   },
+   {
+    "date": "2025-09-28",
+    "station": "Dunakeszi, Fóti út",
+    "plate": "MNT-405",
+    "product": "Autógáz (LPG)",
+    "qty": 41.23,
+    "unit": "l",
+    "price": 334.44,
+    "total": 13789
+   },
+   {
+    "date": "2025-09-29",
+    "station": "Gödöllő, Dózsa György út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 51.79,
+    "unit": "l",
+    "price": 590.33,
+    "total": 30573
+   },
+   {
+    "date": "2025-09-30",
+    "station": "Szentendre, Dózsa Gy. út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 50.75,
+    "unit": "l",
+    "price": 626.21,
+    "total": 31780
+   }
+  ],
+  "10": [
+   {
+    "date": "2025-10-01",
+    "station": "Veresegyház, Szadai út",
+    "plate": "MNT-403",
+    "product": "Benzin 95",
+    "qty": 30.83,
+    "unit": "l",
+    "price": 614.14,
+    "total": 18934
+   },
+   {
+    "date": "2025-10-02",
+    "station": "M0 Gyál pihenő",
+    "plate": "MNT-405",
+    "product": "Autógáz (LPG)",
+    "qty": 33.82,
+    "unit": "l",
+    "price": 318.79,
+    "total": 10781
+   },
+   {
+    "date": "2025-10-03",
+    "station": "M0 Gyál pihenő",
+    "plate": "MNT-404",
+    "product": "Gázolaj",
+    "qty": 47.72,
+    "unit": "l",
+    "price": 619.09,
+    "total": 29543
+   },
+   {
+    "date": "2025-10-04",
+    "station": "Budapest, Váci út",
+    "plate": "MNT-405",
+    "product": "Benzin 95",
+    "qty": 30.63,
+    "unit": "l",
+    "price": 590.03,
+    "total": 18073
+   },
+   {
+    "date": "2025-10-05",
+    "station": "Dunakeszi, Fóti út",
+    "plate": "MNT-403",
+    "product": "Benzin 95",
+    "qty": 44.32,
+    "unit": "l",
+    "price": 580.36,
+    "total": 25722
+   },
+   {
+    "date": "2025-10-05",
+    "station": "M0 Gyál pihenő",
+    "plate": "MNT-403",
+    "product": "Benzin 95",
+    "qty": 42.11,
+    "unit": "l",
+    "price": 601.62,
+    "total": 25334
+   },
+   {
+    "date": "2025-10-07",
+    "station": "Gödöllő, Dózsa György út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 70.92,
+    "unit": "l",
+    "price": 618.35,
+    "total": 43853
+   },
+   {
+    "date": "2025-10-07",
+    "station": "M0 Gyál pihenő",
+    "plate": "MNT-401",
+    "product": "AdBlue",
+    "qty": 8.42,
+    "unit": "l",
+    "price": 189.0,
+    "total": 1591
+   },
+   {
+    "date": "2025-10-14",
+    "station": "Veresegyház, Szadai út",
+    "plate": "MNT-404",
+    "product": "Gázolaj",
+    "qty": 64.3,
+    "unit": "l",
+    "price": 618.71,
+    "total": 39783
+   },
+   {
+    "date": "2025-10-15",
+    "station": "Gödöllő, Dózsa György út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 53.62,
+    "unit": "l",
+    "price": 599.31,
+    "total": 32135
+   },
+   {
+    "date": "2025-10-17",
+    "station": "Szentendre, Dózsa Gy. út",
+    "plate": "MNT-404",
+    "product": "Gázolaj",
+    "qty": 51.08,
+    "unit": "l",
+    "price": 602.3,
+    "total": 30765
+   },
+   {
+    "date": "2025-10-18",
+    "station": "Dunakeszi, Fóti út",
+    "plate": "MNT-404",
+    "product": "Gázolaj",
+    "qty": 64.19,
+    "unit": "l",
+    "price": 594.32,
+    "total": 38149
+   },
+   {
+    "date": "2025-10-24",
+    "station": "Dunakeszi, Fóti út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 70.27,
+    "unit": "l",
+    "price": 625.79,
+    "total": 43974
+   },
+   {
+    "date": "2025-10-24",
+    "station": "Szentendre, Dózsa Gy. út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 53.82,
+    "unit": "l",
+    "price": 627.51,
+    "total": 33773
+   },
+   {
+    "date": "2025-10-25",
+    "station": "Veresegyház, Szadai út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 71.16,
+    "unit": "l",
+    "price": 600.89,
+    "total": 42759
+   },
+   {
+    "date": "2025-10-26",
+    "station": "Vác, Szent László út",
+    "plate": "MNT-405",
+    "product": "Autógáz (LPG)",
+    "qty": 36.59,
+    "unit": "l",
+    "price": 338.13,
+    "total": 12372
+   },
+   {
+    "date": "2025-10-30",
+    "station": "Budapest, Váci út",
+    "plate": "MNT-405",
+    "product": "Autógáz (LPG)",
+    "qty": 47.75,
+    "unit": "l",
+    "price": 328.5,
+    "total": 15686
+   }
+  ],
+  "11": [
+   {
+    "date": "2025-11-02",
+    "station": "Vác, Szent László út",
+    "plate": "MNT-404",
+    "product": "Gázolaj",
+    "qty": 52.4,
+    "unit": "l",
+    "price": 626.37,
+    "total": 32822
+   },
+   {
+    "date": "2025-11-08",
+    "station": "Veresegyház, Szadai út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 62.8,
+    "unit": "l",
+    "price": 600.64,
+    "total": 37720
+   },
+   {
+    "date": "2025-11-09",
+    "station": "Budapest, Váci út",
+    "plate": "MNT-404",
+    "product": "Gázolaj",
+    "qty": 46.04,
+    "unit": "l",
+    "price": 595.81,
+    "total": 27431
+   },
+   {
+    "date": "2025-11-10",
+    "station": "M0 Gyál pihenő",
+    "plate": "MNT-404",
+    "product": "Gázolaj",
+    "qty": 63.68,
+    "unit": "l",
+    "price": 613.25,
+    "total": 39052
+   },
+   {
+    "date": "2025-11-11",
+    "station": "Dunakeszi, Fóti út",
+    "plate": "MNT-403",
+    "product": "Autómosó – prémium program",
+    "qty": 1.0,
+    "unit": "db",
+    "price": 4990.0,
+    "total": 4990
+   },
+   {
+    "date": "2025-11-12",
+    "station": "Veresegyház, Szadai út",
+    "plate": "MNT-405",
+    "product": "Benzin 95",
+    "qty": 27.0,
+    "unit": "l",
+    "price": 612.46,
+    "total": 16536
+   },
+   {
+    "date": "2025-11-14",
+    "station": "Budapest, Váci út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 53.61,
+    "unit": "l",
+    "price": 596.41,
+    "total": 31974
+   },
+   {
+    "date": "2025-11-15",
+    "station": "M2 Sződliget pihenő",
+    "plate": "MNT-405",
+    "product": "Autógáz (LPG)",
+    "qty": 34.4,
+    "unit": "l",
+    "price": 326.93,
+    "total": 11246
+   },
+   {
+    "date": "2025-11-17",
+    "station": "Szentendre, Dózsa Gy. út",
+    "plate": "MNT-403",
+    "product": "Benzin 95",
+    "qty": 40.69,
+    "unit": "l",
+    "price": 608.4,
+    "total": 24756
+   },
+   {
+    "date": "2025-11-18",
+    "station": "M0 Gyál pihenő",
+    "plate": "MNT-405",
+    "product": "Autógáz (LPG)",
+    "qty": 41.16,
+    "unit": "l",
+    "price": 323.63,
+    "total": 13321
+   },
+   {
+    "date": "2025-11-22",
+    "station": "Dunakeszi, Fóti út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 65.67,
+    "unit": "l",
+    "price": 603.33,
+    "total": 39621
+   },
+   {
+    "date": "2025-11-22",
+    "station": "M0 Gyál pihenő",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 49.95,
+    "unit": "l",
+    "price": 623.8,
+    "total": 31159
+   },
+   {
+    "date": "2025-11-24",
+    "station": "Szentendre, Dózsa Gy. út",
+    "plate": "MNT-404",
+    "product": "Gázolaj",
+    "qty": 63.54,
+    "unit": "l",
+    "price": 613.42,
+    "total": 38977
+   },
+   {
+    "date": "2025-11-26",
+    "station": "Gödöllő, Dózsa György út",
+    "plate": "MNT-403",
+    "product": "Benzin 95",
+    "qty": 43.19,
+    "unit": "l",
+    "price": 584.6,
+    "total": 25249
+   },
+   {
+    "date": "2025-11-26",
+    "station": "Gödöllő, Dózsa György út",
+    "plate": "MNT-405",
+    "product": "Autógáz (LPG)",
+    "qty": 39.89,
+    "unit": "l",
+    "price": 327.55,
+    "total": 13066
+   },
+   {
+    "date": "2025-11-28",
+    "station": "Dunakeszi, Fóti út",
+    "plate": "MNT-403",
+    "product": "Benzin 95",
+    "qty": 42.65,
+    "unit": "l",
+    "price": 582.48,
+    "total": 24843
+   },
+   {
+    "date": "2025-11-30",
+    "station": "Budapest, Váci út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 66.87,
+    "unit": "l",
+    "price": 599.0,
+    "total": 40055
+   },
+   {
+    "date": "2025-11-30",
+    "station": "Gödöllő, Dózsa György út",
+    "plate": "MNT-401",
+    "product": "AdBlue",
+    "qty": 9.06,
+    "unit": "l",
+    "price": 189.0,
+    "total": 1712
+   }
+  ],
+  "12": [
+   {
+    "date": "2025-12-01",
+    "station": "Budapest, Váci út",
+    "plate": "MNT-405",
+    "product": "Autógáz (LPG)",
+    "qty": 35.8,
+    "unit": "l",
+    "price": 338.72,
+    "total": 12126
+   },
+   {
+    "date": "2025-12-02",
+    "station": "Dunakeszi, Fóti út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 63.24,
+    "unit": "l",
+    "price": 614.33,
+    "total": 38850
+   },
+   {
+    "date": "2025-12-02",
+    "station": "Vác, Szent László út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 55.79,
+    "unit": "l",
+    "price": 627.38,
+    "total": 35002
+   },
+   {
+    "date": "2025-12-03",
+    "station": "M0 Gyál pihenő",
+    "plate": "MNT-405",
+    "product": "Autógáz (LPG)",
+    "qty": 38.37,
+    "unit": "l",
+    "price": 340.03,
+    "total": 13047
+   },
+   {
+    "date": "2025-12-05",
+    "station": "Dunakeszi, Fóti út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 62.6,
+    "unit": "l",
+    "price": 608.99,
+    "total": 38123
+   },
+   {
+    "date": "2025-12-05",
+    "station": "M2 Sződliget pihenő",
+    "plate": "MNT-403",
+    "product": "Benzin 95",
+    "qty": 30.1,
+    "unit": "l",
+    "price": 597.27,
+    "total": 17978
+   },
+   {
+    "date": "2025-12-06",
+    "station": "Veresegyház, Szadai út",
+    "plate": "MNT-404",
+    "product": "Gázolaj",
+    "qty": 62.74,
+    "unit": "l",
+    "price": 611.57,
+    "total": 38370
+   },
+   {
+    "date": "2025-12-08",
+    "station": "Budapest, Váci út",
+    "plate": "MNT-404",
+    "product": "Gázolaj",
+    "qty": 52.8,
+    "unit": "l",
+    "price": 593.94,
+    "total": 31360
+   },
+   {
+    "date": "2025-12-08",
+    "station": "Gödöllő, Dózsa György út",
+    "plate": "MNT-403",
+    "product": "Benzin 95",
+    "qty": 32.24,
+    "unit": "l",
+    "price": 614.54,
+    "total": 19813
+   },
+   {
+    "date": "2025-12-13",
+    "station": "M0 Gyál pihenő",
+    "plate": "MNT-404",
+    "product": "Gázolaj",
+    "qty": 57.51,
+    "unit": "l",
+    "price": 622.72,
+    "total": 35813
+   },
+   {
+    "date": "2025-12-13",
+    "station": "M2 Sződliget pihenő",
+    "plate": "MNT-401",
+    "product": "AdBlue",
+    "qty": 11.63,
+    "unit": "l",
+    "price": 189.0,
+    "total": 2198
+   },
+   {
+    "date": "2025-12-15",
+    "station": "Gödöllő, Dózsa György út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 53.08,
+    "unit": "l",
+    "price": 620.75,
+    "total": 32949
+   },
+   {
+    "date": "2025-12-15",
+    "station": "Veresegyház, Szadai út",
+    "plate": "MNT-405",
+    "product": "Autógáz (LPG)",
+    "qty": 37.41,
+    "unit": "l",
+    "price": 337.34,
+    "total": 12620
+   },
+   {
+    "date": "2025-12-18",
+    "station": "Dunakeszi, Fóti út",
+    "plate": "MNT-405",
+    "product": "Téli ablakmosó folyadék 4l",
+    "qty": 1.0,
+    "unit": "db",
+    "price": 2390.0,
+    "total": 2390
+   },
+   {
+    "date": "2025-12-22",
+    "station": "Veresegyház, Szadai út",
+    "plate": "MNT-401",
+    "product": "Gázolaj",
+    "qty": 64.53,
+    "unit": "l",
+    "price": 625.71,
+    "total": 40377
+   },
+   {
+    "date": "2025-12-23",
+    "station": "Szentendre, Dózsa Gy. út",
+    "plate": "MNT-404",
+    "product": "Gázolaj",
+    "qty": 49.23,
+    "unit": "l",
+    "price": 616.21,
+    "total": 30336
+   },
+   {
+    "date": "2025-12-25",
+    "station": "Budapest, Váci út",
+    "plate": "MNT-403",
+    "product": "Benzin 95",
+    "qty": 30.1,
+    "unit": "l",
+    "price": 598.17,
+    "total": 18005
+   },
+   {
+    "date": "2025-12-30",
+    "station": "Szentendre, Dózsa Gy. út",
+    "plate": "MNT-405",
+    "product": "Benzin 95",
+    "qty": 31.63,
+    "unit": "l",
+    "price": 608.83,
+    "total": 19257
+   }
+  ]
+ },
+ "hr": {
+  "emps": [
+   [
+    "E04001",
+    "férfi",
+    1975,
+    "ügyvezető",
+    "2008-03-01",
+    "",
+    "határozatlan",
+    40,
+    1050000,
+    8,
+    "nem"
+   ],
+   [
+    "E04002",
+    "nő",
+    1982,
+    "gyártásvezető",
+    "2012-06-15",
+    "",
+    "határozatlan",
+    40,
+    720000,
+    16,
+    "igen"
+   ],
+   [
+    "E04003",
+    "férfi",
+    1979,
+    "nyomdagép-mester",
+    "2010-09-01",
+    "",
+    "határozatlan",
+    40,
+    545000,
+    24,
+    "igen"
+   ],
+   [
+    "E04004",
+    "férfi",
+    1988,
+    "nyomdagép-mester",
+    "2015-02-10",
+    "",
+    "határozatlan",
+    40,
+    528000,
+    24,
+    "igen"
+   ],
+   [
+    "E04005",
+    "férfi",
+    1991,
+    "ofszetnyomó",
+    "2018-04-03",
+    "",
+    "határozatlan",
+    40,
+    462000,
+    16,
+    "igen"
+   ],
+   [
+    "E04006",
+    "férfi",
+    1996,
+    "ofszetnyomó",
+    "2021-08-23",
+    "",
+    "határozatlan",
+    40,
+    448000,
+    8,
+    "igen"
+   ],
+   [
+    "E04007",
+    "nő",
+    1987,
+    "digitális nyomdász",
+    "2016-11-07",
+    "",
+    "határozatlan",
+    40,
+    455000,
+    16,
+    "igen"
+   ],
+   [
+    "E04008",
+    "nő",
+    1993,
+    "digitális nyomdász",
+    "2022-03-14",
+    "",
+    "határozott",
+    40,
+    418000,
+    4,
+    "igen"
+   ],
+   [
+    "E04009",
+    "férfi",
+    1984,
+    "kötészeti gépkezelő",
+    "2013-05-20",
+    "",
+    "határozatlan",
+    40,
+    402000,
+    8,
+    "igen"
+   ],
+   [
+    "E04010",
+    "nő",
+    1990,
+    "kötészeti dolgozó",
+    "2019-10-01",
+    "",
+    "határozatlan",
+    40,
+    356000,
+    0,
+    "igen"
+   ],
+   [
+    "E04011",
+    "nő",
+    1972,
+    "kötészeti dolgozó",
+    "2005-01-17",
+    "",
+    "határozatlan",
+    40,
+    349000,
+    4,
+    "igen"
+   ],
+   [
+    "E04012",
+    "férfi",
+    2002,
+    "segédmunkás",
+    "2025-03-03",
+    "",
+    "határozott",
+    40,
+    289500,
+    0,
+    "nem"
+   ],
+   [
+    "E04013",
+    "nő",
+    1995,
+    "grafikus (prepress)",
+    "2020-06-01",
+    "",
+    "határozatlan",
+    40,
+    512000,
+    40,
+    "nem"
+   ],
+   [
+    "E04014",
+    "nő",
+    1989,
+    "árajánlat-készítő",
+    "2017-09-11",
+    "",
+    "határozatlan",
+    30,
+    318000,
+    8,
+    "nem"
+   ],
+   [
+    "E04015",
+    "nő",
+    1968,
+    "könyvelő",
+    "2009-02-02",
+    "",
+    "határozatlan",
+    20,
+    236000,
+    4,
+    "nem"
+   ],
+   [
+    "E04016",
+    "férfi",
+    1998,
+    "raktáros",
+    "2023-04-17",
+    "",
+    "határozatlan",
+    40,
+    335000,
+    0,
+    "nem"
+   ],
+   [
+    "E04017",
+    "férfi",
+    1985,
+    "gépkocsivezető",
+    "2025-06-09",
+    "",
+    "határozatlan",
+    40,
+    392000,
+    4,
+    "nem"
+   ],
+   [
+    "E04018",
+    "nő",
+    2000,
+    "ügyfélszolgálati munkatárs",
+    "2024-02-12",
+    "",
+    "határozatlan",
+    30,
+    228000,
+    16,
+    "nem"
+   ],
+   [
+    "E04019",
+    "férfi",
+    1977,
+    "karbantartó",
+    "2011-07-04",
+    "",
+    "határozatlan",
+    40,
+    498000,
+    24,
+    "igen"
+   ],
+   [
+    "E04020",
+    "nő",
+    1999,
+    "kötészeti dolgozó",
+    "2025-09-15",
+    "",
+    "határozott",
+    20,
+    152000,
+    0,
+    "igen"
+   ],
+   [
+    "E04021",
+    "férfi",
+    1994,
+    "ofszetnyomó",
+    "2019-05-06",
+    "2025-04-30",
+    "határozatlan",
+    40,
+    455000,
+    8,
+    "igen"
+   ],
+   [
+    "E04022",
+    "nő",
+    2001,
+    "kötészeti dolgozó",
+    "2024-09-02",
+    "2025-08-15",
+    "határozott",
+    40,
+    275000,
+    0,
+    "igen"
+   ],
+   [
+    "E04023",
+    "férfi",
+    1990,
+    "gépkocsivezető",
+    "2018-01-08",
+    "2025-05-31",
+    "határozatlan",
+    40,
+    385000,
+    0,
+    "nem"
+   ]
+  ],
+  "hours": [
+   3012,
+   2874,
+   3105,
+   2968,
+   3051,
+   3020,
+   2688,
+   2702,
+   3166,
+   3240,
+   3118,
+   2795
+  ]
+ },
+ "balesetek": [
+  [
+   "2025-02-19",
+   "ofszetnyomó",
+   "Ujjsérülés a nyomóhenger tisztítása közben",
+   9,
+   "nem"
+  ],
+  [
+   "2025-05-07",
+   "kötészeti dolgozó",
+   "Csak elsősegély: papírél okozta kisebb vágás, munkaképtelenség nem volt (esemény, nem munkabaleset)",
+   0,
+   "nem"
+  ],
+  [
+   "2025-10-14",
+   "raktáros",
+   "Bokarándulás raklapmozgatás közben",
+   1,
+   "nem"
+  ]
+ ],
+ "hulladek": [
+  [
+   "ZKM-2025-040001",
+   "2025-01-09",
+   "15 01 01",
+   "Papír és karton csomagolási hulladék",
+   "nem",
+   2.846,
+   "t",
+   "ZöldKör Minta Hulladékkezelő Kft.",
+   "R3",
+   "anyagában hasznosítás (szerves)"
+  ],
+  [
+   "ZKM-2025-040002",
+   "2025-01-21",
+   "20 03 01",
+   "Egyéb települési hulladék (vegyes)",
+   "nem",
+   412,
+   "kg",
+   "ZöldKör Minta Hulladékkezelő Kft.",
+   "D1",
+   "lerakás"
+  ],
+  [
+   "ZKM-2025-040003",
+   "2025-02-04",
+   "08 03 12*",
+   "Veszélyes anyagokat tartalmazó festékhulladék (nyomdafesték)",
+   "igen",
+   186,
+   "kg",
+   "ZöldKör Minta Hulladékkezelő Kft.",
+   "R1",
+   "energetikai hasznosítás"
+  ],
+  [
+   "ZKM-2025-040004",
+   "2025-02-18",
+   "15 02 02*",
+   "Veszélyes anyaggal szennyezett abszorbensek, törlőkendők",
+   "igen",
+   143,
+   "kg",
+   "ZöldKör Minta Hulladékkezelő Kft.",
+   "R1",
+   "energetikai hasznosítás"
+  ],
+  [
+   "ZKM-2025-040005",
+   "2025-03-06",
+   "15 01 01",
+   "Papír és karton csomagolási hulladék",
+   "nem",
+   3.118,
+   "t",
+   "ZöldKör Minta Hulladékkezelő Kft.",
+   "R3",
+   "anyagában hasznosítás (szerves)"
+  ],
+  [
+   "ZKM-2025-040006",
+   "2025-03-20",
+   "20 03 01",
+   "Egyéb települési hulladék (vegyes)",
+   "nem",
+   398,
+   "kg",
+   "ZöldKör Minta Hulladékkezelő Kft.",
+   "D1",
+   "lerakás"
+  ],
+  [
+   "ZKM-2025-040007",
+   "2025-04-11",
+   "08 03 17*",
+   "Veszélyes anyagokat tartalmazó nyomtatótoner-hulladék",
+   "igen",
+   37,
+   "kg",
+   "ZöldKör Minta Hulladékkezelő Kft.",
+   "D10",
+   "égetés"
+  ],
+  [
+   "ZKM-2025-040008",
+   "2025-04-24",
+   "08 03 18",
+   "Nyomtatótoner-hulladék, amely különbözik a 08 03 17-től",
+   "nem",
+   52,
+   "kg",
+   "ZöldKör Minta Hulladékkezelő Kft.",
+   "R3",
+   "anyagában hasznosítás (szerves)"
+  ],
+  [
+   "ZKM-2025-040009",
+   "2025-05-08",
+   "15 01 02",
+   "Műanyag csomagolási hulladék",
+   "nem",
+   264,
+   "kg",
+   "ZöldKör Minta Hulladékkezelő Kft.",
+   "R3",
+   "anyagában hasznosítás (szerves)"
+  ],
+  [
+   "ZKM-2025-040010",
+   "2025-05-22",
+   "20 03 01",
+   "Egyéb települési hulladék (vegyes)",
+   "nem",
+   377,
+   "kg",
+   "ZöldKör Minta Hulladékkezelő Kft.",
+   "D1",
+   "lerakás"
+  ],
+  [
+   "ZKM-2025-040011",
+   "2025-06-12",
+   "15 01 01",
+   "Papír és karton csomagolási hulladék",
+   "nem",
+   2.574,
+   "t",
+   "ZöldKör Minta Hulladékkezelő Kft.",
+   "R3",
+   "anyagában hasznosítás (szerves)"
+  ],
+  [
+   "ZKM-2025-040012",
+   "2025-06-26",
+   "09 01 04*",
+   "Fixálóoldatok (nyomóformakészítés)",
+   "igen",
+   96,
+   "kg",
+   "ZöldKör Minta Hulladékkezelő Kft.",
+   "R4",
+   "anyagában hasznosítás (fém)"
+  ],
+  [
+   "ZKM-2025-040013",
+   "2025-07-15",
+   "17 04 05",
+   "Vas és acél (leselejtezett hajtogatógép)",
+   "nem",
+   1.42,
+   "t",
+   "ZöldKör Minta Hulladékkezelő Kft.",
+   "R4",
+   "anyagában hasznosítás (fém)"
+  ],
+  [
+   "ZKM-2025-040014",
+   "2025-07-29",
+   "20 03 01",
+   "Egyéb települési hulladék (vegyes)",
+   "nem",
+   365,
+   "kg",
+   "ZöldKör Minta Hulladékkezelő Kft.",
+   "D1",
+   "lerakás"
+  ],
+  [
+   "ZKM-2025-040015",
+   "2025-08-19",
+   "15 01 10*",
+   "Veszélyes anyagok maradékait tartalmazó csomagolási hulladék",
+   "igen",
+   121,
+   "kg",
+   "ZöldKör Minta Hulladékkezelő Kft.",
+   "D10",
+   "égetés"
+  ],
+  [
+   "ZKM-2025-040016",
+   "2025-09-03",
+   "15 01 01",
+   "Papír és karton csomagolási hulladék",
+   "nem",
+   2.902,
+   "t",
+   "ZöldKör Minta Hulladékkezelő Kft.",
+   "R3",
+   "anyagában hasznosítás (szerves)"
+  ],
+  [
+   "ZKM-2025-040017",
+   "2025-09-23",
+   "20 03 01",
+   "Egyéb települési hulladék (vegyes)",
+   "nem",
+   402,
+   "kg",
+   "ZöldKör Minta Hulladékkezelő Kft.",
+   "D1",
+   "lerakás"
+  ],
+  [
+   "ZKM-2025-040018",
+   "2025-10-08",
+   "08 03 12*",
+   "Veszélyes anyagokat tartalmazó festékhulladék (nyomdafesték)",
+   "igen",
+   204,
+   "kg",
+   "ZöldKör Minta Hulladékkezelő Kft.",
+   "R1",
+   "energetikai hasznosítás"
+  ],
+  [
+   "ZKM-2025-040019",
+   "2025-10-21",
+   "20 01 21*",
+   "Fénycsövek és egyéb higanytartalmú hulladékok",
+   "igen",
+   18,
+   "kg",
+   "ZöldKör Minta Hulladékkezelő Kft.",
+   "R4",
+   "anyagában hasznosítás (fém)"
+  ],
+  [
+   "ZKM-2025-040020",
+   "2025-11-05",
+   "15 01 01",
+   "Papír és karton csomagolási hulladék",
+   "nem",
+   3.377,
+   "t",
+   "ZöldKör Minta Hulladékkezelő Kft.",
+   "R3",
+   "anyagában hasznosítás (szerves)"
+  ],
+  [
+   "ZKM-2025-040021",
+   "2025-11-25",
+   "20 03 01",
+   "Egyéb települési hulladék (vegyes)",
+   "nem",
+   421,
+   "kg",
+   "ZöldKör Minta Hulladékkezelő Kft.",
+   "D1",
+   "lerakás"
+  ],
+  [
+   "ZKM-2025-040022",
+   "2025-12-10",
+   "15 02 02*",
+   "Veszélyes anyaggal szennyezett abszorbensek, törlőkendők",
+   "igen",
+   158,
+   "kg",
+   "ZöldKör Minta Hulladékkezelő Kft.",
+   "R1",
+   "energetikai hasznosítás"
+  ],
+  [
+   "ZKM-2025-040023",
+   "2025-12-17",
+   "15 01 02",
+   "Műanyag csomagolási hulladék",
+   "nem",
+   241,
+   "kg",
+   "ZöldKör Minta Hulladékkezelő Kft.",
+   "R3",
+   "anyagában hasznosítás (szerves)"
+  ]
+ ],
+ "napelem": [
+  [
+   "január",
+   702,
+   96,
+   606
+  ],
+  [
+   "február",
+   1010,
+   143,
+   867
+  ],
+  [
+   "március",
+   1655,
+   262,
+   1393
+  ],
+  [
+   "április",
+   2190,
+   371,
+   1819
+  ],
+  [
+   "május",
+   2480,
+   452,
+   2028
+  ],
+  [
+   "június",
+   2615,
+   488,
+   2127
+  ],
+  [
+   "július",
+   2590,
+   512,
+   2078
+  ],
+  [
+   "augusztus",
+   2340,
+   431,
+   1909
+  ],
+  [
+   "szeptember",
+   1810,
+   298,
+   1512
+  ],
+  [
+   "október",
+   1205,
+   167,
+   1038
+  ],
+  [
+   "november",
+   690,
+   88,
+   602
+  ],
+  [
+   "december",
+   455,
+   51,
+   404
+  ]
+ ],
+ "ceg": {
+  "cegnev": "PapírPont Nyomda Kft.",
+  "szekhely": "2600 Vác, Nyomdász utca 3.",
+  "adoszam": "99412088-2-13 (fiktív)",
+  "jogi_forma": "Korlátolt felelősségű társaság",
+  "alapitas_datuma": "2004-05-12",
+  "fo_tevekenyseg_teaor08": "1812 – Egyéb nyomás",
+  "orszag": "Magyarország",
+  "targyev": 2025,
+  "netto_arbevetel_mft": 368.4,
+  "merlegfoosszeg_mft": 297.1,
+  "telephelyek": [
+   {
+    "cim": "2600 Vác, Nyomdász utca 3.",
+    "tipus": "székhely és telephely",
+    "osszterulet_m2": 3400,
+    "burkolt_beepitett_terulet_m2": 2650
+   }
+  ],
+  "megjegyzes": "Fiktív cég, kizárólag az MKIK AI hackaton céljára. (STRESSZTESZT-FIXTURE, nem a valódi rejtett cég!)"
+ }
+}

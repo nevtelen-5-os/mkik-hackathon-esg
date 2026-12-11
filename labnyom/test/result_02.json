@@ -1,0 +1,5044 @@
+{
+ "cegId": "02",
+ "cegnev": "Precízfém Kft.",
+ "targyev": 2025,
+ "ertekek": {
+  "E01": 432.149,
+  "E02": 47.644,
+  "E03": 222.71,
+  "E04": 0,
+  "E05": 29.293,
+  "E06": 21.929634999999998,
+  "E07": 12.217600000000001,
+  "E08": 765.943235,
+  "E09": 47.644,
+  "E10": 718.299235,
+  "E11": 6.220304302315563,
+  "G01": 61.15234150000001,
+  "G02": 99.39427,
+  "G03": 160.5466115,
+  "G04": 0.20454403299783414,
+  "T01": 6200,
+  "T02": 4300,
+  "T03": false,
+  "V01": 1401,
+  "H01": 65.324,
+  "H02": 5.357,
+  "H03": 59.966999999999985,
+  "H04": 54.688999999999986,
+  "H05": 0.772,
+  "H06": 9.863000000000001,
+  "H07": 83.7196130059396,
+  "M01": 42,
+  "M02": 33,
+  "M03": 9,
+  "M04": 21.428571428571427,
+  "M05": 35,
+  "M06": 7,
+  "M07": 42,
+  "M08": 0,
+  "M09": 4,
+  "M10": 9.63855421686747,
+  "S01": 2,
+  "S02": 0,
+  "S03": 77831,
+  "S04": 25.696701828320336,
+  "J01": true,
+  "J02": 20.060506765835317,
+  "J03": 92.85714285714286,
+  "J04": 14.909090909090908,
+  "J05": 17.77777777777778,
+  "J06": 15.523809523809524,
+  "C01": 0,
+  "C02": 0,
+  "P01": true,
+  "P02": false,
+  "P03": true,
+  "P04": true,
+  "P05": false,
+  "P06": true
+ },
+ "anomaliak": [
+  "KIUGRO_ERTEK",
+  "NEM_UZEMANYAG_TETEL",
+  "MERTEKEGYSEG_TONNA",
+  "MERTEKEGYSEG_DARAB_KG"
+ ],
+ "anomaliaReszletek": [
+  {
+   "kod": "KIUGRO_ERTEK",
+   "uzenet": "napelem hálózatba betáplált hányad kiugró: augusztus betáplált (3 980 kWh) aránya a termelésből = 55,0 % (szomszédos medián 18,0, arány 3,06) – ellenőrizendő, a számításban az eredeti érték szerepel.",
+   "fajl": "egyeb/napelem_termeles_2025.xlsx"
+  },
+  {
+   "kod": "NEM_UZEMANYAG_TETEL",
+   "uzenet": "25 nem üzemanyag tétel az üzemanyag-kivonatokon (Autómosó – prémium: 19, Téli ablakmosó folyadék: 6) – kihagyva.",
+   "fajl": "szamlak/uzemanyag/2025-01_uzemanyagkartya_kivonat.pdf"
+  },
+  {
+   "kod": "MERTEKEGYSEG_DARAB_KG",
+   "uzenet": "2025-Q1_pb_gaz_palack_szamla.pdf: PB-gáz darabszámban (palack) számlázva – 23 db × 11,5 kg.",
+   "fajl": "szamlak/pb_gaz_targonca/2025-Q1_pb_gaz_palack_szamla.pdf"
+  },
+  {
+   "kod": "MERTEKEGYSEG_DARAB_KG",
+   "uzenet": "2025-Q2_pb_gaz_palack_szamla.pdf: PB-gáz darabszámban (palack) számlázva – 23 db × 11,5 kg.",
+   "fajl": "szamlak/pb_gaz_targonca/2025-Q2_pb_gaz_palack_szamla.pdf"
+  },
+  {
+   "kod": "MERTEKEGYSEG_DARAB_KG",
+   "uzenet": "2025-Q3_pb_gaz_palack_szamla.pdf: PB-gáz darabszámban (palack) számlázva – 17 db × 11,5 kg.",
+   "fajl": "szamlak/pb_gaz_targonca/2025-Q3_pb_gaz_palack_szamla.pdf"
+  },
+  {
+   "kod": "MERTEKEGYSEG_DARAB_KG",
+   "uzenet": "2025-Q4_pb_gaz_palack_szamla.pdf: PB-gáz darabszámban (palack) számlázva – 20 db × 11,5 kg.",
+   "fajl": "szamlak/pb_gaz_targonca/2025-Q4_pb_gaz_palack_szamla.pdf"
+  },
+  {
+   "kod": "MERTEKEGYSEG_TONNA",
+   "uzenet": "12 hulladéktétel tonnában megadva (a többi kg) – egységesen tonnára váltva.",
+   "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx"
+  }
+ ],
+ "forrasok": {
+  "E01": "szamlak/villamos_energia/* (12 fájl) – Σ számlák \"elszámolt fogyasztás\" (kWh), tárgyévre időarányosítva, helyesbítő számlák a helyesbített mennyiséggel, hiányzó hónap mérőállásokból pótolva; / 1000",
+  "E02": "egyeb/napelem_termeles_2025.xlsx – Havi termelés munkalap, 4. sor (január), \"Helyben felhasznált (kWh)\"",
+  "E03": "szamlak/foldgaz/* (12 fájl) – Σ földgázszámlák elszámolt energiája (kWh; MJ/3,6; m³×hőérték/3,6), időarányosítva, helyesbítéssel; / 1000",
+  "E04": "Σ távhőszámlák (GJ × 277,78 kWh/GJ; kWh), időarányosítva; / 1000",
+  "E05": "szamlak/uzemanyag/* (12 fájl) – Σ üzemanyagkártya \"Gázolaj\" tételek (liter) × 10,0 kWh/l / 1000 = 2 929,30 l × 10,0 / 1000",
+  "E06": "szamlak/uzemanyag/* (12 fájl) – Σ üzemanyagkártya \"Benzin\" tételek (liter) × 9,1 kWh/l / 1000 = 2 409,85 l × 9,1 / 1000",
+  "E07": "szamlak/pb_gaz_targonca/* (4 fájl) – PB-gáz: palack db × 11,5 kg × 12,8 kWh/kg; LPG liter × 6,9 kWh/l; / 1000 = (954,50 kg × 12,8 + 0,00 l × 6,9) / 1000",
+  "E08": "E01 + E02 + E03 + E04 + E05 + E06 + E07",
+  "E09": "E02 (saját napelem, helyben felhasznált) + származási garanciával igazolt zöldáram",
+  "E10": "E08 − E09",
+  "E11": "E09 / E08 × 100",
+  "G01": "(földgáz kWh × 0,202 + gázolaj l × 2,66 + benzin l × 2,31 + LPG l × 1,61 + PB kg × 2,94) / 1000",
+  "G02": "(hálózati villamos energia kWh × 0,23 + távhő kWh × 0,18) / 1000 – helyalapú, a zöldáram nem csökkenti",
+  "G03": "G01 + G02",
+  "G04": "00_cegadatok.json – netto_arbevetel_mft",
+  "T01": "00_cegadatok.json – telephelyek[0].osszterulet_m2 (8000 Székesfehérvár, Esztergályos út 7.)",
+  "T02": "00_cegadatok.json – telephelyek[0].burkolt_beepitett_terulet_m2",
+  "T03": "tulajdonosi válasz",
+  "V01": "szamlak/viz/* (4 fájl) – Σ víziközmű-számlák vízfogyasztása (m³), időarányosítva",
+  "H01": "hulladek/hulladekatadasi_igazolasok_2025.xlsx – Szállítások munkalap 4. sor (ZKM-2025-020001): 12 01 09* Halogénmentes forgácsoló emulziók és oldatok, 1175 kg, D9",
+  "H02": "hulladek/hulladekatadasi_igazolasok_2025.xlsx – Szállítások munkalap 4. sor (ZKM-2025-020001): 12 01 09* Halogénmentes forgácsoló emulziók és oldatok, 1175 kg, D9",
+  "H03": "H01 − H02",
+  "H04": "hulladek/hulladekatadasi_igazolasok_2025.xlsx – Szállítások munkalap 5. sor (ZKM-2025-020002): 12 01 01 Vasfémreszelék és -forgács, 3.161 t, R4",
+  "H05": "hulladek/hulladekatadasi_igazolasok_2025.xlsx – Szállítások munkalap 6. sor (ZKM-2025-020003): 15 02 02* Veszélyes anyaggal szennyezett abszorbensek, törlőkendők, 194 kg, R1",
+  "H06": "hulladek/hulladekatadasi_igazolasok_2025.xlsx – Szállítások munkalap 4. sor (ZKM-2025-020001): 12 01 09* Halogénmentes forgácsoló emulziók és oldatok, 1175 kg, D9",
+  "H07": "H04 / H01 × 100",
+  "M01": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx – Munkavállalók munkalap 4. sor (E02001)",
+  "M02": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx – Munkavállalók munkalap 4. sor (E02001)",
+  "M03": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx – Munkavállalók munkalap 5. sor (E02002)",
+  "M04": "M03 / M01 × 100",
+  "M05": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx – Munkavállalók munkalap 4. sor (E02001)",
+  "M06": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx – Munkavállalók munkalap 17. sor (E02014)",
+  "M07": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx – Munkavállalók munkalap 4. sor (E02001)",
+  "M08": "M01 sorai: heti munkaóra < 40",
+  "M09": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx – Munkavállalók munkalap 46. sor (E02019K)",
+  "M10": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx – Munkavállalók munkalap 5. sor (E02002)",
+  "S01": "hr/munkabaleseti_nyilvantartas_2025.xlsx – Munkabalesetek munkalap 4. sor: 2025-02-11 Vágott seb a kézfejen forgácseltávolításkor (12 nap)",
+  "S02": "halálos kimenetelű balesetek",
+  "S03": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx – Ledolgozott órák munkalap 2. sor (január)",
+  "S04": "S01 / S03 × 1 000 000",
+  "J01": "minden év végi munkavállaló alapbére ≥ 290 800 Ft × (heti óra / 40)",
+  "J02": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx – Munkavállalók munkalap 4. sor (E02001)",
+  "J03": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx – Munkavállalók munkalap 4. sor (E02001)",
+  "J04": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx – Munkavállalók munkalap 4. sor (E02001)",
+  "J05": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx – Munkavállalók munkalap 5. sor (E02002)",
+  "J06": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx – Munkavállalók munkalap 4. sor (E02001)",
+  "C01": "tulajdonosi válasz",
+  "C02": "tulajdonosi válasz",
+  "P01": "tulajdonosi válasz",
+  "P02": "tulajdonosi válasz",
+  "P03": "tulajdonosi válasz",
+  "P04": "tulajdonosi válasz",
+  "P05": "tulajdonosi válasz",
+  "P06": "tulajdonosi válasz"
+ },
+ "trace": {
+  "E01": {
+   "keplet": "Σ számlák \"elszámolt fogyasztás\" (kWh), tárgyévre időarányosítva, helyesbítő számlák a helyesbített mennyiséggel, hiányzó hónap mérőállásokból pótolva; / 1000",
+   "tetelek": [
+    {
+     "fajl": "szamlak/villamos_energia/2025-01_villamos_energia_szamla.pdf",
+     "hely": "Elszámolt fogyasztás: 1. oldal, \"Elszámolt fogyasztás 38 595 kWh\"",
+     "ertek": 38595,
+     "egyseg": "kWh",
+     "megjegyzes": "időszak 2025.01.01. – 2025.01.31."
+    },
+    {
+     "fajl": "szamlak/villamos_energia/2025-02_villamos_energia_szamla.pdf",
+     "hely": "Elszámolt fogyasztás: 1. oldal, \"Elszámolt fogyasztás 35 450 kWh\"",
+     "ertek": 35450,
+     "egyseg": "kWh",
+     "megjegyzes": "időszak 2025.02.01. – 2025.02.28."
+    },
+    {
+     "fajl": "szamlak/villamos_energia/2025-03_villamos_energia_szamla.pdf",
+     "hely": "Elszámolt fogyasztás: 1. oldal, \"Elszámolt fogyasztás 35 109 kWh\"",
+     "ertek": 35109,
+     "egyseg": "kWh",
+     "megjegyzes": "időszak 2025.03.01. – 2025.03.31."
+    },
+    {
+     "fajl": "szamlak/villamos_energia/2025-04_villamos_energia_szamla.pdf",
+     "hely": "Elszámolt fogyasztás: 1. oldal, \"Elszámolt fogyasztás 37 197 kWh\"",
+     "ertek": 37197,
+     "egyseg": "kWh",
+     "megjegyzes": "időszak 2025.04.01. – 2025.04.30."
+    },
+    {
+     "fajl": "szamlak/villamos_energia/2025-05_villamos_energia_szamla.pdf",
+     "hely": "Elszámolt fogyasztás: 1. oldal, \"Elszámolt fogyasztás 34 511 kWh\"",
+     "ertek": 34511,
+     "egyseg": "kWh",
+     "megjegyzes": "időszak 2025.05.01. – 2025.05.31."
+    },
+    {
+     "fajl": "szamlak/villamos_energia/2025-06_villamos_energia_szamla.pdf",
+     "hely": "Elszámolt fogyasztás: 1. oldal, \"Elszámolt fogyasztás 36 100 kWh\"",
+     "ertek": 36100,
+     "egyseg": "kWh",
+     "megjegyzes": "időszak 2025.06.01. – 2025.06.30."
+    },
+    {
+     "fajl": "szamlak/villamos_energia/2025-07_villamos_energia_szamla.pdf",
+     "hely": "Elszámolt fogyasztás: 1. oldal, \"Elszámolt fogyasztás 38 420 kWh\"",
+     "ertek": 38420,
+     "egyseg": "kWh",
+     "megjegyzes": "időszak 2025.07.01. – 2025.07.31."
+    },
+    {
+     "fajl": "szamlak/villamos_energia/2025-08_villamos_energia_szamla.pdf",
+     "hely": "Elszámolt fogyasztás: 1. oldal, \"Elszámolt fogyasztás 31 002 kWh\"",
+     "ertek": 31002,
+     "egyseg": "kWh",
+     "megjegyzes": "időszak 2025.08.01. – 2025.08.31."
+    },
+    {
+     "fajl": "szamlak/villamos_energia/2025-09_villamos_energia_szamla.pdf",
+     "hely": "Elszámolt fogyasztás: 1. oldal, \"Elszámolt fogyasztás 37 637 kWh\"",
+     "ertek": 37637,
+     "egyseg": "kWh",
+     "megjegyzes": "időszak 2025.09.01. – 2025.09.30."
+    },
+    {
+     "fajl": "szamlak/villamos_energia/2025-10_villamos_energia_szamla.pdf",
+     "hely": "Elszámolt fogyasztás: 1. oldal, \"Elszámolt fogyasztás 36 074 kWh\"",
+     "ertek": 36074,
+     "egyseg": "kWh",
+     "megjegyzes": "időszak 2025.10.01. – 2025.10.31."
+    },
+    {
+     "fajl": "szamlak/villamos_energia/2025-11_villamos_energia_szamla.pdf",
+     "hely": "Elszámolt fogyasztás: 1. oldal, \"Elszámolt fogyasztás 38 599 kWh\"",
+     "ertek": 38599,
+     "egyseg": "kWh",
+     "megjegyzes": "időszak 2025.11.01. – 2025.11.30."
+    },
+    {
+     "fajl": "szamlak/villamos_energia/2025-12_villamos_energia_szamla.pdf",
+     "hely": "Elszámolt fogyasztás: 1. oldal, \"Elszámolt fogyasztás 33 455 kWh\"",
+     "ertek": 33455,
+     "egyseg": "kWh",
+     "megjegyzes": "időszak 2025.12.01. – 2025.12.31."
+    }
+   ]
+  },
+  "E03": {
+   "keplet": "Σ földgázszámlák elszámolt energiája (kWh; MJ/3,6; m³×hőérték/3,6), időarányosítva, helyesbítéssel; / 1000",
+   "tetelek": [
+    {
+     "fajl": "szamlak/foldgaz/2025-01_foldgaz_szamla.pdf",
+     "hely": "Elszámolt hőmennyiség: 1. oldal, \"Elszámolt hőmennyiség 35 313 kWh\"",
+     "ertek": 35313,
+     "egyseg": "kWh",
+     "megjegyzes": "időszak 2025.01.01. – 2025.01.31."
+    },
+    {
+     "fajl": "szamlak/foldgaz/2025-02_foldgaz_szamla.pdf",
+     "hely": "Elszámolt hőmennyiség: 1. oldal, \"Elszámolt hőmennyiség 31 296 kWh\"",
+     "ertek": 31296,
+     "egyseg": "kWh",
+     "megjegyzes": "időszak 2025.02.01. – 2025.02.28."
+    },
+    {
+     "fajl": "szamlak/foldgaz/2025-03_foldgaz_szamla.pdf",
+     "hely": "Elszámolt hőmennyiség: 1. oldal, \"Elszámolt hőmennyiség 24 904 kWh\"",
+     "ertek": 24904,
+     "egyseg": "kWh",
+     "megjegyzes": "időszak 2025.03.01. – 2025.03.31."
+    },
+    {
+     "fajl": "szamlak/foldgaz/2025-04_foldgaz_szamla.pdf",
+     "hely": "Elszámolt hőmennyiség: 1. oldal, \"Elszámolt hőmennyiség 18 578 kWh\"",
+     "ertek": 18578,
+     "egyseg": "kWh",
+     "megjegyzes": "időszak 2025.04.01. – 2025.04.30."
+    },
+    {
+     "fajl": "szamlak/foldgaz/2025-05_foldgaz_szamla.pdf",
+     "hely": "Elszámolt hőmennyiség: 1. oldal, \"Elszámolt hőmennyiség 10 284 kWh\"",
+     "ertek": 10284,
+     "egyseg": "kWh",
+     "megjegyzes": "időszak 2025.05.01. – 2025.05.31."
+    },
+    {
+     "fajl": "szamlak/foldgaz/2025-06_foldgaz_szamla.pdf",
+     "hely": "Elszámolt hőmennyiség: 1. oldal, \"Elszámolt hőmennyiség 6 764 kWh\"",
+     "ertek": 6764,
+     "egyseg": "kWh",
+     "megjegyzes": "időszak 2025.06.01. – 2025.06.30."
+    },
+    {
+     "fajl": "szamlak/foldgaz/2025-07_foldgaz_szamla.pdf",
+     "hely": "Elszámolt hőmennyiség: 1. oldal, \"Elszámolt hőmennyiség 5 702 kWh\"",
+     "ertek": 5702,
+     "egyseg": "kWh",
+     "megjegyzes": "időszak 2025.07.01. – 2025.07.31."
+    },
+    {
+     "fajl": "szamlak/foldgaz/2025-08_foldgaz_szamla.pdf",
+     "hely": "Elszámolt hőmennyiség: 1. oldal, \"Elszámolt hőmennyiség 5 806 kWh\"",
+     "ertek": 5806,
+     "egyseg": "kWh",
+     "megjegyzes": "időszak 2025.08.01. – 2025.08.31."
+    },
+    {
+     "fajl": "szamlak/foldgaz/2025-09_foldgaz_szamla.pdf",
+     "hely": "Elszámolt hőmennyiség: 1. oldal, \"Elszámolt hőmennyiség 8 707 kWh\"",
+     "ertek": 8707,
+     "egyseg": "kWh",
+     "megjegyzes": "időszak 2025.09.01. – 2025.09.30."
+    },
+    {
+     "fajl": "szamlak/foldgaz/2025-10_foldgaz_szamla.pdf",
+     "hely": "Elszámolt hőmennyiség: 1. oldal, \"Elszámolt hőmennyiség 16 725 kWh\"",
+     "ertek": 16725,
+     "egyseg": "kWh",
+     "megjegyzes": "időszak 2025.10.01. – 2025.10.31."
+    },
+    {
+     "fajl": "szamlak/foldgaz/2025-11_foldgaz_szamla.pdf",
+     "hely": "Elszámolt hőmennyiség: 1. oldal, \"Elszámolt hőmennyiség 25 989 kWh\"",
+     "ertek": 25989,
+     "egyseg": "kWh",
+     "megjegyzes": "időszak 2025.11.01. – 2025.11.30."
+    },
+    {
+     "fajl": "szamlak/foldgaz/2025-12_foldgaz_szamla.pdf",
+     "hely": "Elszámolt hőmennyiség: 1. oldal, \"Elszámolt hőmennyiség 32 642 kWh\"",
+     "ertek": 32642,
+     "egyseg": "kWh",
+     "megjegyzes": "időszak 2025.12.01. – 2025.12.31."
+    }
+   ]
+  },
+  "E04": {
+   "keplet": "Σ távhőszámlák (GJ × 277,78 kWh/GJ; kWh), időarányosítva; / 1000",
+   "tetelek": []
+  },
+  "V01": {
+   "keplet": "Σ víziközmű-számlák vízfogyasztása (m³), időarányosítva",
+   "tetelek": [
+    {
+     "fajl": "szamlak/viz/2025-Q1_viz_csatorna_szamla.pdf",
+     "hely": "Vízfogyasztás: 1. oldal, \"Vízfogyasztás 340 m³\"",
+     "ertek": 340,
+     "egyseg": "m³",
+     "megjegyzes": "időszak 2025.01.01. – 2025.03.31."
+    },
+    {
+     "fajl": "szamlak/viz/2025-Q2_viz_csatorna_szamla.pdf",
+     "hely": "Vízfogyasztás: 1. oldal, \"Vízfogyasztás 352 m³\"",
+     "ertek": 352,
+     "egyseg": "m³",
+     "megjegyzes": "időszak 2025.04.01. – 2025.06.30."
+    },
+    {
+     "fajl": "szamlak/viz/2025-Q3_viz_csatorna_szamla.pdf",
+     "hely": "Vízfogyasztás: 1. oldal, \"Vízfogyasztás 371 m³\"",
+     "ertek": 371,
+     "egyseg": "m³",
+     "megjegyzes": "időszak 2025.07.01. – 2025.09.30."
+    },
+    {
+     "fajl": "szamlak/viz/2025-Q4_viz_csatorna_szamla.pdf",
+     "hely": "Vízfogyasztás: 1. oldal, \"Vízfogyasztás 338 m³\"",
+     "ertek": 338,
+     "egyseg": "m³",
+     "megjegyzes": "időszak 2025.10.01. – 2025.12.31."
+    }
+   ]
+  },
+  "E02": {
+   "keplet": "Σ havi \"helyben felhasznált\" napelemes energia (kWh) / 1000; a hálózatba betáplált rész nem számít",
+   "tetelek": [
+    {
+     "fajl": "egyeb/napelem_termeles_2025.xlsx",
+     "hely": "Havi termelés munkalap, 4. sor (január), \"Helyben felhasznált (kWh)\"",
+     "ertek": 1802,
+     "egyseg": "kWh"
+    },
+    {
+     "fajl": "egyeb/napelem_termeles_2025.xlsx",
+     "hely": "Havi termelés munkalap, 5. sor (február), \"Helyben felhasznált (kWh)\"",
+     "ertek": 2413,
+     "egyseg": "kWh"
+    },
+    {
+     "fajl": "egyeb/napelem_termeles_2025.xlsx",
+     "hely": "Havi termelés munkalap, 6. sor (március), \"Helyben felhasznált (kWh)\"",
+     "ertek": 4176,
+     "egyseg": "kWh"
+    },
+    {
+     "fajl": "egyeb/napelem_termeles_2025.xlsx",
+     "hely": "Havi termelés munkalap, 7. sor (április), \"Helyben felhasznált (kWh)\"",
+     "ertek": 5827,
+     "egyseg": "kWh"
+    },
+    {
+     "fajl": "egyeb/napelem_termeles_2025.xlsx",
+     "hely": "Havi termelés munkalap, 8. sor (május), \"Helyben felhasznált (kWh)\"",
+     "ertek": 6403,
+     "egyseg": "kWh"
+    },
+    {
+     "fajl": "egyeb/napelem_termeles_2025.xlsx",
+     "hely": "Havi termelés munkalap, 9. sor (június), \"Helyben felhasznált (kWh)\"",
+     "ertek": 6717,
+     "egyseg": "kWh"
+    },
+    {
+     "fajl": "egyeb/napelem_termeles_2025.xlsx",
+     "hely": "Havi termelés munkalap, 10. sor (július), \"Helyben felhasznált (kWh)\"",
+     "ertek": 6499,
+     "egyseg": "kWh"
+    },
+    {
+     "fajl": "egyeb/napelem_termeles_2025.xlsx",
+     "hely": "Havi termelés munkalap, 11. sor (augusztus), \"Helyben felhasznált (kWh)\"",
+     "ertek": 3256,
+     "egyseg": "kWh"
+    },
+    {
+     "fajl": "egyeb/napelem_termeles_2025.xlsx",
+     "hely": "Havi termelés munkalap, 12. sor (szeptember), \"Helyben felhasznált (kWh)\"",
+     "ertek": 4531,
+     "egyseg": "kWh"
+    },
+    {
+     "fajl": "egyeb/napelem_termeles_2025.xlsx",
+     "hely": "Havi termelés munkalap, 13. sor (október), \"Helyben felhasznált (kWh)\"",
+     "ertek": 3103,
+     "egyseg": "kWh"
+    },
+    {
+     "fajl": "egyeb/napelem_termeles_2025.xlsx",
+     "hely": "Havi termelés munkalap, 14. sor (november), \"Helyben felhasznált (kWh)\"",
+     "ertek": 1757,
+     "egyseg": "kWh"
+    },
+    {
+     "fajl": "egyeb/napelem_termeles_2025.xlsx",
+     "hely": "Havi termelés munkalap, 15. sor (december), \"Helyben felhasznált (kWh)\"",
+     "ertek": 1160,
+     "egyseg": "kWh"
+    }
+   ]
+  },
+  "E05": {
+   "keplet": "Σ üzemanyagkártya \"Gázolaj\" tételek (liter) × 10,0 kWh/l / 1000 = 2 929,30 l × 10,0 / 1000",
+   "tetelek": [
+    {
+     "fajl": "szamlak/uzemanyag/2025-01_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.01.04. | M1 Tatabánya pihenő | MNT-203 | Gázolaj | 45,62 l | 626,52 | 28 582\"",
+     "ertek": 45.62,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-01_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.01.12. | Hatvan, Rákóczi út | MNT-203 | Gázolaj | 43,88 l | 600,66 | 26 357\"",
+     "ertek": 43.88,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-01_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.01.12. | Szolnok, Thököly út | MNT-203 | Gázolaj | 59,92 l | 609,49 | 36 521\"",
+     "ertek": 59.92,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-01_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.01.18. | Cegléd, Pesti út | MNT-203 | Gázolaj | 40,11 l | 606,46 | 24 325\"",
+     "ertek": 40.11,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-01_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.01.30. | Debrecen, Kishegyesi út | MNT-203 | Gázolaj | 45,67 l | 612,44 | 27 970\"",
+     "ertek": 45.67,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-02_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.02.02. | Szolnok, Thököly út | MNT-203 | Gázolaj | 42,46 l | 629,15 | 26 714\"",
+     "ertek": 42.46,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-02_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.02.03. | Székesfehérvár, Budai út | MNT-203 | Gázolaj | 47,68 l | 594,50 | 28 346\"",
+     "ertek": 47.68,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-02_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.02.04. | Debrecen, Kishegyesi út | MNT-203 | Gázolaj | 44,45 l | 613,26 | 27 260\"",
+     "ertek": 44.45,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-02_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.02.21. | Szolnok, Thököly út | MNT-203 | Gázolaj | 48,00 l | 606,15 | 29 095\"",
+     "ertek": 48,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-02_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.02.23. | M3 Füzesabony pihenő | MNT-203 | Gázolaj | 40,11 l | 609,59 | 24 451\"",
+     "ertek": 40.11,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-03_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.03.01. | Debrecen, Kishegyesi út | MNT-203 | Gázolaj | 54,39 l | 616,85 | 33 550\"",
+     "ertek": 54.39,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-03_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.03.05. | M0 Gyál pihenő | MNT-203 | Gázolaj | 48,83 l | 606,21 | 29 601\"",
+     "ertek": 48.83,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-03_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.03.16. | Szeged, Kossuth Lajos sgt. | MNT-203 | Gázolaj | 37,01 l | 594,74 | 22 011\"",
+     "ertek": 37.01,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-03_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.03.16. | Székesfehérvár, Budai út | MNT-203 | Gázolaj | 37,36 l | 615,81 | 23 007\"",
+     "ertek": 37.36,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-03_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.03.27. | Szeged, Kossuth Lajos sgt. | MNT-203 | Gázolaj | 36,87 l | 593,97 | 21 900\"",
+     "ertek": 36.87,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-03_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.03.28. | Hatvan, Rákóczi út | MNT-203 | Gázolaj | 59,65 l | 602,21 | 35 922\"",
+     "ertek": 59.65,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-04_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.04.01. | Szolnok, Thököly út | MNT-203 | Gázolaj | 54,43 l | 628,47 | 34 208\"",
+     "ertek": 54.43,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-04_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.04.03. | Székesfehérvár, Budai út | MNT-203 | Gázolaj | 38,37 l | 603,10 | 23 141\"",
+     "ertek": 38.37,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-04_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.04.11. | Cegléd, Pesti út | MNT-203 | Gázolaj | 27,64 l | 614,75 | 16 992\"",
+     "ertek": 27.64,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-04_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.04.17. | Székesfehérvár, Budai út | MNT-203 | Gázolaj | 37,30 l | 600,87 | 22 412\"",
+     "ertek": 37.3,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-04_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.04.20. | Kecskemét, Izsáki út | MNT-203 | Gázolaj | 44,69 l | 613,00 | 27 395\"",
+     "ertek": 44.69,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-04_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.04.26. | Hatvan, Rákóczi út | MNT-203 | Gázolaj | 52,48 l | 623,94 | 32 744\"",
+     "ertek": 52.48,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-05_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.05.05. | Szolnok, Thököly út | MNT-203 | Gázolaj | 41,86 l | 614,18 | 25 709\"",
+     "ertek": 41.86,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-05_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.05.09. | Győr, Fehérvári út | MNT-203 | Gázolaj | 47,14 l | 613,57 | 28 924\"",
+     "ertek": 47.14,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-05_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.05.15. | Kecskemét, Izsáki út | MNT-203 | Gázolaj | 49,35 l | 603,08 | 29 762\"",
+     "ertek": 49.35,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-05_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.05.27. | Debrecen, Kishegyesi út | MNT-203 | Gázolaj | 38,23 l | 621,24 | 23 750\"",
+     "ertek": 38.23,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-05_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.05.30. | M0 Gyál pihenő | MNT-203 | Gázolaj | 50,91 l | 626,82 | 31 911\"",
+     "ertek": 50.91,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-06_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.06.07. | Hegyeshalom határ | MNT-203 | Gázolaj | 50,07 l | 606,03 | 30 344\"",
+     "ertek": 50.07,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-06_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.06.08. | Hatvan, Rákóczi út | MNT-203 | Gázolaj | 44,37 l | 613,10 | 27 203\"",
+     "ertek": 44.37,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-06_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.06.09. | Hegyeshalom határ | MNT-203 | Gázolaj | 55,75 l | 625,54 | 34 874\"",
+     "ertek": 55.75,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-06_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.06.18. | Szeged, Kossuth Lajos sgt. | MNT-203 | Gázolaj | 45,55 l | 600,06 | 27 333\"",
+     "ertek": 45.55,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-06_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.06.26. | M5 Kiskunfélegyháza P+K | MNT-203 | Gázolaj | 39,88 l | 613,38 | 24 462\"",
+     "ertek": 39.88,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-06_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.06.30. | M1 Tatabánya pihenő | MNT-203 | Gázolaj | 45,74 l | 614,07 | 28 088\"",
+     "ertek": 45.74,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-07_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.07.04. | M5 Kiskunfélegyháza P+K | MNT-203 | Gázolaj | 39,85 l | 607,26 | 24 199\"",
+     "ertek": 39.85,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-07_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.07.06. | M1 Tatabánya pihenő | MNT-203 | Gázolaj | 36,30 l | 630,20 | 22 876\"",
+     "ertek": 36.3,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-07_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.07.06. | Szeged, Kossuth Lajos sgt. | MNT-203 | Gázolaj | 47,43 l | 596,73 | 28 303\"",
+     "ertek": 47.43,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-07_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.07.09. | Hatvan, Rákóczi út | MNT-203 | Gázolaj | 48,03 l | 609,96 | 29 296\"",
+     "ertek": 48.03,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-07_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.07.16. | Székesfehérvár, Budai út | MNT-203 | Gázolaj | 44,05 l | 612,30 | 26 972\"",
+     "ertek": 44.05,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-07_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.07.23. | Hegyeshalom határ | MNT-203 | Gázolaj | 46,82 l | 614,85 | 28 787\"",
+     "ertek": 46.82,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-08_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.08.06. | M1 Tatabánya pihenő | MNT-203 | Gázolaj | 48,91 l | 628,63 | 30 746\"",
+     "ertek": 48.91,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-08_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.08.10. | Szolnok, Thököly út | MNT-203 | Gázolaj | 45,33 l | 616,15 | 27 930\"",
+     "ertek": 45.33,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-08_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.08.15. | Hatvan, Rákóczi út | MNT-203 | Gázolaj | 58,07 l | 607,77 | 35 293\"",
+     "ertek": 58.07,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-08_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.08.20. | Kecskemét, Izsáki út | MNT-203 | Gázolaj | 37,77 l | 625,03 | 23 607\"",
+     "ertek": 37.77,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-09_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.09.06. | Székesfehérvár, Budai út | MNT-203 | Gázolaj | 23,74 l | 603,15 | 14 319\"",
+     "ertek": 23.74,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-09_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.09.16. | Szolnok, Thököly út | MNT-203 | Gázolaj | 36,68 l | 613,73 | 22 512\"",
+     "ertek": 36.68,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-09_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.09.17. | M1 Tatabánya pihenő | MNT-203 | Gázolaj | 50,71 l | 600,60 | 30 456\"",
+     "ertek": 50.71,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-09_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.09.21. | Debrecen, Kishegyesi út | MNT-203 | Gázolaj | 41,34 l | 628,72 | 25 991\"",
+     "ertek": 41.34,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-09_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.09.24. | M5 Kiskunfélegyháza P+K | MNT-203 | Gázolaj | 41,08 l | 595,27 | 24 454\"",
+     "ertek": 41.08,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-09_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.09.25. | M0 Gyál pihenő | MNT-203 | Gázolaj | 54,58 l | 620,72 | 33 879\"",
+     "ertek": 54.58,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-09_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.09.29. | Hegyeshalom határ | MNT-203 | Gázolaj | 36,26 l | 610,53 | 22 138\"",
+     "ertek": 36.26,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-10_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.10.01. | Szeged, Kossuth Lajos sgt. | MNT-203 | Gázolaj | 54,45 l | 620,03 | 33 760\"",
+     "ertek": 54.45,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-10_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.10.04. | Szolnok, Thököly út | MNT-203 | Gázolaj | 50,03 l | 608,99 | 30 468\"",
+     "ertek": 50.03,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-10_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.10.08. | Székesfehérvár, Budai út | MNT-203 | Gázolaj | 48,33 l | 605,43 | 29 260\"",
+     "ertek": 48.33,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-10_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.10.17. | Hatvan, Rákóczi út | MNT-203 | Gázolaj | 47,13 l | 598,65 | 28 214\"",
+     "ertek": 47.13,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-10_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.10.26. | M3 Füzesabony pihenő | MNT-203 | Gázolaj | 52,44 l | 611,52 | 32 068\"",
+     "ertek": 52.44,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-11_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.11.09. | M0 Gyál pihenő | MNT-203 | Gázolaj | 53,35 l | 621,79 | 33 172\"",
+     "ertek": 53.35,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-11_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.11.09. | Szolnok, Thököly út | MNT-203 | Gázolaj | 59,50 l | 603,96 | 35 935\"",
+     "ertek": 59.5,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-11_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.11.11. | Hegyeshalom határ | MNT-203 | Gázolaj | 27,07 l | 604,21 | 16 356\"",
+     "ertek": 27.07,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-11_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.11.11. | M5 Kiskunfélegyháza P+K | MNT-203 | Gázolaj | 56,67 l | 624,28 | 35 378\"",
+     "ertek": 56.67,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-11_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.11.20. | Szeged, Kossuth Lajos sgt. | MNT-203 | Gázolaj | 43,09 l | 624,83 | 26 924\"",
+     "ertek": 43.09,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-12_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.12.12. | Kecskemét, Izsáki út | MNT-203 | Gázolaj | 46,45 l | 620,32 | 28 814\"",
+     "ertek": 46.45,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-12_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.12.12. | M1 Tatabánya pihenő | MNT-203 | Gázolaj | 54,34 l | 626,83 | 34 062\"",
+     "ertek": 54.34,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-12_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.12.13. | Cegléd, Pesti út | MNT-203 | Gázolaj | 50,26 l | 609,04 | 30 610\"",
+     "ertek": 50.26,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-12_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.12.31. | M5 Kiskunfélegyháza P+K | MNT-203 | Gázolaj | 53,47 l | 619,59 | 33 129\"",
+     "ertek": 53.47,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-01_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.01.09. | Győr, Fehérvári út | MNT-201 | Autómosó – prémium | 1,00 db | 4 990,00 | 4 990\"",
+     "ertek": 0,
+     "egyseg": "db",
+     "megjegyzes": "nem üzemanyag (Autómosó – prémium) – nem számít bele"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-01_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.01.10. | Győr, Fehérvári út | MNT-201 | Téli ablakmosó folyadék 2,00 db | 2 390,00 | 4 780\"",
+     "ertek": 0,
+     "egyseg": "db",
+     "megjegyzes": "nem üzemanyag (Téli ablakmosó folyadék) – nem számít bele"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-01_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.01.17. | Cegléd, Pesti út | MNT-202 | Téli ablakmosó folyadék 2,00 db | 2 390,00 | 4 780\"",
+     "ertek": 0,
+     "egyseg": "db",
+     "megjegyzes": "nem üzemanyag (Téli ablakmosó folyadék) – nem számít bele"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-01_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.01.18. | Székesfehérvár, Budai út | MNT-203 | Autómosó – prémium | 1,00 db | 4 990,00 | 4 990\"",
+     "ertek": 0,
+     "egyseg": "db",
+     "megjegyzes": "nem üzemanyag (Autómosó – prémium) – nem számít bele"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-01_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.01.26. | Hegyeshalom határ | MNT-203 | Téli ablakmosó folyadék 2,00 db | 2 390,00 | 4 780\"",
+     "ertek": 0,
+     "egyseg": "db",
+     "megjegyzes": "nem üzemanyag (Téli ablakmosó folyadék) – nem számít bele"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-03_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.03.16. | Hatvan, Rákóczi út | MNT-201 | Autómosó – prémium | 1,00 db | 4 990,00 | 4 990\"",
+     "ertek": 0,
+     "egyseg": "db",
+     "megjegyzes": "nem üzemanyag (Autómosó – prémium) – nem számít bele"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-03_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.03.21. | Szolnok, Thököly út | MNT-203 | Autómosó – prémium | 1,00 db | 4 990,00 | 4 990\"",
+     "ertek": 0,
+     "egyseg": "db",
+     "megjegyzes": "nem üzemanyag (Autómosó – prémium) – nem számít bele"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-04_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.04.30. | Cegléd, Pesti út | MNT-202 | Autómosó – prémium | 1,00 db | 4 990,00 | 4 990\"",
+     "ertek": 0,
+     "egyseg": "db",
+     "megjegyzes": "nem üzemanyag (Autómosó – prémium) – nem számít bele"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-05_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.05.06. | Győr, Fehérvári út | MNT-203 | Autómosó – prémium | 1,00 db | 4 990,00 | 4 990\"",
+     "ertek": 0,
+     "egyseg": "db",
+     "megjegyzes": "nem üzemanyag (Autómosó – prémium) – nem számít bele"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-05_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.05.08. | Győr, Fehérvári út | MNT-202 | Autómosó – prémium | 1,00 db | 4 990,00 | 4 990\"",
+     "ertek": 0,
+     "egyseg": "db",
+     "megjegyzes": "nem üzemanyag (Autómosó – prémium) – nem számít bele"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-05_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.05.30. | M0 Gyál pihenő | MNT-201 | Autómosó – prémium | 1,00 db | 4 990,00 | 4 990\"",
+     "ertek": 0,
+     "egyseg": "db",
+     "megjegyzes": "nem üzemanyag (Autómosó – prémium) – nem számít bele"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-06_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.06.05. | Kecskemét, Izsáki út | MNT-202 | Autómosó – prémium | 1,00 db | 4 990,00 | 4 990\"",
+     "ertek": 0,
+     "egyseg": "db",
+     "megjegyzes": "nem üzemanyag (Autómosó – prémium) – nem számít bele"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-07_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.07.05. | Szeged, Kossuth Lajos sgt. | MNT-201 | Autómosó – prémium | 1,00 db | 4 990,00 | 4 990\"",
+     "ertek": 0,
+     "egyseg": "db",
+     "megjegyzes": "nem üzemanyag (Autómosó – prémium) – nem számít bele"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-07_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.07.06. | Szeged, Kossuth Lajos sgt. | MNT-203 | Autómosó – prémium | 1,00 db | 4 990,00 | 4 990\"",
+     "ertek": 0,
+     "egyseg": "db",
+     "megjegyzes": "nem üzemanyag (Autómosó – prémium) – nem számít bele"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-08_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.08.26. | Cegléd, Pesti út | MNT-201 | Autómosó – prémium | 1,00 db | 4 990,00 | 4 990\"",
+     "ertek": 0,
+     "egyseg": "db",
+     "megjegyzes": "nem üzemanyag (Autómosó – prémium) – nem számít bele"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-09_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.09.05. | Szolnok, Thököly út | MNT-202 | Autómosó – prémium | 1,00 db | 4 990,00 | 4 990\"",
+     "ertek": 0,
+     "egyseg": "db",
+     "megjegyzes": "nem üzemanyag (Autómosó – prémium) – nem számít bele"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-09_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.09.09. | Cegléd, Pesti út | MNT-201 | Autómosó – prémium | 1,00 db | 4 990,00 | 4 990\"",
+     "ertek": 0,
+     "egyseg": "db",
+     "megjegyzes": "nem üzemanyag (Autómosó – prémium) – nem számít bele"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-10_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.10.02. | M3 Füzesabony pihenő | MNT-202 | Autómosó – prémium | 1,00 db | 4 990,00 | 4 990\"",
+     "ertek": 0,
+     "egyseg": "db",
+     "megjegyzes": "nem üzemanyag (Autómosó – prémium) – nem számít bele"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-10_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.10.06. | Szolnok, Thököly út | MNT-203 | Autómosó – prémium | 1,00 db | 4 990,00 | 4 990\"",
+     "ertek": 0,
+     "egyseg": "db",
+     "megjegyzes": "nem üzemanyag (Autómosó – prémium) – nem számít bele"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-10_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.10.09. | M3 Füzesabony pihenő | MNT-201 | Autómosó – prémium | 1,00 db | 4 990,00 | 4 990\"",
+     "ertek": 0,
+     "egyseg": "db",
+     "megjegyzes": "nem üzemanyag (Autómosó – prémium) – nem számít bele"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-11_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.11.01. | Kecskemét, Izsáki út | MNT-201 | Téli ablakmosó folyadék 2,00 db | 2 390,00 | 4 780\"",
+     "ertek": 0,
+     "egyseg": "db",
+     "megjegyzes": "nem üzemanyag (Téli ablakmosó folyadék) – nem számít bele"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-11_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.11.06. | Hegyeshalom határ | MNT-203 | Téli ablakmosó folyadék 2,00 db | 2 390,00 | 4 780\"",
+     "ertek": 0,
+     "egyseg": "db",
+     "megjegyzes": "nem üzemanyag (Téli ablakmosó folyadék) – nem számít bele"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-11_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.11.08. | M3 Füzesabony pihenő | MNT-202 | Autómosó – prémium | 1,00 db | 4 990,00 | 4 990\"",
+     "ertek": 0,
+     "egyseg": "db",
+     "megjegyzes": "nem üzemanyag (Autómosó – prémium) – nem számít bele"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-11_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.11.25. | Székesfehérvár, Budai út | MNT-202 | Téli ablakmosó folyadék 2,00 db | 2 390,00 | 4 780\"",
+     "ertek": 0,
+     "egyseg": "db",
+     "megjegyzes": "nem üzemanyag (Téli ablakmosó folyadék) – nem számít bele"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-12_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.12.25. | Szeged, Kossuth Lajos sgt. | MNT-203 | Autómosó – prémium | 1,00 db | 4 990,00 | 4 990\"",
+     "ertek": 0,
+     "egyseg": "db",
+     "megjegyzes": "nem üzemanyag (Autómosó – prémium) – nem számít bele"
+    }
+   ]
+  },
+  "E06": {
+   "keplet": "Σ üzemanyagkártya \"Benzin\" tételek (liter) × 9,1 kWh/l / 1000 = 2 409,85 l × 9,1 / 1000",
+   "tetelek": [
+    {
+     "fajl": "szamlak/uzemanyag/2025-01_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.01.09. | Hatvan, Rákóczi út | MNT-201 | Benzin 95 | 32,03 l | 604,88 | 19 374\"",
+     "ertek": 32.03,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-01_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.01.11. | Győr, Fehérvári út | MNT-201 | Benzin 95 | 34,77 l | 612,40 | 21 293\"",
+     "ertek": 34.77,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-01_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.01.18. | Győr, Fehérvári út | MNT-202 | Benzin 95 | 37,72 l | 595,61 | 22 467\"",
+     "ertek": 37.72,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-01_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.01.19. | Kecskemét, Izsáki út | MNT-202 | Benzin 95 | 33,73 l | 590,73 | 19 925\"",
+     "ertek": 33.73,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-01_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.01.28. | Hatvan, Rákóczi út | MNT-201 | Benzin 95 | 43,21 l | 598,55 | 25 863\"",
+     "ertek": 43.21,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-01_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.01.30. | Székesfehérvár, Budai út | MNT-202 | Benzin 95 | 34,15 l | 591,09 | 20 186\"",
+     "ertek": 34.15,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-02_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.02.19. | M5 Kiskunfélegyháza P+K | MNT-201 | Benzin 95 | 18,57 l | 615,63 | 11 432\"",
+     "ertek": 18.57,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-02_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.02.21. | Szeged, Kossuth Lajos sgt. | MNT-202 | Benzin 95 | 40,09 l | 592,75 | 23 763\"",
+     "ertek": 40.09,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-02_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.02.23. | Szolnok, Thököly út | MNT-201 | Benzin 95 | 30,63 l | 581,93 | 17 824\"",
+     "ertek": 30.63,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-02_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.02.27. | Hegyeshalom határ | MNT-202 | Benzin 95 | 41,12 l | 601,89 | 24 750\"",
+     "ertek": 41.12,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-02_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.02.27. | Székesfehérvár, Budai út | MNT-201 | Benzin 95 | 34,39 l | 613,11 | 21 085\"",
+     "ertek": 34.39,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-02_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.02.28. | Szolnok, Thököly út | MNT-201 | Benzin 95 | 35,29 l | 597,95 | 21 102\"",
+     "ertek": 35.29,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-03_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.03.08. | Szolnok, Thököly út | MNT-202 | Benzin 95 | 31,48 l | 589,61 | 18 561\"",
+     "ertek": 31.48,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-03_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.03.13. | M0 Gyál pihenő | MNT-201 | Benzin 95 | 38,13 l | 584,28 | 22 279\"",
+     "ertek": 38.13,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-03_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.03.17. | Székesfehérvár, Budai út | MNT-201 | Benzin 95 | 43,35 l | 581,43 | 25 205\"",
+     "ertek": 43.35,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-03_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.03.22. | M3 Füzesabony pihenő | MNT-202 | Benzin 95 | 25,33 l | 585,72 | 14 836\"",
+     "ertek": 25.33,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-03_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.03.23. | Cegléd, Pesti út | MNT-202 | Benzin 95 | 40,51 l | 596,72 | 24 173\"",
+     "ertek": 40.51,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-03_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.03.28. | M3 Füzesabony pihenő | MNT-201 | Benzin 95 | 33,80 l | 581,24 | 19 646\"",
+     "ertek": 33.8,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-04_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.04.05. | Győr, Fehérvári út | MNT-202 | Benzin 95 | 36,00 l | 586,90 | 21 128\"",
+     "ertek": 36,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-04_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.04.17. | Debrecen, Kishegyesi út | MNT-202 | Benzin 95 | 29,60 l | 605,43 | 17 921\"",
+     "ertek": 29.6,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-04_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.04.17. | Székesfehérvár, Budai út | MNT-201 | Benzin 95 | 31,46 l | 592,54 | 18 641\"",
+     "ertek": 31.46,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-04_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.04.28. | Győr, Fehérvári út | MNT-201 | Benzin 95 | 33,52 l | 589,50 | 19 760\"",
+     "ertek": 33.52,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-04_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.04.28. | Hegyeshalom határ | MNT-202 | Benzin 95 | 34,30 l | 582,84 | 19 992\"",
+     "ertek": 34.3,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-04_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.04.29. | M3 Füzesabony pihenő | MNT-201 | Benzin 95 | 41,45 l | 599,84 | 24 864\"",
+     "ertek": 41.45,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-05_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.05.10. | Kecskemét, Izsáki út | MNT-201 | Benzin 95 | 32,78 l | 588,62 | 19 295\"",
+     "ertek": 32.78,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-05_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.05.11. | Szolnok, Thököly út | MNT-202 | Benzin 95 | 27,43 l | 583,76 | 16 013\"",
+     "ertek": 27.43,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-05_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.05.11. | Székesfehérvár, Budai út | MNT-202 | Benzin 95 | 35,01 l | 585,79 | 20 509\"",
+     "ertek": 35.01,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-05_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.05.13. | M0 Gyál pihenő | MNT-202 | Benzin 95 | 32,12 l | 585,07 | 18 793\"",
+     "ertek": 32.12,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-05_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.05.22. | Hegyeshalom határ | MNT-201 | Benzin 95 | 32,80 l | 606,14 | 19 881\"",
+     "ertek": 32.8,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-05_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.05.26. | Győr, Fehérvári út | MNT-201 | Benzin 95 | 43,23 l | 603,46 | 26 088\"",
+     "ertek": 43.23,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-06_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.06.07. | Cegléd, Pesti út | MNT-201 | Benzin 95 | 39,15 l | 584,80 | 22 895\"",
+     "ertek": 39.15,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-06_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.06.13. | Hatvan, Rákóczi út | MNT-201 | Benzin 95 | 33,59 l | 596,53 | 20 037\"",
+     "ertek": 33.59,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-06_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.06.19. | M1 Tatabánya pihenő | MNT-202 | Benzin 95 | 28,43 l | 608,45 | 17 298\"",
+     "ertek": 28.43,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-06_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.06.23. | Kecskemét, Izsáki út | MNT-202 | Benzin 95 | 30,76 l | 613,65 | 18 876\"",
+     "ertek": 30.76,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-06_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.06.27. | M1 Tatabánya pihenő | MNT-202 | Benzin 95 | 29,08 l | 607,10 | 17 655\"",
+     "ertek": 29.08,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-06_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.06.29. | M1 Tatabánya pihenő | MNT-201 | Benzin 95 | 39,01 l | 595,63 | 23 235\"",
+     "ertek": 39.01,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-07_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.07.08. | M3 Füzesabony pihenő | MNT-201 | Benzin 95 | 37,83 l | 599,93 | 22 696\"",
+     "ertek": 37.83,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-07_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.07.13. | Székesfehérvár, Budai út | MNT-202 | Benzin 95 | 25,88 l | 583,73 | 15 107\"",
+     "ertek": 25.88,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-07_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.07.17. | M5 Kiskunfélegyháza P+K | MNT-202 | Benzin 95 | 36,91 l | 603,43 | 22 273\"",
+     "ertek": 36.91,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-07_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.07.19. | Szeged, Kossuth Lajos sgt. | MNT-201 | Benzin 95 | 44,63 l | 588,23 | 26 253\"",
+     "ertek": 44.63,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-07_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.07.26. | Hatvan, Rákóczi út | MNT-202 | Benzin 95 | 28,96 l | 598,32 | 17 327\"",
+     "ertek": 28.96,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-07_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.07.26. | Hegyeshalom határ | MNT-201 | Benzin 95 | 33,38 l | 593,43 | 19 809\"",
+     "ertek": 33.38,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-08_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.08.04. | M0 Gyál pihenő | MNT-201 | Benzin 95 | 27,91 l | 582,57 | 16 259\"",
+     "ertek": 27.91,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-08_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.08.11. | Cegléd, Pesti út | MNT-202 | Benzin 95 | 34,96 l | 598,41 | 20 920\"",
+     "ertek": 34.96,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-08_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.08.14. | Hegyeshalom határ | MNT-201 | Benzin 95 | 24,82 l | 606,34 | 15 049\"",
+     "ertek": 24.82,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-08_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.08.18. | Cegléd, Pesti út | MNT-201 | Benzin 95 | 41,87 l | 602,53 | 25 228\"",
+     "ertek": 41.87,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-08_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.08.20. | Győr, Fehérvári út | MNT-202 | Benzin 95 | 37,25 l | 589,87 | 21 973\"",
+     "ertek": 37.25,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-09_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.09.06. | Szolnok, Thököly út | MNT-201 | Benzin 95 | 32,50 l | 580,76 | 18 875\"",
+     "ertek": 32.5,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-09_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.09.11. | Cegléd, Pesti út | MNT-201 | Benzin 95 | 41,70 l | 609,92 | 25 434\"",
+     "ertek": 41.7,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-09_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.09.16. | Debrecen, Kishegyesi út | MNT-202 | Benzin 95 | 25,63 l | 585,15 | 14 997\"",
+     "ertek": 25.63,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-09_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.09.21. | M5 Kiskunfélegyháza P+K | MNT-202 | Benzin 95 | 41,29 l | 591,08 | 24 406\"",
+     "ertek": 41.29,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-09_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.09.21. | Szolnok, Thököly út | MNT-201 | Benzin 95 | 32,08 l | 581,54 | 18 656\"",
+     "ertek": 32.08,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-09_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.09.24. | M5 Kiskunfélegyháza P+K | MNT-202 | Benzin 95 | 38,95 l | 593,24 | 23 107\"",
+     "ertek": 38.95,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-10_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.10.05. | M5 Kiskunfélegyháza P+K | MNT-201 | Benzin 95 | 42,60 l | 584,89 | 24 916\"",
+     "ertek": 42.6,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-10_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.10.07. | Székesfehérvár, Budai út | MNT-202 | Benzin 95 | 30,59 l | 585,66 | 17 915\"",
+     "ertek": 30.59,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-10_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.10.08. | Szeged, Kossuth Lajos sgt. | MNT-201 | Benzin 95 | 40,92 l | 604,54 | 24 738\"",
+     "ertek": 40.92,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-10_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.10.13. | Győr, Fehérvári út | MNT-202 | Benzin 95 | 32,49 l | 612,72 | 19 907\"",
+     "ertek": 32.49,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-10_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.10.22. | Cegléd, Pesti út | MNT-201 | Benzin 95 | 38,08 l | 584,18 | 22 246\"",
+     "ertek": 38.08,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-10_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.10.31. | Szolnok, Thököly út | MNT-202 | Benzin 95 | 27,11 l | 613,50 | 16 632\"",
+     "ertek": 27.11,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-11_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.11.08. | Hegyeshalom határ | MNT-201 | Benzin 95 | 36,74 l | 600,00 | 22 044\"",
+     "ertek": 36.74,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-11_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.11.08. | Székesfehérvár, Budai út | MNT-201 | Benzin 95 | 36,06 l | 589,90 | 21 272\"",
+     "ertek": 36.06,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-11_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.11.13. | Cegléd, Pesti út | MNT-202 | Benzin 95 | 41,41 l | 583,79 | 24 175\"",
+     "ertek": 41.41,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-11_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.11.16. | M3 Füzesabony pihenő | MNT-202 | Benzin 95 | 19,60 l | 611,36 | 11 983\"",
+     "ertek": 19.6,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-11_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.11.23. | Kecskemét, Izsáki út | MNT-201 | Benzin 95 | 30,46 l | 598,28 | 18 223\"",
+     "ertek": 30.46,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-11_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.11.27. | Győr, Fehérvári út | MNT-202 | Benzin 95 | 34,58 l | 583,58 | 20 180\"",
+     "ertek": 34.58,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-12_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.12.06. | Debrecen, Kishegyesi út | MNT-201 | Benzin 95 | 28,76 l | 608,07 | 17 488\"",
+     "ertek": 28.76,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-12_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.12.09. | Székesfehérvár, Budai út | MNT-202 | Benzin 95 | 32,37 l | 608,82 | 19 707\"",
+     "ertek": 32.37,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-12_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.12.12. | M1 Tatabánya pihenő | MNT-202 | Benzin 95 | 28,57 l | 584,12 | 16 688\"",
+     "ertek": 28.57,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-12_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.12.14. | Hatvan, Rákóczi út | MNT-201 | Benzin 95 | 31,23 l | 583,26 | 18 215\"",
+     "ertek": 31.23,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-12_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.12.22. | M1 Tatabánya pihenő | MNT-202 | Benzin 95 | 20,08 l | 599,38 | 12 036\"",
+     "ertek": 20.08,
+     "egyseg": "l"
+    },
+    {
+     "fajl": "szamlak/uzemanyag/2025-12_uzemanyagkartya_kivonat.pdf",
+     "hely": "1. oldal, \"2025.12.27. | Hatvan, Rákóczi út | MNT-201 | Benzin 95 | 33,63 l | 597,51 | 20 094\"",
+     "ertek": 33.63,
+     "egyseg": "l"
+    }
+   ]
+  },
+  "E07": {
+   "keplet": "PB-gáz: palack db × 11,5 kg × 12,8 kWh/kg; LPG liter × 6,9 kWh/l; / 1000 = (954,50 kg × 12,8 + 0,00 l × 6,9) / 1000",
+   "tetelek": [
+    {
+     "fajl": "szamlak/pb_gaz_targonca/2025-Q1_pb_gaz_palack_szamla.pdf",
+     "hely": "1. oldal, \"Targoncagáz palack 11,5 kg (töltetcsere) 23 db 9 850,00 Ft/db 226 550\"",
+     "ertek": 264.5,
+     "egyseg": "kg",
+     "megjegyzes": "23 db × 11,5 kg"
+    },
+    {
+     "fajl": "szamlak/pb_gaz_targonca/2025-Q2_pb_gaz_palack_szamla.pdf",
+     "hely": "1. oldal, \"Targoncagáz palack 11,5 kg (töltetcsere) 23 db 9 850,00 Ft/db 226 550\"",
+     "ertek": 264.5,
+     "egyseg": "kg",
+     "megjegyzes": "23 db × 11,5 kg"
+    },
+    {
+     "fajl": "szamlak/pb_gaz_targonca/2025-Q3_pb_gaz_palack_szamla.pdf",
+     "hely": "1. oldal, \"Targoncagáz palack 11,5 kg (töltetcsere) 17 db 9 850,00 Ft/db 167 450\"",
+     "ertek": 195.5,
+     "egyseg": "kg",
+     "megjegyzes": "17 db × 11,5 kg"
+    },
+    {
+     "fajl": "szamlak/pb_gaz_targonca/2025-Q4_pb_gaz_palack_szamla.pdf",
+     "hely": "1. oldal, \"Targoncagáz palack 11,5 kg (töltetcsere) 20 db 9 850,00 Ft/db 197 000\"",
+     "ertek": 230,
+     "egyseg": "kg",
+     "megjegyzes": "20 db × 11,5 kg"
+    }
+   ]
+  },
+  "E08": {
+   "keplet": "E01 + E02 + E03 + E04 + E05 + E06 + E07",
+   "tetelek": [
+    {
+     "fajl": null,
+     "hely": "E01",
+     "ertek": 432.149,
+     "egyseg": "MWh"
+    },
+    {
+     "fajl": null,
+     "hely": "E02",
+     "ertek": 47.644,
+     "egyseg": "MWh"
+    },
+    {
+     "fajl": null,
+     "hely": "E03",
+     "ertek": 222.71,
+     "egyseg": "MWh"
+    },
+    {
+     "fajl": null,
+     "hely": "E04",
+     "ertek": 0,
+     "egyseg": "MWh"
+    },
+    {
+     "fajl": null,
+     "hely": "E05",
+     "ertek": 29.293,
+     "egyseg": "MWh"
+    },
+    {
+     "fajl": null,
+     "hely": "E06",
+     "ertek": 21.929634999999998,
+     "egyseg": "MWh"
+    },
+    {
+     "fajl": null,
+     "hely": "E07",
+     "ertek": 12.217600000000001,
+     "egyseg": "MWh"
+    }
+   ]
+  },
+  "E09": {
+   "keplet": "E02 (saját napelem, helyben felhasznált) + származási garanciával igazolt zöldáram",
+   "tetelek": [
+    {
+     "fajl": null,
+     "hely": "E02",
+     "ertek": 47.644,
+     "egyseg": "MWh"
+    }
+   ]
+  },
+  "E10": {
+   "keplet": "E08 − E09",
+   "tetelek": [
+    {
+     "fajl": null,
+     "hely": "E08",
+     "ertek": 765.943235,
+     "egyseg": "MWh"
+    },
+    {
+     "fajl": null,
+     "hely": "E09",
+     "ertek": 47.644,
+     "egyseg": "MWh"
+    }
+   ]
+  },
+  "E11": {
+   "keplet": "E09 / E08 × 100",
+   "tetelek": []
+  },
+  "G01": {
+   "keplet": "(földgáz kWh × 0,202 + gázolaj l × 2,66 + benzin l × 2,31 + LPG l × 1,61 + PB kg × 2,94) / 1000",
+   "tetelek": [
+    {
+     "fajl": null,
+     "hely": "földgáz 222 710 kWh × 0,202",
+     "ertek": 44.98742000000001,
+     "egyseg": "tCO2e"
+    },
+    {
+     "fajl": null,
+     "hely": "gázolaj 2 929,30 l × 2,66",
+     "ertek": 7.791938000000001,
+     "egyseg": "tCO2e"
+    },
+    {
+     "fajl": null,
+     "hely": "benzin 2 409,85 l × 2,31",
+     "ertek": 5.5667535,
+     "egyseg": "tCO2e"
+    },
+    {
+     "fajl": null,
+     "hely": "PB-gáz 954,50 kg × 2,94",
+     "ertek": 2.8062300000000002,
+     "egyseg": "tCO2e"
+    }
+   ]
+  },
+  "G02": {
+   "keplet": "(hálózati villamos energia kWh × 0,23 + távhő kWh × 0,18) / 1000 – helyalapú, a zöldáram nem csökkenti",
+   "tetelek": [
+    {
+     "fajl": null,
+     "hely": "villamos energia 432 149 kWh × 0,23",
+     "ertek": 99.39427,
+     "egyseg": "tCO2e"
+    }
+   ]
+  },
+  "G03": {
+   "keplet": "G01 + G02",
+   "tetelek": []
+  },
+  "G04": {
+   "keplet": "G03 / nettó árbevétel (millió Ft)",
+   "tetelek": [
+    {
+     "fajl": "00_cegadatok.json",
+     "hely": "netto_arbevetel_mft",
+     "ertek": 784.9,
+     "egyseg": "millió Ft"
+    }
+   ]
+  },
+  "T01": {
+   "keplet": "Σ telephelyek összterülete",
+   "tetelek": [
+    {
+     "fajl": "00_cegadatok.json",
+     "hely": "telephelyek[0].osszterulet_m2 (8000 Székesfehérvár, Esztergályos út 7.)",
+     "ertek": 6200,
+     "egyseg": "m²"
+    }
+   ]
+  },
+  "T02": {
+   "keplet": "Σ telephelyek beépített/burkolt területe",
+   "tetelek": [
+    {
+     "fajl": "00_cegadatok.json",
+     "hely": "telephelyek[0].burkolt_beepitett_terulet_m2",
+     "ertek": 4300,
+     "egyseg": "m²"
+    }
+   ]
+  },
+  "H01": {
+   "keplet": "Σ átadási igazolások mennyisége tonnában (kg / 1000)",
+   "tetelek": [
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 4. sor (ZKM-2025-020001): 12 01 09* Halogénmentes forgácsoló emulziók és oldatok, 1175 kg, D9",
+     "ertek": 1.175,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 5. sor (ZKM-2025-020002): 12 01 01 Vasfémreszelék és -forgács, 3.161 t, R4",
+     "ertek": 3.161,
+     "egyseg": "t",
+     "megjegyzes": "tonnában megadva"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 6. sor (ZKM-2025-020003): 15 02 02* Veszélyes anyaggal szennyezett abszorbensek, törlőkendők, 194 kg, R1",
+     "ertek": 0.194,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 7. sor (ZKM-2025-020004): 12 01 03 Nemvas fémreszelék és -forgács, 825 kg, R4",
+     "ertek": 0.825,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 8. sor (ZKM-2025-020005): 15 01 01 Papír és karton csomagolási hulladék, 232 kg, R3",
+     "ertek": 0.232,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 9. sor (ZKM-2025-020006): 20 03 01 Egyéb települési hulladék (vegyes), 480 kg, D1",
+     "ertek": 0.48,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 10. sor (ZKM-2025-020007): 20 03 01 Egyéb települési hulladék (vegyes), 540 kg, D1",
+     "ertek": 0.54,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 11. sor (ZKM-2025-020008): 12 01 01 Vasfémreszelék és -forgács, 4.264 t, R4",
+     "ertek": 4.264,
+     "egyseg": "t",
+     "megjegyzes": "tonnában megadva"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 12. sor (ZKM-2025-020009): 15 01 01 Papír és karton csomagolási hulladék, 286 kg, R3",
+     "ertek": 0.286,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 13. sor (ZKM-2025-020010): 20 03 01 Egyéb települési hulladék (vegyes), 454 kg, D1",
+     "ertek": 0.454,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 14. sor (ZKM-2025-020011): 12 01 03 Nemvas fémreszelék és -forgács, 820 kg, R4",
+     "ertek": 0.82,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 15. sor (ZKM-2025-020012): 12 01 01 Vasfémreszelék és -forgács, 4.29 t, R4",
+     "ertek": 4.29,
+     "egyseg": "t",
+     "megjegyzes": "tonnában megadva"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 16. sor (ZKM-2025-020013): 15 02 02* Veszélyes anyaggal szennyezett abszorbensek, törlőkendők, 172 kg, R1",
+     "ertek": 0.172,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 17. sor (ZKM-2025-020014): 12 01 09* Halogénmentes forgácsoló emulziók és oldatok, 1096 kg, D9",
+     "ertek": 1.096,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 18. sor (ZKM-2025-020015): 12 01 01 Vasfémreszelék és -forgács, 4.173 t, R4",
+     "ertek": 4.173,
+     "egyseg": "t",
+     "megjegyzes": "tonnában megadva"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 19. sor (ZKM-2025-020016): 20 03 01 Egyéb települési hulladék (vegyes), 414 kg, D1",
+     "ertek": 0.414,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 20. sor (ZKM-2025-020017): 15 01 01 Papír és karton csomagolási hulladék, 240 kg, R3",
+     "ertek": 0.24,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 21. sor (ZKM-2025-020018): 20 03 01 Egyéb települési hulladék (vegyes), 377 kg, D1",
+     "ertek": 0.377,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 22. sor (ZKM-2025-020019): 12 01 01 Vasfémreszelék és -forgács, 4.343 t, R4",
+     "ertek": 4.343,
+     "egyseg": "t",
+     "megjegyzes": "tonnában megadva"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 23. sor (ZKM-2025-020020): 12 01 03 Nemvas fémreszelék és -forgács, 731 kg, R4",
+     "ertek": 0.731,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 24. sor (ZKM-2025-020021): 12 01 01 Vasfémreszelék és -forgács, 3.916 t, R4",
+     "ertek": 3.916,
+     "egyseg": "t",
+     "megjegyzes": "tonnában megadva"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 25. sor (ZKM-2025-020022): 20 03 01 Egyéb települési hulladék (vegyes), 383 kg, D1",
+     "ertek": 0.383,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 26. sor (ZKM-2025-020023): 15 01 01 Papír és karton csomagolási hulladék, 252 kg, R3",
+     "ertek": 0.252,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 27. sor (ZKM-2025-020024): 12 01 09* Halogénmentes forgácsoló emulziók és oldatok, 1085 kg, D9",
+     "ertek": 1.085,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 28. sor (ZKM-2025-020025): 15 02 02* Veszélyes anyaggal szennyezett abszorbensek, törlőkendők, 225 kg, R1",
+     "ertek": 0.225,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 29. sor (ZKM-2025-020026): 12 01 01 Vasfémreszelék és -forgács, 3.918 t, R4",
+     "ertek": 3.918,
+     "egyseg": "t",
+     "megjegyzes": "tonnában megadva"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 30. sor (ZKM-2025-020027): 12 01 03 Nemvas fémreszelék és -forgács, 710 kg, R4",
+     "ertek": 0.71,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 31. sor (ZKM-2025-020028): 20 03 01 Egyéb települési hulladék (vegyes), 456 kg, D1",
+     "ertek": 0.456,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 32. sor (ZKM-2025-020029): 20 03 01 Egyéb települési hulladék (vegyes), 413 kg, D1",
+     "ertek": 0.413,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 33. sor (ZKM-2025-020030): 12 01 01 Vasfémreszelék és -forgács, 3.605 t, R4",
+     "ertek": 3.605,
+     "egyseg": "t",
+     "megjegyzes": "tonnában megadva"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 34. sor (ZKM-2025-020031): 15 01 01 Papír és karton csomagolási hulladék, 294 kg, R3",
+     "ertek": 0.294,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 35. sor (ZKM-2025-020032): 20 03 01 Egyéb települési hulladék (vegyes), 451 kg, D1",
+     "ertek": 0.451,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 36. sor (ZKM-2025-020033): 12 01 03 Nemvas fémreszelék és -forgács, 716 kg, R4",
+     "ertek": 0.716,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 37. sor (ZKM-2025-020034): 12 01 01 Vasfémreszelék és -forgács, 3.638 t, R4",
+     "ertek": 3.638,
+     "egyseg": "t",
+     "megjegyzes": "tonnában megadva"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 38. sor (ZKM-2025-020035): 12 01 01 Vasfémreszelék és -forgács, 4.272 t, R4",
+     "ertek": 4.272,
+     "egyseg": "t",
+     "megjegyzes": "tonnában megadva"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 39. sor (ZKM-2025-020036): 12 01 09* Halogénmentes forgácsoló emulziók és oldatok, 1229 kg, D9",
+     "ertek": 1.229,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 40. sor (ZKM-2025-020037): 15 02 02* Veszélyes anyaggal szennyezett abszorbensek, törlőkendők, 181 kg, R1",
+     "ertek": 0.181,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 41. sor (ZKM-2025-020038): 20 03 01 Egyéb települési hulladék (vegyes), 363 kg, D1",
+     "ertek": 0.363,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 42. sor (ZKM-2025-020039): 12 01 01 Vasfémreszelék és -forgács, 4.656 t, R4",
+     "ertek": 4.656,
+     "egyseg": "t",
+     "megjegyzes": "tonnában megadva"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 43. sor (ZKM-2025-020040): 12 01 03 Nemvas fémreszelék és -forgács, 766 kg, R4",
+     "ertek": 0.766,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 44. sor (ZKM-2025-020041): 15 01 01 Papír és karton csomagolási hulladék, 236 kg, R3",
+     "ertek": 0.236,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 45. sor (ZKM-2025-020042): 20 03 01 Egyéb települési hulladék (vegyes), 454 kg, D1",
+     "ertek": 0.454,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 46. sor (ZKM-2025-020043): 20 03 01 Egyéb települési hulladék (vegyes), 493 kg, D1",
+     "ertek": 0.493,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 47. sor (ZKM-2025-020044): 12 01 01 Vasfémreszelék és -forgács, 4.345 t, R4",
+     "ertek": 4.345,
+     "egyseg": "t",
+     "megjegyzes": "tonnában megadva"
+    }
+   ]
+  },
+  "H02": {
+   "keplet": "Σ csillagos (*) hulladékkódú tételek",
+   "tetelek": [
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 4. sor (ZKM-2025-020001): 12 01 09* Halogénmentes forgácsoló emulziók és oldatok, 1175 kg, D9",
+     "ertek": 1.175,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 6. sor (ZKM-2025-020003): 15 02 02* Veszélyes anyaggal szennyezett abszorbensek, törlőkendők, 194 kg, R1",
+     "ertek": 0.194,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 16. sor (ZKM-2025-020013): 15 02 02* Veszélyes anyaggal szennyezett abszorbensek, törlőkendők, 172 kg, R1",
+     "ertek": 0.172,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 17. sor (ZKM-2025-020014): 12 01 09* Halogénmentes forgácsoló emulziók és oldatok, 1096 kg, D9",
+     "ertek": 1.096,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 27. sor (ZKM-2025-020024): 12 01 09* Halogénmentes forgácsoló emulziók és oldatok, 1085 kg, D9",
+     "ertek": 1.085,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 28. sor (ZKM-2025-020025): 15 02 02* Veszélyes anyaggal szennyezett abszorbensek, törlőkendők, 225 kg, R1",
+     "ertek": 0.225,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 39. sor (ZKM-2025-020036): 12 01 09* Halogénmentes forgácsoló emulziók és oldatok, 1229 kg, D9",
+     "ertek": 1.229,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 40. sor (ZKM-2025-020037): 15 02 02* Veszélyes anyaggal szennyezett abszorbensek, törlőkendők, 181 kg, R1",
+     "ertek": 0.181,
+     "egyseg": "t"
+    }
+   ]
+  },
+  "H03": {
+   "keplet": "H01 − H02",
+   "tetelek": []
+  },
+  "H04": {
+   "keplet": "Σ R2–R11 kezelési kódú tételek",
+   "tetelek": [
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 5. sor (ZKM-2025-020002): 12 01 01 Vasfémreszelék és -forgács, 3.161 t, R4",
+     "ertek": 3.161,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 7. sor (ZKM-2025-020004): 12 01 03 Nemvas fémreszelék és -forgács, 825 kg, R4",
+     "ertek": 0.825,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 8. sor (ZKM-2025-020005): 15 01 01 Papír és karton csomagolási hulladék, 232 kg, R3",
+     "ertek": 0.232,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 11. sor (ZKM-2025-020008): 12 01 01 Vasfémreszelék és -forgács, 4.264 t, R4",
+     "ertek": 4.264,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 12. sor (ZKM-2025-020009): 15 01 01 Papír és karton csomagolási hulladék, 286 kg, R3",
+     "ertek": 0.286,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 14. sor (ZKM-2025-020011): 12 01 03 Nemvas fémreszelék és -forgács, 820 kg, R4",
+     "ertek": 0.82,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 15. sor (ZKM-2025-020012): 12 01 01 Vasfémreszelék és -forgács, 4.29 t, R4",
+     "ertek": 4.29,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 18. sor (ZKM-2025-020015): 12 01 01 Vasfémreszelék és -forgács, 4.173 t, R4",
+     "ertek": 4.173,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 20. sor (ZKM-2025-020017): 15 01 01 Papír és karton csomagolási hulladék, 240 kg, R3",
+     "ertek": 0.24,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 22. sor (ZKM-2025-020019): 12 01 01 Vasfémreszelék és -forgács, 4.343 t, R4",
+     "ertek": 4.343,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 23. sor (ZKM-2025-020020): 12 01 03 Nemvas fémreszelék és -forgács, 731 kg, R4",
+     "ertek": 0.731,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 24. sor (ZKM-2025-020021): 12 01 01 Vasfémreszelék és -forgács, 3.916 t, R4",
+     "ertek": 3.916,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 26. sor (ZKM-2025-020023): 15 01 01 Papír és karton csomagolási hulladék, 252 kg, R3",
+     "ertek": 0.252,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 29. sor (ZKM-2025-020026): 12 01 01 Vasfémreszelék és -forgács, 3.918 t, R4",
+     "ertek": 3.918,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 30. sor (ZKM-2025-020027): 12 01 03 Nemvas fémreszelék és -forgács, 710 kg, R4",
+     "ertek": 0.71,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 33. sor (ZKM-2025-020030): 12 01 01 Vasfémreszelék és -forgács, 3.605 t, R4",
+     "ertek": 3.605,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 34. sor (ZKM-2025-020031): 15 01 01 Papír és karton csomagolási hulladék, 294 kg, R3",
+     "ertek": 0.294,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 36. sor (ZKM-2025-020033): 12 01 03 Nemvas fémreszelék és -forgács, 716 kg, R4",
+     "ertek": 0.716,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 37. sor (ZKM-2025-020034): 12 01 01 Vasfémreszelék és -forgács, 3.638 t, R4",
+     "ertek": 3.638,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 38. sor (ZKM-2025-020035): 12 01 01 Vasfémreszelék és -forgács, 4.272 t, R4",
+     "ertek": 4.272,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 42. sor (ZKM-2025-020039): 12 01 01 Vasfémreszelék és -forgács, 4.656 t, R4",
+     "ertek": 4.656,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 43. sor (ZKM-2025-020040): 12 01 03 Nemvas fémreszelék és -forgács, 766 kg, R4",
+     "ertek": 0.766,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 44. sor (ZKM-2025-020041): 15 01 01 Papír és karton csomagolási hulladék, 236 kg, R3",
+     "ertek": 0.236,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 47. sor (ZKM-2025-020044): 12 01 01 Vasfémreszelék és -forgács, 4.345 t, R4",
+     "ertek": 4.345,
+     "egyseg": "t"
+    }
+   ]
+  },
+  "H05": {
+   "keplet": "Σ R1 kezelési kódú tételek",
+   "tetelek": [
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 6. sor (ZKM-2025-020003): 15 02 02* Veszélyes anyaggal szennyezett abszorbensek, törlőkendők, 194 kg, R1",
+     "ertek": 0.194,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 16. sor (ZKM-2025-020013): 15 02 02* Veszélyes anyaggal szennyezett abszorbensek, törlőkendők, 172 kg, R1",
+     "ertek": 0.172,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 28. sor (ZKM-2025-020025): 15 02 02* Veszélyes anyaggal szennyezett abszorbensek, törlőkendők, 225 kg, R1",
+     "ertek": 0.225,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 40. sor (ZKM-2025-020037): 15 02 02* Veszélyes anyaggal szennyezett abszorbensek, törlőkendők, 181 kg, R1",
+     "ertek": 0.181,
+     "egyseg": "t"
+    }
+   ]
+  },
+  "H06": {
+   "keplet": "Σ D kezelési kódú tételek",
+   "tetelek": [
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 4. sor (ZKM-2025-020001): 12 01 09* Halogénmentes forgácsoló emulziók és oldatok, 1175 kg, D9",
+     "ertek": 1.175,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 9. sor (ZKM-2025-020006): 20 03 01 Egyéb települési hulladék (vegyes), 480 kg, D1",
+     "ertek": 0.48,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 10. sor (ZKM-2025-020007): 20 03 01 Egyéb települési hulladék (vegyes), 540 kg, D1",
+     "ertek": 0.54,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 13. sor (ZKM-2025-020010): 20 03 01 Egyéb települési hulladék (vegyes), 454 kg, D1",
+     "ertek": 0.454,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 17. sor (ZKM-2025-020014): 12 01 09* Halogénmentes forgácsoló emulziók és oldatok, 1096 kg, D9",
+     "ertek": 1.096,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 19. sor (ZKM-2025-020016): 20 03 01 Egyéb települési hulladék (vegyes), 414 kg, D1",
+     "ertek": 0.414,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 21. sor (ZKM-2025-020018): 20 03 01 Egyéb települési hulladék (vegyes), 377 kg, D1",
+     "ertek": 0.377,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 25. sor (ZKM-2025-020022): 20 03 01 Egyéb települési hulladék (vegyes), 383 kg, D1",
+     "ertek": 0.383,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 27. sor (ZKM-2025-020024): 12 01 09* Halogénmentes forgácsoló emulziók és oldatok, 1085 kg, D9",
+     "ertek": 1.085,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 31. sor (ZKM-2025-020028): 20 03 01 Egyéb települési hulladék (vegyes), 456 kg, D1",
+     "ertek": 0.456,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 32. sor (ZKM-2025-020029): 20 03 01 Egyéb települési hulladék (vegyes), 413 kg, D1",
+     "ertek": 0.413,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 35. sor (ZKM-2025-020032): 20 03 01 Egyéb települési hulladék (vegyes), 451 kg, D1",
+     "ertek": 0.451,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 39. sor (ZKM-2025-020036): 12 01 09* Halogénmentes forgácsoló emulziók és oldatok, 1229 kg, D9",
+     "ertek": 1.229,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 41. sor (ZKM-2025-020038): 20 03 01 Egyéb települési hulladék (vegyes), 363 kg, D1",
+     "ertek": 0.363,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 45. sor (ZKM-2025-020042): 20 03 01 Egyéb települési hulladék (vegyes), 454 kg, D1",
+     "ertek": 0.454,
+     "egyseg": "t"
+    },
+    {
+     "fajl": "hulladek/hulladekatadasi_igazolasok_2025.xlsx",
+     "hely": "Szállítások munkalap 46. sor (ZKM-2025-020043): 20 03 01 Egyéb települési hulladék (vegyes), 493 kg, D1",
+     "ertek": 0.493,
+     "egyseg": "t"
+    }
+   ]
+  },
+  "H07": {
+   "keplet": "H04 / H01 × 100",
+   "tetelek": []
+  },
+  "M01": {
+   "keplet": "munkavállalói sorok kilépési dátum nélkül (12.31-én munkaviszonyban)",
+   "tetelek": [
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 4. sor (E02001)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "férfi"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 5. sor (E02002)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "nő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 6. sor (E02003)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "férfi"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 7. sor (E02004)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "férfi"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 8. sor (E02005)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "férfi"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 9. sor (E02006)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "férfi"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 10. sor (E02007)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "férfi"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 11. sor (E02008)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "férfi"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 12. sor (E02009)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "férfi"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 13. sor (E02010)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "férfi"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 14. sor (E02011)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "férfi"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 15. sor (E02012)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "férfi"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 16. sor (E02013)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "férfi"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 17. sor (E02014)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "férfi"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 18. sor (E02015)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "férfi"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 19. sor (E02016)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "férfi"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 20. sor (E02017)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "férfi"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 21. sor (E02018)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "férfi"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 22. sor (E02019)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "férfi"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 23. sor (E02020)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "férfi"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 24. sor (E02021)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "férfi"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 25. sor (E02022)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "nő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 26. sor (E02023)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "férfi"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 27. sor (E02024)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "férfi"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 28. sor (E02025)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "férfi"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 29. sor (E02026)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "férfi"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 30. sor (E02027)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "nő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 31. sor (E02028)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "nő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 32. sor (E02029)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "nő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 33. sor (E02030)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "férfi"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 34. sor (E02031)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "férfi"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 35. sor (E02032)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "férfi"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 36. sor (E02033)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "nő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 37. sor (E02034)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "férfi"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 38. sor (E02035)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "férfi"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 39. sor (E02036)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "férfi"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 40. sor (E02037)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "nő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 41. sor (E02038)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "nő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 42. sor (E02039)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "nő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 43. sor (E02040)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "férfi"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 44. sor (E02041)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "férfi"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 45. sor (E02042)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "férfi"
+    }
+   ]
+  },
+  "M02": {
+   "keplet": "M01 sorai közül nem = férfi",
+   "tetelek": [
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 4. sor (E02001)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 6. sor (E02003)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 7. sor (E02004)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 8. sor (E02005)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 9. sor (E02006)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 10. sor (E02007)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 11. sor (E02008)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 12. sor (E02009)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 13. sor (E02010)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 14. sor (E02011)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 15. sor (E02012)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 16. sor (E02013)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 17. sor (E02014)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 18. sor (E02015)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 19. sor (E02016)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 20. sor (E02017)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 21. sor (E02018)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 22. sor (E02019)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 23. sor (E02020)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 24. sor (E02021)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 26. sor (E02023)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 27. sor (E02024)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 28. sor (E02025)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 29. sor (E02026)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 33. sor (E02030)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 34. sor (E02031)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 35. sor (E02032)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 37. sor (E02034)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 38. sor (E02035)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 39. sor (E02036)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 43. sor (E02040)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 44. sor (E02041)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 45. sor (E02042)",
+     "ertek": 1,
+     "egyseg": "fő"
+    }
+   ]
+  },
+  "M03": {
+   "keplet": "M01 sorai közül nem = nő",
+   "tetelek": [
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 5. sor (E02002)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 25. sor (E02022)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 30. sor (E02027)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 31. sor (E02028)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 32. sor (E02029)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 36. sor (E02033)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 40. sor (E02037)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 41. sor (E02038)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 42. sor (E02039)",
+     "ertek": 1,
+     "egyseg": "fő"
+    }
+   ]
+  },
+  "M04": {
+   "keplet": "M03 / M01 × 100",
+   "tetelek": []
+  },
+  "M05": {
+   "keplet": "M01 sorai: határozatlan",
+   "tetelek": [
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 4. sor (E02001)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 5. sor (E02002)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 6. sor (E02003)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 7. sor (E02004)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 8. sor (E02005)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 9. sor (E02006)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 10. sor (E02007)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 11. sor (E02008)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 12. sor (E02009)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 13. sor (E02010)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 14. sor (E02011)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 15. sor (E02012)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 16. sor (E02013)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 18. sor (E02015)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 19. sor (E02016)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 20. sor (E02017)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 21. sor (E02018)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 22. sor (E02019)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 24. sor (E02021)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 25. sor (E02022)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 26. sor (E02023)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 27. sor (E02024)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 29. sor (E02026)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 31. sor (E02028)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 32. sor (E02029)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 33. sor (E02030)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 34. sor (E02031)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 35. sor (E02032)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 36. sor (E02033)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 37. sor (E02034)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 39. sor (E02036)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 40. sor (E02037)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 43. sor (E02040)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 44. sor (E02041)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 45. sor (E02042)",
+     "ertek": 1,
+     "egyseg": "fő"
+    }
+   ]
+  },
+  "M06": {
+   "keplet": "M01 sorai: határozott",
+   "tetelek": [
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 17. sor (E02014)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 23. sor (E02020)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 28. sor (E02025)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 30. sor (E02027)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 38. sor (E02035)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 41. sor (E02038)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 42. sor (E02039)",
+     "ertek": 1,
+     "egyseg": "fő"
+    }
+   ]
+  },
+  "M07": {
+   "keplet": "M01 sorai: heti munkaóra ≥ 40",
+   "tetelek": [
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 4. sor (E02001)",
+     "ertek": 40,
+     "egyseg": "óra/hét"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 5. sor (E02002)",
+     "ertek": 40,
+     "egyseg": "óra/hét"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 6. sor (E02003)",
+     "ertek": 40,
+     "egyseg": "óra/hét"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 7. sor (E02004)",
+     "ertek": 40,
+     "egyseg": "óra/hét"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 8. sor (E02005)",
+     "ertek": 40,
+     "egyseg": "óra/hét"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 9. sor (E02006)",
+     "ertek": 40,
+     "egyseg": "óra/hét"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 10. sor (E02007)",
+     "ertek": 40,
+     "egyseg": "óra/hét"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 11. sor (E02008)",
+     "ertek": 40,
+     "egyseg": "óra/hét"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 12. sor (E02009)",
+     "ertek": 40,
+     "egyseg": "óra/hét"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 13. sor (E02010)",
+     "ertek": 40,
+     "egyseg": "óra/hét"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 14. sor (E02011)",
+     "ertek": 40,
+     "egyseg": "óra/hét"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 15. sor (E02012)",
+     "ertek": 40,
+     "egyseg": "óra/hét"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 16. sor (E02013)",
+     "ertek": 40,
+     "egyseg": "óra/hét"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 17. sor (E02014)",
+     "ertek": 40,
+     "egyseg": "óra/hét"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 18. sor (E02015)",
+     "ertek": 40,
+     "egyseg": "óra/hét"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 19. sor (E02016)",
+     "ertek": 40,
+     "egyseg": "óra/hét"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 20. sor (E02017)",
+     "ertek": 40,
+     "egyseg": "óra/hét"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 21. sor (E02018)",
+     "ertek": 40,
+     "egyseg": "óra/hét"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 22. sor (E02019)",
+     "ertek": 40,
+     "egyseg": "óra/hét"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 23. sor (E02020)",
+     "ertek": 40,
+     "egyseg": "óra/hét"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 24. sor (E02021)",
+     "ertek": 40,
+     "egyseg": "óra/hét"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 25. sor (E02022)",
+     "ertek": 40,
+     "egyseg": "óra/hét"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 26. sor (E02023)",
+     "ertek": 40,
+     "egyseg": "óra/hét"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 27. sor (E02024)",
+     "ertek": 40,
+     "egyseg": "óra/hét"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 28. sor (E02025)",
+     "ertek": 40,
+     "egyseg": "óra/hét"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 29. sor (E02026)",
+     "ertek": 40,
+     "egyseg": "óra/hét"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 30. sor (E02027)",
+     "ertek": 40,
+     "egyseg": "óra/hét"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 31. sor (E02028)",
+     "ertek": 40,
+     "egyseg": "óra/hét"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 32. sor (E02029)",
+     "ertek": 40,
+     "egyseg": "óra/hét"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 33. sor (E02030)",
+     "ertek": 40,
+     "egyseg": "óra/hét"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 34. sor (E02031)",
+     "ertek": 40,
+     "egyseg": "óra/hét"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 35. sor (E02032)",
+     "ertek": 40,
+     "egyseg": "óra/hét"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 36. sor (E02033)",
+     "ertek": 40,
+     "egyseg": "óra/hét"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 37. sor (E02034)",
+     "ertek": 40,
+     "egyseg": "óra/hét"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 38. sor (E02035)",
+     "ertek": 40,
+     "egyseg": "óra/hét"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 39. sor (E02036)",
+     "ertek": 40,
+     "egyseg": "óra/hét"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 40. sor (E02037)",
+     "ertek": 40,
+     "egyseg": "óra/hét"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 41. sor (E02038)",
+     "ertek": 40,
+     "egyseg": "óra/hét"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 42. sor (E02039)",
+     "ertek": 40,
+     "egyseg": "óra/hét"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 43. sor (E02040)",
+     "ertek": 40,
+     "egyseg": "óra/hét"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 44. sor (E02041)",
+     "ertek": 40,
+     "egyseg": "óra/hét"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 45. sor (E02042)",
+     "ertek": 40,
+     "egyseg": "óra/hét"
+    }
+   ]
+  },
+  "M08": {
+   "keplet": "M01 sorai: heti munkaóra < 40",
+   "tetelek": []
+  },
+  "M09": {
+   "keplet": "sorok, amelyek kilépési dátuma a tárgyévre esik",
+   "tetelek": [
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 46. sor (E02019K)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "kilépés 2025.04.15."
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 47. sor (E02002K)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "kilépés 2025.04.27."
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 48. sor (E02014K)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "kilépés 2025.04.16."
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 49. sor (E02036K)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "kilépés 2025.08.11."
+    }
+   ]
+  },
+  "M10": {
+   "keplet": "M09 / ((nyitó létszám 01.01. = 41 + záró létszám 12.31. = 42) / 2) × 100",
+   "tetelek": [
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 5. sor (E02002)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "nyitó létszám (belépés 2006.02.19.)"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 6. sor (E02003)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "nyitó létszám (belépés 2015.11.21.)"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 7. sor (E02004)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "nyitó létszám (belépés 2011.10.23.)"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 8. sor (E02005)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "nyitó létszám (belépés 2020.07.04.)"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 9. sor (E02006)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "nyitó létszám (belépés 2021.02.08.)"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 10. sor (E02007)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "nyitó létszám (belépés 2014.09.17.)"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 11. sor (E02008)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "nyitó létszám (belépés 2008.12.23.)"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 12. sor (E02009)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "nyitó létszám (belépés 2024.01.20.)"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 13. sor (E02010)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "nyitó létszám (belépés 2012.06.17.)"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 14. sor (E02011)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "nyitó létszám (belépés 2022.04.28.)"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 15. sor (E02012)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "nyitó létszám (belépés 2012.08.07.)"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 16. sor (E02013)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "nyitó létszám (belépés 2010.01.08.)"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 17. sor (E02014)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "nyitó létszám (belépés 2007.07.09.)"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 18. sor (E02015)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "nyitó létszám (belépés 2017.05.02.)"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 20. sor (E02017)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "nyitó létszám (belépés 2009.11.21.)"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 21. sor (E02018)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "nyitó létszám (belépés 2013.08.04.)"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 22. sor (E02019)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "nyitó létszám (belépés 2009.03.19.)"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 23. sor (E02020)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "nyitó létszám (belépés 2005.06.22.)"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 24. sor (E02021)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "nyitó létszám (belépés 2019.04.27.)"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 25. sor (E02022)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "nyitó létszám (belépés 2013.02.10.)"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 26. sor (E02023)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "nyitó létszám (belépés 2012.04.13.)"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 27. sor (E02024)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "nyitó létszám (belépés 2010.10.26.)"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 28. sor (E02025)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "nyitó létszám (belépés 2007.09.19.)"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 29. sor (E02026)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "nyitó létszám (belépés 2013.11.02.)"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 30. sor (E02027)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "nyitó létszám (belépés 2019.12.19.)"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 31. sor (E02028)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "nyitó létszám (belépés 2024.06.12.)"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 32. sor (E02029)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "nyitó létszám (belépés 2009.05.03.)"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 33. sor (E02030)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "nyitó létszám (belépés 2019.08.21.)"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 35. sor (E02032)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "nyitó létszám (belépés 2006.04.01.)"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 36. sor (E02033)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "nyitó létszám (belépés 2011.07.26.)"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 37. sor (E02034)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "nyitó létszám (belépés 2013.01.23.)"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 38. sor (E02035)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "nyitó létszám (belépés 2005.11.25.)"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 40. sor (E02037)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "nyitó létszám (belépés 2024.05.11.)"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 41. sor (E02038)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "nyitó létszám (belépés 2021.12.03.)"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 42. sor (E02039)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "nyitó létszám (belépés 2005.02.18.)"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 43. sor (E02040)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "nyitó létszám (belépés 2009.09.10.)"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 45. sor (E02042)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "nyitó létszám (belépés 2009.01.03.)"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 46. sor (E02019K)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "nyitó létszám (belépés 2009.03.19., kilépés 2025.04.15.)"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 47. sor (E02002K)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "nyitó létszám (belépés 2006.02.19., kilépés 2025.04.27.)"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 48. sor (E02014K)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "nyitó létszám (belépés 2007.07.09., kilépés 2025.04.16.)"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 49. sor (E02036K)",
+     "ertek": 1,
+     "egyseg": "fő",
+     "megjegyzes": "nyitó létszám (belépés 2009.04.05., kilépés 2025.08.11.)"
+    }
+   ]
+  },
+  "J01": {
+   "keplet": "minden év végi munkavállaló alapbére ≥ 290 800 Ft × (heti óra / 40)",
+   "tetelek": []
+  },
+  "J02": {
+   "keplet": "(férfi átlagos órabér 3 361,28 − női átlagos órabér 2 686,99) / férfi × 100; órabér = alapbér / (heti óra × 52 / 12)",
+   "tetelek": [
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 4. sor (E02001)",
+     "ertek": 3047.307692307692,
+     "egyseg": "Ft/óra",
+     "megjegyzes": "férfi, alapbér 528 200 Ft, heti 40 óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 5. sor (E02002)",
+     "ertek": 2837.3076923076924,
+     "egyseg": "Ft/óra",
+     "megjegyzes": "nő, alapbér 491 800 Ft, heti 40 óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 6. sor (E02003)",
+     "ertek": 3122.307692307692,
+     "egyseg": "Ft/óra",
+     "megjegyzes": "férfi, alapbér 541 200 Ft, heti 40 óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 7. sor (E02004)",
+     "ertek": 2850.576923076923,
+     "egyseg": "Ft/óra",
+     "megjegyzes": "férfi, alapbér 494 100 Ft, heti 40 óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 8. sor (E02005)",
+     "ertek": 3194.4230769230767,
+     "egyseg": "Ft/óra",
+     "megjegyzes": "férfi, alapbér 553 700 Ft, heti 40 óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 9. sor (E02006)",
+     "ertek": 2867.3076923076924,
+     "egyseg": "Ft/óra",
+     "megjegyzes": "férfi, alapbér 497 000 Ft, heti 40 óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 10. sor (E02007)",
+     "ertek": 2902.5,
+     "egyseg": "Ft/óra",
+     "megjegyzes": "férfi, alapbér 503 100 Ft, heti 40 óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 11. sor (E02008)",
+     "ertek": 3006.9230769230767,
+     "egyseg": "Ft/óra",
+     "megjegyzes": "férfi, alapbér 521 200 Ft, heti 40 óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 12. sor (E02009)",
+     "ertek": 3146.5384615384614,
+     "egyseg": "Ft/óra",
+     "megjegyzes": "férfi, alapbér 545 400 Ft, heti 40 óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 13. sor (E02010)",
+     "ertek": 2897.8846153846152,
+     "egyseg": "Ft/óra",
+     "megjegyzes": "férfi, alapbér 502 300 Ft, heti 40 óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 14. sor (E02011)",
+     "ertek": 3070.961538461538,
+     "egyseg": "Ft/óra",
+     "megjegyzes": "férfi, alapbér 532 300 Ft, heti 40 óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 15. sor (E02012)",
+     "ertek": 3098.653846153846,
+     "egyseg": "Ft/óra",
+     "megjegyzes": "férfi, alapbér 537 100 Ft, heti 40 óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 16. sor (E02013)",
+     "ertek": 3115.3846153846152,
+     "egyseg": "Ft/óra",
+     "megjegyzes": "férfi, alapbér 540 000 Ft, heti 40 óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 17. sor (E02014)",
+     "ertek": 3028.2692307692305,
+     "egyseg": "Ft/óra",
+     "megjegyzes": "férfi, alapbér 524 900 Ft, heti 40 óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 18. sor (E02015)",
+     "ertek": 2955,
+     "egyseg": "Ft/óra",
+     "megjegyzes": "férfi, alapbér 512 200 Ft, heti 40 óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 19. sor (E02016)",
+     "ertek": 3169.0384615384614,
+     "egyseg": "Ft/óra",
+     "megjegyzes": "férfi, alapbér 549 300 Ft, heti 40 óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 20. sor (E02017)",
+     "ertek": 2953.2692307692305,
+     "egyseg": "Ft/óra",
+     "megjegyzes": "férfi, alapbér 511 900 Ft, heti 40 óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 21. sor (E02018)",
+     "ertek": 3079.6153846153843,
+     "egyseg": "Ft/óra",
+     "megjegyzes": "férfi, alapbér 533 800 Ft, heti 40 óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 22. sor (E02019)",
+     "ertek": 2676.346153846154,
+     "egyseg": "Ft/óra",
+     "megjegyzes": "férfi, alapbér 463 900 Ft, heti 40 óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 23. sor (E02020)",
+     "ertek": 2664.8076923076924,
+     "egyseg": "Ft/óra",
+     "megjegyzes": "férfi, alapbér 461 900 Ft, heti 40 óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 24. sor (E02021)",
+     "ertek": 2947.5,
+     "egyseg": "Ft/óra",
+     "megjegyzes": "férfi, alapbér 510 900 Ft, heti 40 óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 25. sor (E02022)",
+     "ertek": 2916.9230769230767,
+     "egyseg": "Ft/óra",
+     "megjegyzes": "nő, alapbér 505 600 Ft, heti 40 óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 26. sor (E02023)",
+     "ertek": 2883.461538461538,
+     "egyseg": "Ft/óra",
+     "megjegyzes": "férfi, alapbér 499 800 Ft, heti 40 óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 27. sor (E02024)",
+     "ertek": 3049.0384615384614,
+     "egyseg": "Ft/óra",
+     "megjegyzes": "férfi, alapbér 528 500 Ft, heti 40 óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 28. sor (E02025)",
+     "ertek": 2977.5,
+     "egyseg": "Ft/óra",
+     "megjegyzes": "férfi, alapbér 516 100 Ft, heti 40 óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 29. sor (E02026)",
+     "ertek": 2657.8846153846152,
+     "egyseg": "Ft/óra",
+     "megjegyzes": "férfi, alapbér 460 700 Ft, heti 40 óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 30. sor (E02027)",
+     "ertek": 2625,
+     "egyseg": "Ft/óra",
+     "megjegyzes": "nő, alapbér 455 000 Ft, heti 40 óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 31. sor (E02028)",
+     "ertek": 2725.3846153846152,
+     "egyseg": "Ft/óra",
+     "megjegyzes": "nő, alapbér 472 400 Ft, heti 40 óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 32. sor (E02029)",
+     "ertek": 2508.461538461538,
+     "egyseg": "Ft/óra",
+     "megjegyzes": "nő, alapbér 434 800 Ft, heti 40 óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 33. sor (E02030)",
+     "ertek": 2874.230769230769,
+     "egyseg": "Ft/óra",
+     "megjegyzes": "férfi, alapbér 498 200 Ft, heti 40 óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 34. sor (E02031)",
+     "ertek": 2430,
+     "egyseg": "Ft/óra",
+     "megjegyzes": "férfi, alapbér 421 200 Ft, heti 40 óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 35. sor (E02032)",
+     "ertek": 2255.1923076923076,
+     "egyseg": "Ft/óra",
+     "megjegyzes": "férfi, alapbér 390 900 Ft, heti 40 óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 36. sor (E02033)",
+     "ertek": 2126.5384615384614,
+     "egyseg": "Ft/óra",
+     "megjegyzes": "nő, alapbér 368 600 Ft, heti 40 óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 37. sor (E02034)",
+     "ertek": 3910.961538461538,
+     "egyseg": "Ft/óra",
+     "megjegyzes": "férfi, alapbér 677 900 Ft, heti 40 óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 38. sor (E02035)",
+     "ertek": 3834.807692307692,
+     "egyseg": "Ft/óra",
+     "megjegyzes": "férfi, alapbér 664 700 Ft, heti 40 óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 39. sor (E02036)",
+     "ertek": 3585,
+     "egyseg": "Ft/óra",
+     "megjegyzes": "férfi, alapbér 621 400 Ft, heti 40 óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 40. sor (E02037)",
+     "ertek": 3632.8846153846152,
+     "egyseg": "Ft/óra",
+     "megjegyzes": "nő, alapbér 629 700 Ft, heti 40 óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 41. sor (E02038)",
+     "ertek": 2511.9230769230767,
+     "egyseg": "Ft/óra",
+     "megjegyzes": "nő, alapbér 435 400 Ft, heti 40 óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 42. sor (E02039)",
+     "ertek": 2298.461538461538,
+     "egyseg": "Ft/óra",
+     "megjegyzes": "nő, alapbér 398 400 Ft, heti 40 óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 43. sor (E02040)",
+     "ertek": 6738.461538461538,
+     "egyseg": "Ft/óra",
+     "megjegyzes": "férfi, alapbér 1 168 000 Ft, heti 40 óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 44. sor (E02041)",
+     "ertek": 6992.307692307692,
+     "egyseg": "Ft/óra",
+     "megjegyzes": "férfi, alapbér 1 212 000 Ft, heti 40 óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 45. sor (E02042)",
+     "ertek": 6938.653846153846,
+     "egyseg": "Ft/óra",
+     "megjegyzes": "férfi, alapbér 1 202 700 Ft, heti 40 óra"
+    }
+   ]
+  },
+  "J03": {
+   "keplet": "kollektív szerződés hatálya alá tartozók / M01 × 100",
+   "tetelek": [
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 4. sor (E02001)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 5. sor (E02002)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 6. sor (E02003)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 7. sor (E02004)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 8. sor (E02005)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 9. sor (E02006)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 10. sor (E02007)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 11. sor (E02008)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 12. sor (E02009)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 13. sor (E02010)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 14. sor (E02011)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 15. sor (E02012)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 16. sor (E02013)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 17. sor (E02014)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 18. sor (E02015)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 19. sor (E02016)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 20. sor (E02017)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 21. sor (E02018)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 22. sor (E02019)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 23. sor (E02020)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 24. sor (E02021)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 25. sor (E02022)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 26. sor (E02023)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 27. sor (E02024)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 28. sor (E02025)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 29. sor (E02026)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 30. sor (E02027)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 31. sor (E02028)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 32. sor (E02029)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 33. sor (E02030)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 34. sor (E02031)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 35. sor (E02032)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 36. sor (E02033)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 37. sor (E02034)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 38. sor (E02035)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 39. sor (E02036)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 40. sor (E02037)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 41. sor (E02038)",
+     "ertek": 1,
+     "egyseg": "fő"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 42. sor (E02039)",
+     "ertek": 1,
+     "egyseg": "fő"
+    }
+   ]
+  },
+  "J04": {
+   "keplet": "férfiak képzési óráinak átlaga (év végi állomány)",
+   "tetelek": [
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 4. sor (E02001)",
+     "ertek": 24,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 6. sor (E02003)",
+     "ertek": 4,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 7. sor (E02004)",
+     "ertek": 4,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 8. sor (E02005)",
+     "ertek": 24,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 9. sor (E02006)",
+     "ertek": 8,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 10. sor (E02007)",
+     "ertek": 8,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 11. sor (E02008)",
+     "ertek": 40,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 12. sor (E02009)",
+     "ertek": 40,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 13. sor (E02010)",
+     "ertek": 4,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 14. sor (E02011)",
+     "ertek": 8,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 15. sor (E02012)",
+     "ertek": 0,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 16. sor (E02013)",
+     "ertek": 16,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 17. sor (E02014)",
+     "ertek": 8,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 18. sor (E02015)",
+     "ertek": 24,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 19. sor (E02016)",
+     "ertek": 16,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 20. sor (E02017)",
+     "ertek": 0,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 21. sor (E02018)",
+     "ertek": 8,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 22. sor (E02019)",
+     "ertek": 8,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 23. sor (E02020)",
+     "ertek": 0,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 24. sor (E02021)",
+     "ertek": 40,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 26. sor (E02023)",
+     "ertek": 24,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 27. sor (E02024)",
+     "ertek": 8,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 28. sor (E02025)",
+     "ertek": 8,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 29. sor (E02026)",
+     "ertek": 24,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 33. sor (E02030)",
+     "ertek": 16,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 34. sor (E02031)",
+     "ertek": 8,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 35. sor (E02032)",
+     "ertek": 16,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 37. sor (E02034)",
+     "ertek": 40,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 38. sor (E02035)",
+     "ertek": 24,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 39. sor (E02036)",
+     "ertek": 16,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 43. sor (E02040)",
+     "ertek": 8,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 44. sor (E02041)",
+     "ertek": 8,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 45. sor (E02042)",
+     "ertek": 8,
+     "egyseg": "óra"
+    }
+   ]
+  },
+  "J05": {
+   "keplet": "nők képzési óráinak átlaga (év végi állomány)",
+   "tetelek": [
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 5. sor (E02002)",
+     "ertek": 24,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 25. sor (E02022)",
+     "ertek": 40,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 30. sor (E02027)",
+     "ertek": 4,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 31. sor (E02028)",
+     "ertek": 24,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 32. sor (E02029)",
+     "ertek": 4,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 36. sor (E02033)",
+     "ertek": 40,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 40. sor (E02037)",
+     "ertek": 4,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 41. sor (E02038)",
+     "ertek": 4,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 42. sor (E02039)",
+     "ertek": 16,
+     "egyseg": "óra"
+    }
+   ]
+  },
+  "J06": {
+   "keplet": "összes képzési óra / M01",
+   "tetelek": [
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 4. sor (E02001)",
+     "ertek": 24,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 5. sor (E02002)",
+     "ertek": 24,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 6. sor (E02003)",
+     "ertek": 4,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 7. sor (E02004)",
+     "ertek": 4,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 8. sor (E02005)",
+     "ertek": 24,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 9. sor (E02006)",
+     "ertek": 8,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 10. sor (E02007)",
+     "ertek": 8,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 11. sor (E02008)",
+     "ertek": 40,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 12. sor (E02009)",
+     "ertek": 40,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 13. sor (E02010)",
+     "ertek": 4,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 14. sor (E02011)",
+     "ertek": 8,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 15. sor (E02012)",
+     "ertek": 0,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 16. sor (E02013)",
+     "ertek": 16,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 17. sor (E02014)",
+     "ertek": 8,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 18. sor (E02015)",
+     "ertek": 24,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 19. sor (E02016)",
+     "ertek": 16,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 20. sor (E02017)",
+     "ertek": 0,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 21. sor (E02018)",
+     "ertek": 8,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 22. sor (E02019)",
+     "ertek": 8,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 23. sor (E02020)",
+     "ertek": 0,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 24. sor (E02021)",
+     "ertek": 40,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 25. sor (E02022)",
+     "ertek": 40,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 26. sor (E02023)",
+     "ertek": 24,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 27. sor (E02024)",
+     "ertek": 8,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 28. sor (E02025)",
+     "ertek": 8,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 29. sor (E02026)",
+     "ertek": 24,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 30. sor (E02027)",
+     "ertek": 4,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 31. sor (E02028)",
+     "ertek": 24,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 32. sor (E02029)",
+     "ertek": 4,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 33. sor (E02030)",
+     "ertek": 16,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 34. sor (E02031)",
+     "ertek": 8,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 35. sor (E02032)",
+     "ertek": 16,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 36. sor (E02033)",
+     "ertek": 40,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 37. sor (E02034)",
+     "ertek": 40,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 38. sor (E02035)",
+     "ertek": 24,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 39. sor (E02036)",
+     "ertek": 16,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 40. sor (E02037)",
+     "ertek": 4,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 41. sor (E02038)",
+     "ertek": 4,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 42. sor (E02039)",
+     "ertek": 16,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 43. sor (E02040)",
+     "ertek": 8,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 44. sor (E02041)",
+     "ertek": 8,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Munkavállalók munkalap 45. sor (E02042)",
+     "ertek": 8,
+     "egyseg": "óra"
+    }
+   ]
+  },
+  "S03": {
+   "keplet": "Σ havi ledolgozott órák (munkaidő-nyilvántartás)",
+   "tetelek": [
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Ledolgozott órák munkalap 2. sor (január)",
+     "ertek": 6571,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Ledolgozott órák munkalap 3. sor (február)",
+     "ertek": 6110,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Ledolgozott órák munkalap 4. sor (március)",
+     "ertek": 6811,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Ledolgozott órák munkalap 5. sor (április)",
+     "ertek": 6461,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Ledolgozott órák munkalap 6. sor (május)",
+     "ertek": 6390,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Ledolgozott órák munkalap 7. sor (június)",
+     "ertek": 6171,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Ledolgozott órák munkalap 8. sor (július)",
+     "ertek": 6499,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Ledolgozott órák munkalap 9. sor (augusztus)",
+     "ertek": 6514,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Ledolgozott órák munkalap 10. sor (szeptember)",
+     "ertek": 6405,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Ledolgozott órák munkalap 11. sor (október)",
+     "ertek": 6703,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Ledolgozott órák munkalap 12. sor (november)",
+     "ertek": 6489,
+     "egyseg": "óra"
+    },
+    {
+     "fajl": "hr/berszamfejtesi_letszam_osszesito_2025.xlsx",
+     "hely": "Ledolgozott órák munkalap 13. sor (december)",
+     "ertek": 6707,
+     "egyseg": "óra"
+    }
+   ]
+  },
+  "S01": {
+   "keplet": "nyilvántartás tételei legalább 1 nap munkaképtelenséggel (a „csak elsősegély” esemény nem baleset)",
+   "tetelek": [
+    {
+     "fajl": "hr/munkabaleseti_nyilvantartas_2025.xlsx",
+     "hely": "Munkabalesetek munkalap 4. sor: 2025-02-11 Vágott seb a kézfejen forgácseltávolításkor (12 nap)",
+     "ertek": 1,
+     "egyseg": "db"
+    },
+    {
+     "fajl": "hr/munkabaleseti_nyilvantartas_2025.xlsx",
+     "hely": "Munkabalesetek munkalap 5. sor: 2025-06-02 Csak elsősegély: kisebb horzsolás, munkaképtelenség nem volt (esemény, nem munka (0 nap)",
+     "ertek": 0,
+     "egyseg": "db",
+     "megjegyzes": "esemény (elsősegély / 0 nap) – nem munkabaleset"
+    },
+    {
+     "fajl": "hr/munkabaleseti_nyilvantartas_2025.xlsx",
+     "hely": "Munkabalesetek munkalap 6. sor: 2025-10-23 Lábfej-zúzódás leeső munkadarab miatt (3 nap)",
+     "ertek": 1,
+     "egyseg": "db"
+    }
+   ]
+  },
+  "S02": {
+   "keplet": "halálos kimenetelű balesetek",
+   "tetelek": []
+  },
+  "S04": {
+   "keplet": "S01 / S03 × 1 000 000",
+   "tetelek": []
+  },
+  "P01": {
+   "keplet": "tulajdonosi válasz",
+   "tetelek": [
+    {
+     "fajl": null,
+     "hely": "kérdés P01: Van írásos környezetvédelmi szabályzatuk vagy politikájuk?",
+     "ertek": true,
+     "egyseg": ""
+    }
+   ]
+  },
+  "P02": {
+   "keplet": "tulajdonosi válasz",
+   "tetelek": [
+    {
+     "fajl": null,
+     "hely": "kérdés P02: Van tanúsított környezetirányítási rendszerük (ISO 14001)?",
+     "ertek": false,
+     "egyseg": ""
+    }
+   ]
+  },
+  "P03": {
+   "keplet": "tulajdonosi válasz",
+   "tetelek": [
+    {
+     "fajl": null,
+     "hely": "kérdés P03: Van írásos munkavédelmi szabályzatuk?",
+     "ertek": true,
+     "egyseg": ""
+    }
+   ]
+  },
+  "P04": {
+   "keplet": "tulajdonosi válasz",
+   "tetelek": [
+    {
+     "fajl": null,
+     "hely": "kérdés P04: Van etikai kódexük vagy korrupcióellenes szabályzatuk?",
+     "ertek": true,
+     "egyseg": ""
+    }
+   ]
+  },
+  "P05": {
+   "keplet": "tulajdonosi válasz",
+   "tetelek": [
+    {
+     "fajl": null,
+     "hely": "kérdés P05: Működtetnek visszaélés-bejelentési rendszert?",
+     "ertek": false,
+     "egyseg": ""
+    }
+   ]
+  },
+  "P06": {
+   "keplet": "tulajdonosi válasz",
+   "tetelek": [
+    {
+     "fajl": null,
+     "hely": "kérdés P06: Van beszállítói magatartási kódexük?",
+     "ertek": true,
+     "egyseg": ""
+    }
+   ]
+  },
+  "C01": {
+   "keplet": "tulajdonosi válasz",
+   "tetelek": [
+    {
+     "fajl": null,
+     "hely": "kérdés C01: Hány korrupció vagy vesztegetés miatti jogerős elítélés volt a cég ellen (db)?",
+     "ertek": 0,
+     "egyseg": ""
+    }
+   ]
+  },
+  "C02": {
+   "keplet": "tulajdonosi válasz",
+   "tetelek": [
+    {
+     "fajl": null,
+     "hely": "kérdés C02: Mekkora összegű korrupció vagy vesztegetés miatti bírságot szabtak ki (Ft)?",
+     "ertek": 0,
+     "egyseg": ""
+    }
+   ]
+  },
+  "T03": {
+   "keplet": "tulajdonosi válasz",
+   "tetelek": [
+    {
+     "fajl": null,
+     "hely": "kérdés T03: A telephely 1 km-en belül van védett természeti területhez (pl. Natura 2000)?",
+     "ertek": false,
+     "egyseg": ""
+    }
+   ]
+  }
+ },
+ "kerdesek": [
+  {
+   "id": "P01",
+   "kerdes": "Van írásos környezetvédelmi szabályzatuk vagy politikájuk?",
+   "tipus": "igen_nem",
+   "mezok": [
+    "P01"
+   ],
+   "kotelezo": true,
+   "ok": "Dokumentumból nem állapítható meg – a tulajdonos válasza kell.",
+   "valasz": true
+  },
+  {
+   "id": "P02",
+   "kerdes": "Van tanúsított környezetirányítási rendszerük (ISO 14001)?",
+   "tipus": "igen_nem",
+   "mezok": [
+    "P02"
+   ],
+   "kotelezo": true,
+   "ok": "Dokumentumból nem állapítható meg – a tulajdonos válasza kell.",
+   "valasz": false
+  },
+  {
+   "id": "P03",
+   "kerdes": "Van írásos munkavédelmi szabályzatuk?",
+   "tipus": "igen_nem",
+   "mezok": [
+    "P03"
+   ],
+   "kotelezo": true,
+   "ok": "Dokumentumból nem állapítható meg – a tulajdonos válasza kell.",
+   "valasz": true
+  },
+  {
+   "id": "P04",
+   "kerdes": "Van etikai kódexük vagy korrupcióellenes szabályzatuk?",
+   "tipus": "igen_nem",
+   "mezok": [
+    "P04"
+   ],
+   "kotelezo": true,
+   "ok": "Dokumentumból nem állapítható meg – a tulajdonos válasza kell.",
+   "valasz": true
+  },
+  {
+   "id": "P05",
+   "kerdes": "Működtetnek visszaélés-bejelentési rendszert?",
+   "tipus": "igen_nem",
+   "mezok": [
+    "P05"
+   ],
+   "kotelezo": true,
+   "ok": "Dokumentumból nem állapítható meg – a tulajdonos válasza kell.",
+   "valasz": false
+  },
+  {
+   "id": "P06",
+   "kerdes": "Van beszállítói magatartási kódexük?",
+   "tipus": "igen_nem",
+   "mezok": [
+    "P06"
+   ],
+   "kotelezo": true,
+   "ok": "Dokumentumból nem állapítható meg – a tulajdonos válasza kell.",
+   "valasz": true
+  },
+  {
+   "id": "C01",
+   "kerdes": "Hány korrupció vagy vesztegetés miatti jogerős elítélés volt a cég ellen (db)?",
+   "tipus": "szam",
+   "mezok": [
+    "C01"
+   ],
+   "kotelezo": true,
+   "ok": "Dokumentumból nem állapítható meg – a tulajdonos válasza kell.",
+   "valasz": 0
+  },
+  {
+   "id": "C02",
+   "kerdes": "Mekkora összegű korrupció vagy vesztegetés miatti bírságot szabtak ki (Ft)?",
+   "tipus": "szam",
+   "mezok": [
+    "C02"
+   ],
+   "kotelezo": true,
+   "ok": "Dokumentumból nem állapítható meg – a tulajdonos válasza kell.",
+   "valasz": 0
+  },
+  {
+   "id": "T03",
+   "kerdes": "A telephely 1 km-en belül van védett természeti területhez (pl. Natura 2000)?",
+   "tipus": "igen_nem",
+   "mezok": [
+    "T03"
+   ],
+   "kotelezo": true,
+   "ok": "Dokumentumból nem állapítható meg – a tulajdonos válasza kell.",
+   "valasz": false
+  }
+ ],
+ "hianyzoValaszok": [],
+ "figyelmeztetesek": []
+}

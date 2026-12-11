@@ -1,0 +1,10 @@
+## sheet Flotta
+["Precízfém Kft. – gépjármű- és gépflotta nyilvántartás (2025.12.31.)","","","",""]
+["","","","",""]
+["Rendszám / azonosító","Típus","Üzemanyag","Tulajdonviszony","Gyártási év"]
+["MNT-201","Toyota Corolla (személyautó)","benzin","saját",2021]
+["MNT-202","Toyota Corolla (személyautó)","benzin","lízing",2023]
+["MNT-203","Iveco Daily (kisteherautó)","gázolaj","saját",2018]
+["TARGONCA-1","Linde H25 targonca","PB-gáz (palackos)","saját",2016]
+["","","","",""]
+["FIKTÍV MINTAADAT – MKIK AI HACKATON","","","",""]

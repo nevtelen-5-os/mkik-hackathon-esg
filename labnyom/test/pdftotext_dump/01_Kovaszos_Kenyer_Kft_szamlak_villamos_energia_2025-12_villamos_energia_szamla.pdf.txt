@@ -1,0 +1,39 @@
+                         FIKTÍV MINTAADAT – MKIK AI HACKATON – NEM VALÓS DOKUMENTUM
+
+
+
+  Duna-Tisza Minta Energia Zrt.
+  1095 Budapest, Mintakapu u. 1.
+  Adószám: 99999626-2-41 (fiktív)
+
+
+  Villamosenergia-számla
+  Számla sorszáma                          DTM-2025-0101012
+  Számla kelte                             2026.01.06.
+  Fizetési határidő                        2026.01.21.
+  Vevő                                     Kovászos Kenyér Kft.
+                                           6000 Kecskemét, Sütőház utca 14.
+                                           Adószám: 99100071-2-03
+  Felhasználási hely                       6000 Kecskemét, Sütőház utca 14.
+  POD azonosító                            HU000130F11-S3724953954
+  Mérő gyári száma                         89918134
+  Elszámolási időszak                      2025.12.01. – 2025.12.31.
+  Nyitó mérőállás                          286 972 kWh
+  Záró mérőállás                           293 586 kWh
+  Elszámolt fogyasztás                     6 614 kWh
+
+
+  Tétel                                               Mennyiség               Egységár (nettó)   Nettó összeg (Ft)
+  Villamos energia díj                                6 614 kWh               48,60 Ft/kWh       321 440
+  Rendszerhasználati díjak                            6 614 kWh               21,35 Ft/kWh       141 209
+  Pénzeszközök (KÁT, szénipari,                       6 614 kWh               3,12 Ft/kWh        20 636
+  kedvezményes)
+                                                                              Nettó összesen     483 285
+                                                                              ÁFA 27%            130 487
+                                                                              Fizetendő bruttó   613 772
+
+
+
+
+FIKTÍV MINTAADAT – MKIK AI HACKATON – nem valós dokumentum, kizárólag oktatási/verseny célra.                    1. oldal
+

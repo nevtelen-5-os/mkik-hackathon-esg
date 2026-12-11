@@ -1,0 +1,21 @@
+{
+  "cegnev": "PapírPont Nyomda Kft.",
+  "szekhely": "2600 Vác, Nyomdász utca 3.",
+  "adoszam": "99412088-2-13 (fiktív)",
+  "jogi_forma": "Korlátolt felelősségű társaság",
+  "alapitas_datuma": "2004-05-12",
+  "fo_tevekenyseg_teaor08": "1812 – Egyéb nyomás",
+  "orszag": "Magyarország",
+  "targyev": 2025,
+  "netto_arbevetel_mft": 368.4,
+  "merlegfoosszeg_mft": 297.1,
+  "telephelyek": [
+    {
+      "cim": "2600 Vác, Nyomdász utca 3.",
+      "tipus": "székhely és telephely",
+      "osszterulet_m2": 3400,
+      "burkolt_beepitett_terulet_m2": 2650
+    }
+  ],
+  "megjegyzes": "Fiktív cég, kizárólag az MKIK AI hackaton céljára. (STRESSZTESZT-FIXTURE, nem a valódi rejtett cég!)"
+}

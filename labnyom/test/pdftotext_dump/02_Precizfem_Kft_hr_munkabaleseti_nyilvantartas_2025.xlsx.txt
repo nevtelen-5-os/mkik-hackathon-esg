@@ -1,0 +1,9 @@
+## sheet Munkabalesetek
+["Precízfém Kft. – munkabaleseti nyilvántartás és eseménynapló, 2025","","","",""]
+["","","","",""]
+["Dátum","Munkakör","Leírás","Munkaképtelenség (nap)","Halálos"]
+["2025-02-11","CNC-gépkezelő","Vágott seb a kézfejen forgácseltávolításkor",12,"nem"]
+["2025-06-02","raktáros","Csak elsősegély: kisebb horzsolás, munkaképtelenség nem volt (esemény, nem munkabaleset)",0,"nem"]
+["2025-10-23","lakatos","Lábfej-zúzódás leeső munkadarab miatt",3,"nem"]
+["","","","",""]
+["FIKTÍV MINTAADAT – MKIK AI HACKATON","","","",""]

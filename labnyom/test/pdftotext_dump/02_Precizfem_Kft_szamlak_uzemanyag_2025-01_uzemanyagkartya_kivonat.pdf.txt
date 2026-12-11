@@ -1,0 +1,43 @@
+                         FIKTÍV MINTAADAT – MKIK AI HACKATON – NEM VALÓS DOKUMENTUM
+
+
+
+  FlottaMinta Kártya Kft.
+  2040 Budaörs, Kártyás u. 5.
+
+  Üzemanyagkártya havi tranzakciós kivonat – 2025. január
+  Ügyfél                             Precízfém Kft., 8000 Székesfehérvár, Esztergályos út 7.
+  Kivonat száma                      FMK-K-202501-02
+  Tranzakciók száma                  16
+
+Dátum           Kút                             Rendszám       Termék                       Menny.    Egységár Összeg
+                                                                                                      (br.)    (br.)
+2025.01.04.     M1 Tatabánya pihenő             MNT-203        Gázolaj                      45,62 l   626,52     28 582
+2025.01.09.     Győr, Fehérvári út              MNT-201        Autómosó – prémium           1,00 db   4 990,00   4 990
+                                                               program
+2025.01.09.     Hatvan, Rákóczi út              MNT-201        Benzin 95                    32,03 l   604,88     19 374
+2025.01.10.     Győr, Fehérvári út              MNT-201        Téli ablakmosó folyadék 2,00 db        2 390,00   4 780
+                                                               4l
+2025.01.11.     Győr, Fehérvári út              MNT-201        Benzin 95                    34,77 l   612,40     21 293
+2025.01.12.     Hatvan, Rákóczi út              MNT-203        Gázolaj                      43,88 l   600,66     26 357
+2025.01.12.     Szolnok, Thököly út             MNT-203        Gázolaj                      59,92 l   609,49     36 521
+2025.01.17.     Cegléd, Pesti út                MNT-202        Téli ablakmosó folyadék 2,00 db        2 390,00   4 780
+                                                               4l
+2025.01.18.     Cegléd, Pesti út                MNT-203        Gázolaj                      40,11 l   606,46     24 325
+2025.01.18.     Győr, Fehérvári út              MNT-202        Benzin 95                    37,72 l   595,61     22 467
+2025.01.18.     Székesfehérvár, Budai út        MNT-203        Autómosó – prémium           1,00 db   4 990,00   4 990
+                                                               program
+2025.01.19.     Kecskemét, Izsáki út            MNT-202        Benzin 95                    33,73 l   590,73     19 925
+2025.01.26.     Hegyeshalom határ               MNT-203        Téli ablakmosó folyadék 2,00 db        2 390,00   4 780
+                                                               4l
+2025.01.28.     Hatvan, Rákóczi út              MNT-201        Benzin 95                    43,21 l   598,55     25 863
+2025.01.30.     Debrecen, Kishegyesi út         MNT-203        Gázolaj                      45,67 l   612,44     27 970
+2025.01.30.     Székesfehérvár, Budai út        MNT-202        Benzin 95                    34,15 l   591,09     20 186
+
+  Kivonat végösszege (bruttó): 297 183 Ft. A kivonat nem számla; a gyűjtőszámlát külön küldjük.
+
+
+
+
+FIKTÍV MINTAADAT – MKIK AI HACKATON – nem valós dokumentum, kizárólag oktatási/verseny célra.                            1. oldal
+

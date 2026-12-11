@@ -1,0 +1,1105 @@
+{
+ "header": {
+  "vegosszeg": 455419
+ },
+ "summary": {
+  "rowCount": 20,
+  "checksumOk": 20,
+  "status": {
+   "ok": 13,
+   "javitott": 7,
+   "ellenorizendo": 0
+  },
+  "totalFt": 455419,
+  "byProduct": {
+   "Téli ablakmosó folyadék": {
+    "qty": 2,
+    "unit": "db",
+    "total": 4780,
+    "n": 1
+   },
+   "Gázolaj": {
+    "qty": 508.53,
+    "unit": "l",
+    "total": 309263,
+    "n": 9
+   },
+   "Bolti tétel": {
+    "qty": 2,
+    "unit": "db",
+    "total": 2580,
+    "n": 1
+   },
+   "AdBlue": {
+    "qty": 8.68,
+    "unit": "l",
+    "total": 1641,
+    "n": 1
+   },
+   "Benzin 95": {
+    "qty": 152.03,
+    "unit": "l",
+    "total": 91228,
+    "n": 4
+   },
+   "Autógáz (LPG)": {
+    "qty": 124.36,
+    "unit": "l",
+    "total": 40937,
+    "n": 3
+   },
+   "Autómosó": {
+    "qty": 1,
+    "unit": "db",
+    "total": 4990,
+    "n": 1
+   }
+  },
+  "dieselLiters": 508.53,
+  "petrolLiters": 152.03,
+  "lpgLiters": 124.36,
+  "cngLiters": 0,
+  "nonFuelLiters": 8.68,
+  "nonFuelFt": 13991,
+  "otherLiters": 0,
+  "rowCountMatches": null,
+  "grandTotalMatches": true
+ },
+ "reconciliation": {
+  "vegosszeg": 455419,
+  "sorokOsszege": 455419,
+  "elteres": 0,
+  "jeloltek": []
+ },
+ "problems": [],
+ "rows": [
+  {
+   "date": "2025.09.02.",
+   "station": "Vác, Szent László út",
+   "plate": "MNT-405",
+   "product": "Téli ablakmosó folyadék",
+   "unit": "db",
+   "liters": 2,
+   "unitPrice": 2390,
+   "total": 4780,
+   "checksumOk": true,
+   "confidence": 0.94,
+   "page": 1,
+   "line": 11,
+   "bbox": {
+    "page": 1,
+    "x": 28,
+    "y": 306,
+    "w": 783,
+    "h": 38
+   },
+   "status": "javitott",
+   "reasons": [
+    "sor újraolvasva (1. olvasat)"
+   ],
+   "how": "parse",
+   "alternatives": [
+    {
+     "liters": 2,
+     "unitPrice": 2390,
+     "total": 4780,
+     "how": "parse"
+    },
+    {
+     "liters": 2,
+     "unitPrice": 239,
+     "total": 478,
+     "how": "parse"
+    },
+    {
+     "liters": 2,
+     "unitPrice": 390,
+     "total": 780,
+     "how": "parse"
+    },
+    {
+     "liters": 2,
+     "unitPrice": 2390.8,
+     "total": 4780,
+     "how": "unitPrice digit"
+    },
+    {
+     "liters": 2,
+     "unitPrice": 2390.08,
+     "total": 4780,
+     "how": "unitPrice digit"
+    }
+   ],
+   "raw": ". .. 2025.09.02. Vác, Szent László út MNT-405 Téli ablakmosó folyadék 2006 239000 4780"
+  },
+  {
+   "date": "2025.09.06.",
+   "station": "Budapest, Váci út - .",
+   "plate": "MNT-404",
+   "product": "Gázolaj",
+   "unit": "l",
+   "liters": 59.03,
+   "unitPrice": 616.43,
+   "total": 36388,
+   "checksumOk": true,
+   "confidence": 1,
+   "page": 1,
+   "line": 12,
+   "bbox": {
+    "page": 1,
+    "x": 40,
+    "y": 329,
+    "w": 872,
+    "h": 38
+   },
+   "status": "ok",
+   "reasons": [],
+   "how": "parse",
+   "alternatives": [
+    {
+     "liters": 59.03,
+     "unitPrice": 616.43,
+     "total": 36388,
+     "how": "parse"
+    },
+    {
+     "liters": 5.9,
+     "unitPrice": 616.43,
+     "total": 3638,
+     "how": "parse"
+    },
+    {
+     "liters": 590.31,
+     "unitPrice": 616.43,
+     "total": 363884,
+     "how": "liters recomputed from total/unitPrice"
+    }
+   ],
+   "raw": "\" . 2025.09.06. Budapest, Váci út - . MNT-404 Gázolaj \" 59.031 616.43 36388"
+  },
+  {
+   "date": "2025.09.06.",
+   "station": ". Gödöllő, Dózsa György út :",
+   "plate": "MNT-401",
+   "product": "Bolti tétel",
+   "unit": "db",
+   "liters": 2,
+   "unitPrice": 1290,
+   "total": 2580,
+   "checksumOk": true,
+   "confidence": 0.94,
+   "page": 1,
+   "line": 13,
+   "bbox": {
+    "page": 1,
+    "x": 4,
+    "y": 351,
+    "w": 888,
+    "h": 35
+   },
+   "status": "javitott",
+   "reasons": [
+    "sor újraolvasva (1. olvasat)"
+   ],
+   "how": "parse",
+   "alternatives": [
+    {
+     "liters": 2,
+     "unitPrice": 1290,
+     "total": 2580,
+     "how": "parse"
+    },
+    {
+     "liters": 2,
+     "unitPrice": 129,
+     "total": 258,
+     "how": "parse"
+    },
+    {
+     "liters": 2,
+     "unitPrice": 290,
+     "total": 580,
+     "how": "parse"
+    },
+    {
+     "liters": 2,
+     "unitPrice": 1290.8,
+     "total": 2580,
+     "how": "unitPrice digit"
+    },
+    {
+     "liters": 2,
+     "unitPrice": 1290.08,
+     "total": 2580,
+     "how": "unitPrice digit"
+    }
+   ],
+   "raw": "TES 2025.09.06.. Gödöllő, Dózsa György út : MNT-401\" Boltitétel (kávé, snack) 200 129000 2580."
+  },
+  {
+   "date": "2025.09.09.",
+   "station": ". Szentendre, Dózsa Gy.út",
+   "plate": "MNT-401",
+   "product": "AdBlue",
+   "unit": "l",
+   "liters": 8.68,
+   "unitPrice": 189,
+   "total": 1641,
+   "checksumOk": true,
+   "confidence": 0.88,
+   "page": 1,
+   "line": 14,
+   "bbox": {
+    "page": 1,
+    "x": 48,
+    "y": 373,
+    "w": 818,
+    "h": 37
+   },
+   "status": "javitott",
+   "reasons": [
+    "sor újraolvasva (1. olvasat)"
+   ],
+   "how": "parse",
+   "alternatives": [
+    {
+     "liters": 8.68,
+     "unitPrice": 189,
+     "total": 1641,
+     "how": "parse"
+    },
+    {
+     "liters": 8.69,
+     "unitPrice": 189,
+     "total": 1641,
+     "how": "liters digit"
+    },
+    {
+     "liters": 8.68,
+     "unitPrice": 189.08,
+     "total": 1641,
+     "how": "unitPrice digit"
+    },
+    {
+     "liters": 8.68,
+     "unitPrice": 189.06,
+     "total": 1641,
+     "how": "unitPrice recomputed from total/liters"
+    },
+    {
+     "liters": 86.86,
+     "unitPrice": 189,
+     "total": 16417,
+     "how": "liters recomputed from total/unitPrice"
+    }
+   ],
+   "raw": "\" \" 2025.09.09.. Szentendre, Dózsa Gy.út MNT-401 AdBlue . 8681 . 18900 164177"
+  },
+  {
+   "date": "2025.09.14.",
+   "station": "Veresegyház, Szadai út",
+   "plate": "MNT-404",
+   "product": "Gázolaj",
+   "unit": "l",
+   "liters": 61.53,
+   "unitPrice": 594.4,
+   "total": 36573,
+   "checksumOk": true,
+   "confidence": 0.88,
+   "page": 1,
+   "line": 15,
+   "bbox": {
+    "page": 1,
+    "x": 13,
+    "y": 393,
+    "w": 883,
+    "h": 40
+   },
+   "status": "ok",
+   "reasons": [],
+   "how": "parse",
+   "alternatives": [
+    {
+     "liters": 61.53,
+     "unitPrice": 594.4,
+     "total": 36573,
+     "how": "parse"
+    },
+    {
+     "liters": 61.53,
+     "unitPrice": 594.4,
+     "total": 36575,
+     "how": "total digit"
+    }
+   ],
+   "raw": ".. . :\" 2025.09.14. Veresegyház, Szadai út MNT-404 Gázolaj : 61531 59440 36573"
+  },
+  {
+   "date": "2025.09.15.",
+   "station": "Gödöllő, Dózsa György út :",
+   "plate": "MNT-403",
+   "product": "Benzin 95",
+   "unit": "l",
+   "liters": 40.5,
+   "unitPrice": 599.21,
+   "total": 24268,
+   "checksumOk": true,
+   "confidence": 0.94,
+   "page": 1,
+   "line": 16,
+   "bbox": {
+    "page": 1,
+    "x": 25,
+    "y": 416,
+    "w": 863,
+    "h": 39
+   },
+   "status": "ok",
+   "reasons": [],
+   "how": "parse",
+   "alternatives": [
+    {
+     "liters": 40.5,
+     "unitPrice": 599.21,
+     "total": 24268,
+     "how": "parse"
+    },
+    {
+     "liters": 405.01,
+     "unitPrice": 599.21,
+     "total": 242683,
+     "how": "parse"
+    },
+    {
+     "liters": 405,
+     "unitPrice": 599.21,
+     "total": 242683,
+     "how": "liters recomputed from total/unitPrice"
+    },
+    {
+     "liters": 405.01,
+     "unitPrice": 599.2,
+     "total": 242683,
+     "how": "unitPrice recomputed from total/liters"
+    }
+   ],
+   "raw": ".. . 2025.09.15. Gödöllő, Dózsa György út : MNT-403 Benzin95 : 40.501 599.21 24.268 37"
+  },
+  {
+   "date": "2025.09.16.",
+   "station": "Veresegyház, Szadaiút",
+   "plate": "MNT-401",
+   "product": "Gázolaj",
+   "unit": "l",
+   "liters": 56.88,
+   "unitPrice": 604.41,
+   "total": 34379,
+   "checksumOk": true,
+   "confidence": 0.8200000000000001,
+   "page": 1,
+   "line": 17,
+   "bbox": {
+    "page": 1,
+    "x": 31,
+    "y": 438,
+    "w": 845,
+    "h": 39
+   },
+   "status": "ok",
+   "reasons": [],
+   "how": "parse",
+   "alternatives": [
+    {
+     "liters": 56.88,
+     "unitPrice": 604.41,
+     "total": 34379,
+     "how": "parse"
+    },
+    {
+     "liters": 568.81,
+     "unitPrice": 604.41,
+     "total": 343794,
+     "how": "total recomputed from liters×unitPrice"
+    }
+   ],
+   "raw": ": 2025:09.16. Veresegyház, Szadaiút MNT-401 Gázolaj 3. : 56.881 60441 34379."
+  },
+  {
+   "date": "2025.09.18.",
+   "station": "Veresegyház, Szadaiút",
+   "plate": "MNT-405",
+   "product": "Autógáz (LPG)",
+   "unit": "l",
+   "liters": 47.41,
+   "unitPrice": 321.24,
+   "total": 15230,
+   "checksumOk": true,
+   "confidence": 0.94,
+   "page": 1,
+   "line": 18,
+   "bbox": {
+    "page": 1,
+    "x": 9,
+    "y": 460,
+    "w": 887,
+    "h": 39
+   },
+   "status": "javitott",
+   "reasons": [
+    "sor újraolvasva (1. olvasat)"
+   ],
+   "how": "parse",
+   "alternatives": [
+    {
+     "liters": 47.41,
+     "unitPrice": 321.24,
+     "total": 15230,
+     "how": "parse"
+    },
+    {
+     "liters": 4.74,
+     "unitPrice": 321.24,
+     "total": 1523,
+     "how": "parse"
+    },
+    {
+     "liters": 47.41,
+     "unitPrice": 321.21,
+     "total": 15230,
+     "how": "unitPrice digit"
+    },
+    {
+     "liters": 474.11,
+     "unitPrice": 321.24,
+     "total": 152303,
+     "how": "total recomputed from liters×unitPrice"
+    }
+   ],
+   "raw": "\"7\" \" 2025.09.18. Veresegyház, Szadaiút MNT-405 \" Áutógáz (LPG) 474l . 32124 15230"
+  },
+  {
+   "date": "2025.09.19.",
+   "station": "M2 Szödliget pihénő",
+   "plate": "MNT-404",
+   "product": "Gázolaj",
+   "unit": "l",
+   "liters": 50.1,
+   "unitPrice": 625.54,
+   "total": 31340,
+   "checksumOk": true,
+   "confidence": 0.94,
+   "page": 1,
+   "line": 19,
+   "bbox": {
+    "page": 1,
+    "x": 2,
+    "y": 481,
+    "w": 896,
+    "h": 40
+   },
+   "status": "ok",
+   "reasons": [],
+   "how": "parse",
+   "alternatives": [
+    {
+     "liters": 50.1,
+     "unitPrice": 625.54,
+     "total": 31340,
+     "how": "parse"
+    },
+    {
+     "liters": 50.1,
+     "unitPrice": 625.51,
+     "total": 31340,
+     "how": "unitPrice digit"
+    },
+    {
+     "liters": 50.1,
+     "unitPrice": 625.55,
+     "total": 31340,
+     "how": "unitPrice recomputed from total/liters"
+    },
+    {
+     "liters": 501.01,
+     "unitPrice": 625.54,
+     "total": 313402,
+     "how": "total recomputed from liters×unitPrice"
+    },
+    {
+     "liters": 5.02,
+     "unitPrice": 625.54,
+     "total": 3140,
+     "how": "total recomputed from liters×unitPrice"
+    }
+   ],
+   "raw": "; 2025.09.19. M2 Szödliget pihénő MNT-404 Gázolaj Hoz zezi 50101 625.54 . 31340."
+  },
+  {
+   "date": "2025.09.20.",
+   "station": "M2 Sződliget pihenő .",
+   "plate": "MNT-403",
+   "product": "Benzin 95",
+   "unit": "l",
+   "liters": 32.76,
+   "unitPrice": 580.13,
+   "total": 19005,
+   "checksumOk": true,
+   "confidence": 0.94,
+   "page": 1,
+   "line": 20,
+   "bbox": {
+    "page": 1,
+    "x": 59,
+    "y": 504,
+    "w": 860,
+    "h": 39
+   },
+   "status": "ok",
+   "reasons": [],
+   "how": "parse",
+   "alternatives": [
+    {
+     "liters": 32.76,
+     "unitPrice": 580.13,
+     "total": 19005,
+     "how": "parse"
+    },
+    {
+     "liters": 32.76,
+     "unitPrice": 580.18,
+     "total": 19005,
+     "how": "unitPrice digit"
+    },
+    {
+     "liters": 32.76,
+     "unitPrice": 580.15,
+     "total": 19005,
+     "how": "unitPrice digit"
+    },
+    {
+     "liters": 32.76,
+     "unitPrice": 580.13,
+     "total": 19006,
+     "how": "total digit"
+    },
+    {
+     "liters": 32.76,
+     "unitPrice": 580.13,
+     "total": 19003,
+     "how": "total digit"
+    }
+   ],
+   "raw": "\" 2025.09.20. M2 Sződliget pihenő . MNT-403. Benzin95 32.761 . 58013 19005"
+  },
+  {
+   "date": "2025.09.21.",
+   "station": "Verésegyház, Szadai út",
+   "plate": "MNT-401",
+   "product": "Gázolaj",
+   "unit": "l",
+   "liters": 60.08,
+   "unitPrice": 620.77,
+   "total": 37296,
+   "checksumOk": true,
+   "confidence": 0.94,
+   "page": 1,
+   "line": 21,
+   "bbox": {
+    "page": 1,
+    "x": 36,
+    "y": 527,
+    "w": 779,
+    "h": 37
+   },
+   "status": "ok",
+   "reasons": [],
+   "how": "parse",
+   "alternatives": [
+    {
+     "liters": 60.08,
+     "unitPrice": 620.77,
+     "total": 37296,
+     "how": "parse"
+    },
+    {
+     "liters": 60.08,
+     "unitPrice": 620.71,
+     "total": 37296,
+     "how": "unitPrice digit"
+    },
+    {
+     "liters": 60.08,
+     "unitPrice": 620.77,
+     "total": 37298,
+     "how": "total digit"
+    },
+    {
+     "liters": 60.08,
+     "unitPrice": 620.77,
+     "total": 37295,
+     "how": "total digit"
+    },
+    {
+     "liters": 6.01,
+     "unitPrice": 620.77,
+     "total": 3729,
+     "how": "liters recomputed from total/unitPrice"
+    }
+   ],
+   "raw": ". \" : 2025.09.21. Verésegyház, Szadai út MNT-401 \" Gázolaj - \" . 60.08 62077 37296"
+  },
+  {
+   "date": "2025.09.21.",
+   "station": "Vác, Szent László út",
+   "plate": "MNT-405",
+   "product": "Benzin 95",
+   "unit": "l",
+   "liters": 35.72,
+   "unitPrice": 611.67,
+   "total": 21849,
+   "checksumOk": true,
+   "confidence": 0.94,
+   "page": 1,
+   "line": 22,
+   "bbox": {
+    "page": 1,
+    "x": 22,
+    "y": 549,
+    "w": 879,
+    "h": 38
+   },
+   "status": "ok",
+   "reasons": [],
+   "how": "parse",
+   "alternatives": [
+    {
+     "liters": 35.72,
+     "unitPrice": 611.67,
+     "total": 21849,
+     "how": "parse"
+    },
+    {
+     "liters": 35.72,
+     "unitPrice": 611.57,
+     "total": 21849,
+     "how": "unitPrice digit"
+    },
+    {
+     "liters": 35.72,
+     "unitPrice": 611.61,
+     "total": 21849,
+     "how": "unitPrice digit"
+    },
+    {
+     "liters": 35.72,
+     "unitPrice": 611.67,
+     "total": 21848,
+     "how": "total digit"
+    },
+    {
+     "liters": 357.21,
+     "unitPrice": 611.67,
+     "total": 218495,
+     "how": "total recomputed from liters×unitPrice"
+    }
+   ],
+   "raw": ": 2025.09.21. Vác, Szent László út MNT-405 Benzin 95 . 35.721 . 61167 21849"
+  },
+  {
+   "date": "2025.09.24.",
+   "station": "Szentendre, Dózsa Gy.út",
+   "plate": "MNT-405",
+   "product": "Autógáz (LPG)",
+   "unit": "l",
+   "liters": 35.72,
+   "unitPrice": 333.66,
+   "total": 11918,
+   "checksumOk": true,
+   "confidence": 0.7,
+   "page": 1,
+   "line": 23,
+   "bbox": {
+    "page": 1,
+    "x": 24,
+    "y": 570,
+    "w": 889,
+    "h": 39
+   },
+   "status": "javitott",
+   "reasons": [
+    "sor újraolvasva (1. olvasat)"
+   ],
+   "how": "parse",
+   "alternatives": [
+    {
+     "liters": 35.72,
+     "unitPrice": 333.66,
+     "total": 11918,
+     "how": "parse"
+    },
+    {
+     "liters": 357.21,
+     "unitPrice": 333.66,
+     "total": 119187,
+     "how": "parse"
+    },
+    {
+     "liters": 35.72,
+     "unitPrice": 333.65,
+     "total": 11918,
+     "how": "unitPrice recomputed from total/liters"
+    }
+   ],
+   "raw": ". . 2025.09.24. Szentendre, Dózsa Gy.út MNT-405 : Autógáz(LPG) . 7 35.721 333.66. 119187."
+  },
+  {
+   "date": "2025.09.25.",
+   "station": "MO Gyál pihenő",
+   "plate": "MNT-403",
+   "product": "Autómosó",
+   "unit": "db",
+   "liters": 1,
+   "unitPrice": 4990,
+   "total": 4990,
+   "checksumOk": true,
+   "confidence": 0.88,
+   "page": 1,
+   "line": 24,
+   "bbox": {
+    "page": 1,
+    "x": 30,
+    "y": 592,
+    "w": 885,
+    "h": 39
+   },
+   "status": "ok",
+   "reasons": [],
+   "how": "parse",
+   "alternatives": [
+    {
+     "liters": 1,
+     "unitPrice": 4990,
+     "total": 4990,
+     "how": "parse"
+    },
+    {
+     "liters": 1,
+     "unitPrice": 990,
+     "total": 990,
+     "how": "parse"
+    },
+    {
+     "liters": 1,
+     "unitPrice": 499,
+     "total": 499,
+     "how": "parse"
+    },
+    {
+     "liters": 1,
+     "unitPrice": 4980,
+     "total": 4990,
+     "how": "unitPrice digit"
+    },
+    {
+     "liters": 1,
+     "unitPrice": 4998,
+     "total": 4990,
+     "how": "unitPrice digit"
+    }
+   ],
+   "raw": "j 2025.09.25. MO Gyál pihenő MNT-403 Autómosó -prémium l005 4990.00 4990"
+  },
+  {
+   "date": "2025.09.25.",
+   "station": "Veresegyház, Szadai út",
+   "plate": "MNT-403",
+   "product": "Benzin 95",
+   "unit": "l",
+   "liters": 43.05,
+   "unitPrice": 606.4,
+   "total": 26106,
+   "checksumOk": true,
+   "confidence": 0.94,
+   "page": 1,
+   "line": 25,
+   "bbox": {
+    "page": 1,
+    "x": 31,
+    "y": 614,
+    "w": 783,
+    "h": 38
+   },
+   "status": "ok",
+   "reasons": [],
+   "how": "parse",
+   "alternatives": [
+    {
+     "liters": 43.05,
+     "unitPrice": 606.4,
+     "total": 26106,
+     "how": "parse"
+    },
+    {
+     "liters": 43.05,
+     "unitPrice": 606.48,
+     "total": 26106,
+     "how": "unitPrice digit"
+    },
+    {
+     "liters": 43.05,
+     "unitPrice": 606.4,
+     "total": 26108,
+     "how": "total digit"
+    },
+    {
+     "liters": 43.05,
+     "unitPrice": 606.4,
+     "total": 26105,
+     "how": "total digit"
+    },
+    {
+     "liters": 43.05,
+     "unitPrice": 606.41,
+     "total": 26106,
+     "how": "unitPrice recomputed from total/liters"
+    }
+   ],
+   "raw": "\" 2025.09.25. Veresegyház, Szadai út MNT-403 Benzin95 . . 43.051 . 60640 26106"
+  },
+  {
+   "date": "2025.09.26.",
+   "station": "Szentendre, Dózsa Gy.út .-",
+   "plate": "MNT-404",
+   "product": "Gázolaj",
+   "unit": "l",
+   "liters": 63.68,
+   "unitPrice": 590.58,
+   "total": 37608,
+   "checksumOk": true,
+   "confidence": 0.76,
+   "page": 1,
+   "line": 26,
+   "bbox": {
+    "page": 1,
+    "x": 24,
+    "y": 636,
+    "w": 863,
+    "h": 39
+   },
+   "status": "ok",
+   "reasons": [],
+   "how": "parse",
+   "alternatives": [
+    {
+     "liters": 63.68,
+     "unitPrice": 590.58,
+     "total": 37608,
+     "how": "parse"
+    },
+    {
+     "liters": 636.81,
+     "unitPrice": 590.58,
+     "total": 376087,
+     "how": "parse"
+    },
+    {
+     "liters": 636.8,
+     "unitPrice": 590.58,
+     "total": 376081,
+     "how": "liters recomputed from total/unitPrice"
+    }
+   ],
+   "raw": "28 2025.09.26. Szentendre, Dózsa Gy.út .- MNT-404 Gázolaj . . 63.681. 59058. 376087 ."
+  },
+  {
+   "date": "2025.09.27.",
+   "station": "Budapest, Váciút . :",
+   "plate": "MNT-401",
+   "product": "Gázolaj",
+   "unit": "l",
+   "liters": 54.69,
+   "unitPrice": 609.37,
+   "total": 33326,
+   "checksumOk": true,
+   "confidence": 1,
+   "page": 1,
+   "line": 27,
+   "bbox": {
+    "page": 1,
+    "x": 0,
+    "y": 658,
+    "w": 876,
+    "h": 39
+   },
+   "status": "javitott",
+   "reasons": [
+    "sor újraolvasva (1. olvasat)"
+   ],
+   "how": "parse",
+   "alternatives": [
+    {
+     "liters": 54.69,
+     "unitPrice": 609.37,
+     "total": 33326,
+     "how": "parse"
+    },
+    {
+     "liters": 5.46,
+     "unitPrice": 609.37,
+     "total": 3326,
+     "how": "parse"
+    },
+    {
+     "liters": 54.69,
+     "unitPrice": 609.31,
+     "total": 33326,
+     "how": "unitPrice digit"
+    },
+    {
+     "liters": 54.69,
+     "unitPrice": 609.37,
+     "total": 33328,
+     "how": "total digit"
+    },
+    {
+     "liters": 54.69,
+     "unitPrice": 609.37,
+     "total": 33325,
+     "how": "total digit"
+    }
+   ],
+   "raw": ". . \" 2025.09.27. Budapest, Váciút . : MNT-401 Gázolaj .. : 54.691 60937 33326 4."
+  },
+  {
+   "date": "2025.09.28.",
+   "station": "Dunakeszi, Fóti út . .",
+   "plate": "MNT-405",
+   "product": "Autógáz (LPG)",
+   "unit": "l",
+   "liters": 41.23,
+   "unitPrice": 334.44,
+   "total": 13789,
+   "checksumOk": true,
+   "confidence": 0.94,
+   "page": 1,
+   "line": 28,
+   "bbox": {
+    "page": 1,
+    "x": 46,
+    "y": 679,
+    "w": 809,
+    "h": 39
+   },
+   "status": "ok",
+   "reasons": [],
+   "how": "parse",
+   "alternatives": [
+    {
+     "liters": 41.23,
+     "unitPrice": 334.44,
+     "total": 13789,
+     "how": "parse"
+    },
+    {
+     "liters": 41.23,
+     "unitPrice": 334.41,
+     "total": 13789,
+     "how": "unitPrice digit"
+    },
+    {
+     "liters": 41.23,
+     "unitPrice": 334.44,
+     "total": 13788,
+     "how": "total digit"
+    },
+    {
+     "liters": 412.31,
+     "unitPrice": 334.44,
+     "total": 137893,
+     "how": "total recomputed from liters×unitPrice"
+    }
+   ],
+   "raw": ". 2025.09.28. Dunakeszi, Fóti út . . MNT-405 Autógáz (LPG) 41.231 33444 13789"
+  },
+  {
+   "date": "2025.09.29.",
+   "station": "Gödöllő, Dózsa György út .",
+   "plate": "MNT-401",
+   "product": "Gázolaj",
+   "unit": "l",
+   "liters": 51.79,
+   "unitPrice": 590.33,
+   "total": 30573,
+   "checksumOk": true,
+   "confidence": 0.94,
+   "page": 1,
+   "line": 29,
+   "bbox": {
+    "page": 1,
+    "x": 33,
+    "y": 702,
+    "w": 891,
+    "h": 40
+   },
+   "status": "javitott",
+   "reasons": [
+    "sor újraolvasva (1. olvasat)"
+   ],
+   "how": "parse",
+   "alternatives": [
+    {
+     "liters": 51.79,
+     "unitPrice": 590.33,
+     "total": 30573,
+     "how": "parse"
+    },
+    {
+     "liters": 517.9,
+     "unitPrice": 590.33,
+     "total": 305731,
+     "how": "liters recomputed from total/unitPrice"
+    }
+   ],
+   "raw": "\" \" 2025.09.29. Gödöllő, Dózsa György út . MNT-401 Gázolaj . 51.791 59083. 2"
+  },
+  {
+   "date": "2025.09.30.",
+   "station": "Szentendre, Dózsa Gy.út",
+   "plate": "MNT-401",
+   "product": "Gázolaj",
+   "unit": "l",
+   "liters": 50.75,
+   "unitPrice": 626.21,
+   "total": 31780,
+   "checksumOk": true,
+   "confidence": 0.8200000000000001,
+   "page": 1,
+   "line": 30,
+   "bbox": {
+    "page": 1,
+    "x": 11,
+    "y": 723,
+    "w": 896,
+    "h": 42
+   },
+   "status": "ok",
+   "reasons": [],
+   "how": "parse",
+   "alternatives": [
+    {
+     "liters": 50.75,
+     "unitPrice": 626.21,
+     "total": 31780,
+     "how": "parse"
+    },
+    {
+     "liters": 507.51,
+     "unitPrice": 626.21,
+     "total": 317808,
+     "how": "total recomputed from liters×unitPrice"
+    }
+   ],
+   "raw": ". . \" 2025.09.30. Szentendre, Dózsa Gy.út MNT-401 Gázolaj . 50.7517 62621 31780."
+  }
+ ]
+}
