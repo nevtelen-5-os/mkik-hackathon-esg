@@ -1,147 +1,180 @@
 <!doctype html><html lang="hu"><head><meta charset="utf-8"><title>Kamara ESG – bemutató</title>
 <link rel="stylesheet" href="../print/_alap.css"><style>
-body { width: 1920px; height: 1080px; background: #000; }
-.dia { display: none; width: 1920px; height: 1080px; position: relative; background: #000; color: #fff; overflow: hidden; }
+/* az app nyelve: papír háttér, fehér kártyák, zöld pirula, Geist. ?o=1 → átlátszó háttér a mozgó aura fölé */
+body { width: 1920px; height: 1080px; background: var(--papir); }
+.dia { display: none; width: 1920px; height: 1080px; position: relative; background: var(--papir); overflow: hidden; }
 .dia.on { display: block; }
+.o body, .o .dia { background: transparent; }
+.o .aura { display: none; }
 
-/* aura: egy-két lágy zöld fényfolt diánként más helyen, finom szemcsével, hogy ne sávosodjon */
 .aura { position: absolute; border-radius: 50%; pointer-events: none; }
-.a1 { background: radial-gradient(closest-side, rgba(27,127,84,.85), rgba(27,127,84,.55) 30%, rgba(27,127,84,.22) 60%, rgba(27,127,84,.06) 82%, rgba(27,127,84,0)); }
-.a2 { background: radial-gradient(closest-side, rgba(93,180,124,.45), rgba(93,180,124,.26) 35%, rgba(93,180,124,.08) 70%, rgba(93,180,124,0)); }
-.a3 { background: radial-gradient(closest-side, rgba(15,90,58,.95), rgba(15,90,58,.6) 30%, rgba(15,90,58,.24) 60%, rgba(15,90,58,.06) 82%, rgba(15,90,58,0)); }
-.szemcse { position: absolute; inset: 0; opacity: .07; mix-blend-mode: screen; pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.a1 { background: radial-gradient(closest-side, rgba(27,127,84,.16), rgba(27,127,84,.09) 35%, rgba(27,127,84,.03) 70%, rgba(27,127,84,0)); }
+.a2 { background: radial-gradient(closest-side, rgba(93,180,124,.22), rgba(93,180,124,.12) 35%, rgba(93,180,124,.04) 70%, rgba(93,180,124,0)); }
 
-.kozep { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-.bal { position: absolute; left: 160px; right: 160px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; }
+/* fejléc, mint az appban: logó | MKIK, jobbra a helyi feldolgozás pirula */
+.fej { position: absolute; left: 0; right: 0; top: 0; height: 104px; background: #fff; border-bottom: 2px solid var(--vonal);
+  display: flex; align-items: center; justify-content: space-between; padding: 0 64px; }
+.logok { display: flex; align-items: center; gap: 36px; }
+.logok .ke { height: 40px; }
+.logok i { width: 2px; height: 52px; background: var(--vonal); }
+.logok .mkik { height: 62px; }
+.pirula { display: inline-flex; align-items: center; gap: 14px; background: var(--zold-tint); color: var(--zold-mely);
+  border-radius: 999px; padding: 12px 26px; font-size: 26px; font-weight: 500; letter-spacing: -0.01em; white-space: nowrap; }
+.pirula b { width: 12px; height: 12px; border-radius: 50%; background: var(--zold); }
+.pirula.nagy { font-size: 44px; padding: 22px 44px; gap: 22px; }
+.pirula.nagy b { width: 20px; height: 20px; }
 
-.cim { font-size: 176px; font-weight: 600; letter-spacing: -0.055em; line-height: 0.96; }
-.cim.k { font-size: 148px; }
-.hal { color: #fff; opacity: .38; }
-.fenyes { background: linear-gradient(180deg, #fff 30%, #9FE0B6 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.tart { position: absolute; left: 160px; right: 160px; top: 104px; bottom: 0; display: flex; flex-direction: column; justify-content: center; }
+.tart.kozep { align-items: center; text-align: center; }
+.cimke { font-family: "Geist Mono", monospace; font-size: 26px; letter-spacing: 0.06em; color: var(--ko); margin-bottom: 36px; }
+.cimke.z { color: var(--zold); }
+h1 { font-size: 150px; font-weight: 600; letter-spacing: -0.05em; line-height: 0.98; color: var(--tinta); }
+h1.k { font-size: 120px; }
+h1 span { color: var(--ko); }
+h1 em { font-style: normal; color: var(--zold); }
 
-.szam { font-size: 420px; font-weight: 600; letter-spacing: -0.065em; line-height: 0.8; }
-.szam small { font-size: 0.3em; letter-spacing: -0.03em; font-weight: 500; margin-left: 12px; }
-.alatta { margin-top: 64px; font-size: 64px; font-weight: 500; letter-spacing: -0.03em; }
+.ketto { position: absolute; left: 160px; right: 120px; top: 104px; bottom: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
 
-.lockup { width: 1180px; }
-.jel { width: 150px; margin-bottom: 72px; }
+.kartyak { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 80px; width: 1400px; }
+.kartya { background: #fff; border-radius: 28px; padding: 40px 44px 44px; text-align: left; }
+.kartya .n { font-size: 30px; color: var(--grafit); font-weight: 500; }
+.kartya .v { margin-top: 44px; font-size: 104px; font-weight: 600; letter-spacing: -0.05em; line-height: 1; }
+.kartya .v small { font-size: 34px; font-weight: 400; color: var(--ko); letter-spacing: -0.01em; margin-left: 8px; }
+.kartya .f { margin-top: 30px; display: inline-flex; align-items: center; gap: 12px; background: var(--papir); border-radius: 12px;
+  padding: 10px 18px; font-size: 26px; color: var(--grafit); }
+.kartya .f svg { width: 22px; height: 22px; }
 
-.kep { position: absolute; border-radius: 28px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 60px 160px rgba(27,127,84,.55); }
-.kep img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.kep { background: #fff; border-radius: 32px; overflow: hidden; box-shadow: 0 2px 4px rgba(18,24,26,.04), 0 30px 80px rgba(18,24,26,.10); }
+.kep img { width: 100%; display: block; }
+
+.szam { font-size: 380px; font-weight: 600; letter-spacing: -0.065em; line-height: 0.82; color: var(--tinta); }
+.szam span { color: var(--zold); }
 </style></head><body>
 
 <!-- 1 · cím -->
 <section class="dia">
-  <div class="aura a1" style="width:1300px;height:1000px;left:310px;top:380px"></div>
-  <div class="aura a2" style="width:700px;height:500px;left:1150px;top:620px"></div>
-  <div class="kozep">
-    <img class="lockup" src="../../logo/kamaraesg_lockup_feher.svg" alt="Kamara ESG">
-    <div class="alatta hal" style="margin-top:96px">Számlából ESG. Helyben.</div>
-  </div>
-  <div class="szemcse"></div>
-</section>
-
-<!-- 2 · 54 adatpont -->
-<section class="dia">
-  <div class="aura a3" style="width:1200px;height:1200px;left:-200px;top:200px"></div>
-  <div class="aura a2" style="width:600px;height:600px;left:500px;top:600px"></div>
-  <div class="kozep">
-    <div class="szam fenyes">54</div>
-    <div class="alatta">adatpont. <span class="hal">Senki nem számolja.</span></div>
-  </div>
-  <div class="szemcse"></div>
-</section>
-
-<!-- 3 · kiesik -->
-<section class="dia">
-  <div class="aura a1" style="width:900px;height:900px;left:1300px;top:-300px"></div>
-  <div class="bal"><div class="cim">Aki nem tud,<br><span class="hal">kiesik.</span></div></div>
-  <div class="szemcse"></div>
-</section>
-
-<!-- 4 · telepítés -->
-<section class="dia">
-  <div class="aura a1" style="width:1400px;height:900px;left:260px;top:560px"></div>
-  <div class="kozep"><div class="cim">Telepítés?<br><span class="fenyes">Nincs.</span></div></div>
-  <div class="szemcse"></div>
-</section>
-
-<!-- 5 · egy fájl -->
-<section class="dia">
-  <div class="aura a3" style="width:1400px;height:1100px;left:900px;top:100px"></div>
-  <div class="aura a2" style="width:500px;height:500px;left:1450px;top:500px"></div>
-  <div class="bal" style="right:960px"><div class="cim k">Egy fájl.<br><span class="hal">Dupla katt.</span></div></div>
-  <div class="kep" style="left:1040px; top:250px; width:1020px; height:626px;"><img src="kepek/start_crop.png" alt=""></div>
-  <div class="szemcse"></div>
-</section>
-
-<!-- 6 · mappa be -->
-<section class="dia">
-  <div class="aura a1" style="width:1000px;height:1000px;left:-250px;top:-250px"></div>
-  <div class="aura a2" style="width:700px;height:700px;left:1400px;top:650px"></div>
-  <div class="kozep"><div class="cim">Mappa be.<br><span class="hal">Jelentés ki.</span></div></div>
-  <div class="szemcse"></div>
-</section>
-
-<!-- 7 · képlet -->
-<section class="dia">
-  <div class="aura a3" style="width:1300px;height:1300px;left:600px;top:-500px"></div>
-  <div class="kozep"><div class="cim">Képlet.<br><span class="hal">Nem MI.</span></div></div>
-  <div class="szemcse"></div>
-</section>
-
-<!-- 8 · forrás -->
-<section class="dia">
-  <div class="aura a1" style="width:1200px;height:1100px;left:-100px;top:300px"></div>
-  <div class="aura a2" style="width:600px;height:500px;left:200px;top:650px"></div>
-  <div class="bal" style="right:1060px"><div class="cim k">Minden<br>számnak<br><span class="hal">forrása.</span></div></div>
-  <div class="kep" style="left:880px; top:180px; width:1120px; height:718px;"><img src="kepek/trace_drawer.png" alt=""></div>
-  <div class="szemcse"></div>
-</section>
-
-<!-- 9 · 0 hálózati kérés -->
-<section class="dia">
-  <div class="aura a3" style="width:1600px;height:1000px;left:160px;top:450px"></div>
-  <div class="kozep">
-    <div class="szam fenyes">0</div>
-    <div class="alatta">hálózati kérés.</div>
-  </div>
-  <div class="szemcse"></div>
-</section>
-
-<!-- 10 · 30/30 -->
-<section class="dia">
-  <div class="aura a1" style="width:1300px;height:1100px;left:300px;top:-450px"></div>
-  <div class="aura a2" style="width:800px;height:500px;left:560px;top:820px"></div>
-  <div class="kozep">
-    <div class="szam fenyes">30/30</div>
-    <div class="alatta">Mind a négy cégen.</div>
-  </div>
-  <div class="szemcse"></div>
-</section>
-
-<!-- 11 · 2 mp, 0 Ft -->
-<section class="dia">
-  <div class="aura a3" style="width:1000px;height:1000px;left:1100px;top:300px"></div>
-  <div class="aura a1" style="width:800px;height:800px;left:-200px;top:-200px"></div>
-  <div class="kozep"><div class="cim">2 mp.<br><span class="hal">0 Ft.</span></div></div>
-  <div class="szemcse"></div>
-</section>
-
-<!-- 12 · élőben -->
-<section class="dia">
   <div class="aura a1" style="width:1500px;height:1100px;left:210px;top:300px"></div>
-  <div class="aura a2" style="width:700px;height:600px;left:610px;top:560px"></div>
-  <div class="kozep">
-    <img class="jel" src="../../logo/kamaraesg_jel_feher.svg" alt="">
-    <div class="cim" style="font-size:240px">Élőben.</div>
+  <div class="aura a2" style="width:800px;height:700px;left:1200px;top:50px"></div>
+  <div class="fej"><div class="logok"><img class="ke" src="../../logo/kamaraesg_lockup.svg" alt=""><i></i><img class="mkik" src="kepek/mkik_logo.png" alt=""></div><span class="pirula"><b></b>Lokális szerver · 0 Ft</span></div>
+  <div class="tart">
+    <div class="cimke z">MKIK ESG HACKATHON · 2026</div>
+    <h1>Helyi ESG-elemzés<br><span>kisvállalkozásoknak.</span></h1>
   </div>
-  <div class="szemcse"></div>
+</section>
+
+<!-- 2 · gond: kiesik a láncból -->
+<section class="dia">
+  <div class="aura a1" style="width:1200px;height:1000px;left:900px;top:300px"></div>
+  <div class="fej"><div class="logok"><img class="ke" src="../../logo/kamaraesg_lockup.svg" alt=""><i></i><img class="mkik" src="kepek/mkik_logo.png" alt=""></div><span class="pirula"><b></b>Lokális szerver · 0 Ft</span></div>
+  <div class="tart">
+    <div class="cimke">A GOND · 01</div>
+    <h1>Nincs ESG-adat?<br><span>Kiesel a láncból.</span></h1>
+  </div>
+</section>
+
+<!-- 3 · gond: az adat a számlákban van, de bonyolult -->
+<section class="dia">
+  <div class="aura a2" style="width:1400px;height:900px;left:260px;top:500px"></div>
+  <div class="fej"><div class="logok"><img class="ke" src="../../logo/kamaraesg_lockup.svg" alt=""><i></i><img class="mkik" src="kepek/mkik_logo.png" alt=""></div><span class="pirula"><b></b>Lokális szerver · 0 Ft</span></div>
+  <div class="tart kozep">
+    <div class="cimke">A GOND · 02</div>
+    <h1 class="k">Az adat a számlákban.</h1>
+    <div class="kartyak">
+      <div class="kartya"><div class="n">Scope 1</div><div class="v">109,5<small>tCO₂e</small></div><div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6z"/></svg>38 számla</div></div>
+      <div class="kartya"><div class="n">Energia</div><div class="v">587,4<small>MWh</small></div><div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6z"/></svg>50 számla</div></div>
+      <div class="kartya"><div class="n">Víz</div><div class="v">733<small>m³</small></div><div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6z"/></svg>4 számla</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · gond: nincs IT -->
+<section class="dia">
+  <div class="aura a1" style="width:1100px;height:1100px;left:-200px;top:200px"></div>
+  <div class="fej"><div class="logok"><img class="ke" src="../../logo/kamaraesg_lockup.svg" alt=""><i></i><img class="mkik" src="kepek/mkik_logo.png" alt=""></div><span class="pirula"><b></b>Lokális szerver · 0 Ft</span></div>
+  <div class="tart">
+    <div class="cimke">A GOND · 03</div>
+    <h1>Nincs IT-osztály.</h1>
+  </div>
+</section>
+
+<!-- 5 · megoldás: egy fájl -->
+<section class="dia">
+  <div class="aura a2" style="width:1300px;height:1000px;left:800px;top:250px"></div>
+  <div class="fej"><div class="logok"><img class="ke" src="../../logo/kamaraesg_lockup.svg" alt=""><i></i><img class="mkik" src="kepek/mkik_logo.png" alt=""></div><span class="pirula"><b></b>Lokális szerver · 0 Ft</span></div>
+  <div class="ketto">
+    <div><div class="cimke z">MEGOLDÁS</div><h1 class="k">Egy fájl.<br><span>Dupla katt.</span></h1></div>
+    <div class="kep"><img src="kepek/feltoltes_crop.png" alt=""></div>
+  </div>
+</section>
+
+<!-- 6 · gond: üzleti titok -->
+<section class="dia">
+  <div class="aura a1" style="width:1200px;height:900px;left:700px;top:-200px"></div>
+  <div class="fej"><div class="logok"><img class="ke" src="../../logo/kamaraesg_lockup.svg" alt=""><i></i><img class="mkik" src="kepek/mkik_logo.png" alt=""></div><span class="pirula"><b></b>Lokális szerver · 0 Ft</span></div>
+  <div class="tart">
+    <div class="cimke">A GOND · 04</div>
+    <h1>A számla<br><span>üzleti titok.</span></h1>
+  </div>
+</section>
+
+<!-- 7 · megoldás: lokális szerver -->
+<section class="dia">
+  <div class="aura a1" style="width:1500px;height:1000px;left:210px;top:350px"></div>
+  <div class="aura a2" style="width:700px;height:600px;left:600px;top:500px"></div>
+  <div class="fej"><div class="logok"><img class="ke" src="../../logo/kamaraesg_lockup.svg" alt=""><i></i><img class="mkik" src="kepek/mkik_logo.png" alt=""></div><span class="pirula"><b></b>Lokális szerver · 0 Ft</span></div>
+  <div class="tart kozep">
+    <div class="cimke z">MEGOLDÁS</div>
+    <h1>Lokális szerver.<br><span>Nulla felhő.</span></h1>
+    <div style="margin-top:72px"><span class="pirula nagy"><b></b>0 kimenő kérés</span></div>
+  </div>
+</section>
+
+<!-- 8 · gond+megoldás: rossz szkenn -->
+<section class="dia">
+  <div class="aura a2" style="width:1000px;height:1000px;left:1100px;top:200px"></div>
+  <div class="fej"><div class="logok"><img class="ke" src="../../logo/kamaraesg_lockup.svg" alt=""><i></i><img class="mkik" src="kepek/mkik_logo.png" alt=""></div><span class="pirula"><b></b>Lokális szerver · 0 Ft</span></div>
+  <div class="tart">
+    <div class="cimke">A GOND · 05</div>
+    <h1>Ferde szkenn?<br><em>Elolvassa.</em></h1>
+  </div>
+</section>
+
+<!-- 9 · megoldás: forráskövetés -->
+<section class="dia">
+  <div class="aura a1" style="width:1300px;height:1100px;left:700px;top:100px"></div>
+  <div class="fej"><div class="logok"><img class="ke" src="../../logo/kamaraesg_lockup.svg" alt=""><i></i><img class="mkik" src="kepek/mkik_logo.png" alt=""></div><span class="pirula"><b></b>Lokális szerver · 0 Ft</span></div>
+  <div class="ketto" style="grid-template-columns: 0.8fr 1.2fr;">
+    <div><div class="cimke z">MEGOLDÁS</div><h1 class="k">Minden szám<br><span>visszakövethető.</span></h1></div>
+    <div class="kep"><img src="kepek/trace_drawer.png" alt=""></div>
+  </div>
+</section>
+
+<!-- 10 · eredmény -->
+<section class="dia">
+  <div class="aura a1" style="width:1400px;height:1000px;left:260px;top:-300px"></div>
+  <div class="aura a2" style="width:900px;height:600px;left:510px;top:700px"></div>
+  <div class="fej"><div class="logok"><img class="ke" src="../../logo/kamaraesg_lockup.svg" alt=""><i></i><img class="mkik" src="kepek/mkik_logo.png" alt=""></div><span class="pirula"><b></b>Lokális szerver · 0 Ft</span></div>
+  <div class="tart kozep">
+    <div class="szam">30<span>/</span>30</div>
+    <div style="margin-top:80px"><span class="pirula nagy"><b></b>Kész · 54/54 mező</span></div>
+  </div>
+</section>
+
+<!-- 11 · élőben -->
+<section class="dia">
+  <div class="aura a1" style="width:1600px;height:1100px;left:160px;top:250px"></div>
+  <div class="aura a2" style="width:800px;height:700px;left:560px;top:450px"></div>
+  <div class="fej"><div class="logok"><img class="ke" src="../../logo/kamaraesg_lockup.svg" alt=""><i></i><img class="mkik" src="kepek/mkik_logo.png" alt=""></div><span class="pirula"><b></b>Lokális szerver · 0 Ft</span></div>
+  <div class="tart kozep">
+    <h1 style="font-size:240px">Élőben.</h1>
+    <div style="margin-top:72px"><span class="pirula nagy"><b></b>Lokális szerveren</span></div>
+  </div>
 </section>
 
 <script>
-const n = Number(new URLSearchParams(location.search).get('s') || 1);
+const q = new URLSearchParams(location.search);
+const n = Number(q.get('s') || 1);
+if (q.get('o') === '1') document.documentElement.classList.add('o');
 document.querySelectorAll('.dia')[n - 1].classList.add('on');
 </script>
 </body></html>

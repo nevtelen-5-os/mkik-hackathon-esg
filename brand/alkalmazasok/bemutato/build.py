@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Kamara ESG – 2 perces bemutató, 12 dia, diánként 3-5 szó; a beszéd a jegyzetben.
+"""Kamara ESG – 2 perces bemutató, 11 dia, a KKV-k gondjaira épül, az app stílusában; a beszéd a jegyzetben.
 
     ./render.sh                    # dia.html -> render/dia-N.png (3840x2160)
     python build.py                # -> KamaraESG_bemutato.pptx, _probafutas.pptx, .pdf
@@ -17,25 +17,17 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 # (másodperc, beszéd)
 DIAK = [
-    (6,  "Jó estét! Ez a Kamara ESG: számlákból ESG-jelentés, a cég saját gépén, nulla forintért."),
-    (7,  "A nagyvállalat ESG-adatot kér a beszállítóitól, a VSME szerint 54 adatpontot. Az adat ott van a kis cég "
-         "évi nagyjából ötven számlájában, csak nincs, aki kiszámolja."),
-    (7,  "Aki nem tud adatot adni, kiesik a beszállítói láncból."),
-    (8,  "Ezért nálunk telepíteni nem kell semmit."),
-    (14, "Egyetlen fájl: letölti, dupla kattintás, és fut Windowson és Macen, fiók és internet nélkül. Elfér egy "
-         "e-mailben vagy pendrive-on. Ha a kamara a saját szerverén kínálja, egy docker compose paranccsal fent van."),
-    (10, "Odaadom a cég mappáját: PDF-számla, Excel, ferdén szkennelt kép, helyben futó OCR-rel. "
-         "A végén PDF-jelentés, kitöltött beszállítói kérdőív, JSON és CSV."),
-    (10, "Az 54 mezőt képlettel számolja, nem nyelvi modellel, és közben elkapja a csapdákat: helyesbítő számla, "
-         "hiányzó hónap, rossz mértékegység. Csak arra kérdez rá, ami a papírból nem derül ki."),
-    (18, "És minden számnak forrása van. A földgáz 402 megawattóra: rákattintok, és látom a képletet, a számlákat és a "
-         "kiemelt sort az eredeti PDF-en. A márciusi számlát helyesbítették: a program a helyes mennyiséget számolja, "
-         "és meg is mutatja, miért."),
-    (14, "A számla üzleti titok, ezért el sem hagyja a gépet: nulla hálózati kérés. Ha bármi mégis adatot próbálna "
-         "kiküldeni, észleljük, pirosan jelezzük, és megakadályozzuk."),
-    (10, "Az eredmény: mind a négy tesztcégen 30-ból 30 pont, 54-ből 54 mező a hivatalos ellenőrzővel."),
-    (8,  "Egy 46 fájlos cég két másodperc. Nulla forint, felhő nélkül."),
-    (8,  "De ezt nem elhinni kell. Nézzük élőben, a Kovászos Kenyér Kft. mappájával."),
+    (6,  "Jó estét! Kamara ESG: helyi ESG-elemzés kisvállalkozásoknak, a kamara logója alatt, lokális szerveren."),
+    (8,  "A nagyvállalat ESG-adatot kér a beszállítóitól. Aki nem tud adni, kiesik a beszállítói láncból."),
+    (10, "Pedig minden adat ott van a számlákban, csak 54 adatpontot kell belőlük kiszámolni, és ez bonyolult."),
+    (6,  "És a kisvállalkozásnak nincs IT-osztálya."),
+    (14, "Nálunk egy fájl: letölti, dupla kattintás, behúzza a cég mappáját. Laptopon is, telepítés nélkül."),
+    (8,  "A számla üzleti titok."),
+    (14, "Ezért minden lokálisan fut, nulla kimenő kéréssel. Ha bármi adatot próbálna kiküldeni, észleljük, jelezzük, megakadályozzuk."),
+    (10, "A rosszul szkennelt számlát is elolvassa helyi OCR-rel, és csak arra kérdez rá, ami a papírból nem derül ki."),
+    (18, "Minden szám visszakövethető: rákattintok, és látom a képletet, a számlákat és a kiemelt sort az eredeti PDF-en."),
+    (12, "Az eredmény: 30-ból 30 pont, 54-ből 54 mező a hivatalos ellenőrzővel."),
+    (14, "Nézzük élőben, lokális szerveren."),
 ]
 assert sum(s for s, _ in DIAK) == 120, sum(s for s, _ in DIAK)
 
