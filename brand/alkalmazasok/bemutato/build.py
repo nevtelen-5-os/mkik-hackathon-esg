@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Kamara ESG – 2 perces bemutató, 11 dia, a KKV-k gondjaira épül, az app stílusában; a beszéd a jegyzetben.
+"""Kamara ESG – 2 perces bemutató, 7 dia, a KKV-k gondjaira épül, az app stílusában; a beszéd a jegyzetben.
 
     ./render.sh                    # dia.html -> render/dia-N.png (3840x2160)
     python build.py                # -> KamaraESG_bemutato.pptx, _probafutas.pptx, .pdf
@@ -17,17 +17,16 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 # (másodperc, beszéd)
 DIAK = [
-    (6,  "Jó estét! Kamara ESG: helyi ESG-elemzés kisvállalkozásoknak, a kamara logója alatt, lokális szerveren."),
-    (8,  "A nagyvállalat ESG-adatot kér a beszállítóitól. Aki nem tud adni, kiesik a beszállítói láncból."),
-    (10, "Pedig minden adat ott van a számlákban, csak 54 adatpontot kell belőlük kiszámolni, és ez bonyolult."),
-    (6,  "És a kisvállalkozásnak nincs IT-osztálya."),
-    (14, "Nálunk egy fájl: letölti, dupla kattintás, behúzza a cég mappáját. Laptopon is, telepítés nélkül."),
-    (8,  "A számla üzleti titok."),
-    (14, "Ezért minden lokálisan fut, nulla kimenő kéréssel. Ha bármi adatot próbálna kiküldeni, észleljük, jelezzük, megakadályozzuk."),
-    (10, "A rosszul szkennelt számlát is elolvassa helyi OCR-rel, és csak arra kérdez rá, ami a papírból nem derül ki."),
-    (18, "Minden szám visszakövethető: rákattintok, és látom a képletet, a számlákat és a kiemelt sort az eredeti PDF-en."),
-    (12, "Az eredmény: 30-ból 30 pont, 54-ből 54 mező a hivatalos ellenőrzővel."),
-    (14, "Nézzük élőben, lokális szerveren."),
+    (8,  "Jó estét! Kamara ESG: helyi ESG-elemzés kisvállalkozásoknak, a kamarával, lokális szerveren."),
+    (16, "A nagyvállalat ESG-adatot kér a beszállítóitól. Az adat ott van a kis cég számláiban, csak 54 adatpontot "
+         "kell belőle kiszámolni, IT-osztály nélkül. Aki nem tud adatot adni, kiesik a beszállítói láncból."),
+    (20, "Nálunk egy fájl: letölti, dupla kattintás, behúzza a cég mappáját. Laptopon is, telepítés nélkül. "
+         "A rosszul szkennelt számlát is elolvassa, és csak arra kérdez rá, ami a papírból nem derül ki."),
+    (20, "A számla üzleti titok, ezért minden lokálisan fut, nulla kimenő kéréssel. Ha bármi adatot próbálna "
+         "kiküldeni, észleljük, jelezzük, megakadályozzuk."),
+    (22, "Minden szám visszakövethető: rákattintok, és látom a képletet, a számlákat és a kiemelt sort az eredeti PDF-en."),
+    (14, "Az eredmény: 30-ból 30 pont, 54-ből 54 mező a hivatalos ellenőrzővel."),
+    (20, "Nézzük élőben, lokális szerveren."),
 ]
 assert sum(s for s, _ in DIAK) == 120, sum(s for s, _ in DIAK)
 

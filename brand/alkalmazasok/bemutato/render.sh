@@ -13,7 +13,7 @@ shot() {  # $1 kimenet, $2 lekérdezés, $3 extra kapcsoló
 }
 i=1; while [ $i -le $N ]; do
   shot "dia-$i.png" "s=$i" ""
-  shot "fedo-$i.png" "s=$i&o=1" "--default-background-color=00000000"
+  [ -n "$FEDO" ] && shot "fedo-$i.png" "s=$i&o=1" "--default-background-color=00000000"
   i=$((i+1))
 done
 rm -rf "$TMP"
