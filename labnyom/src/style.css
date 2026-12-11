@@ -37,7 +37,7 @@ button{font:inherit;color:inherit}
 .brand img{display:block;height:40px;width:auto}
 .brand span{padding-left:14px;border-left:1px solid var(--line);line-height:26px}
 .topsp{flex:1}
-.status{border:0;background:none;padding:0;font-size:13px;color:var(--text2);cursor:pointer;font-variant-numeric:tabular-nums}
+.status{border:0;background:none;padding:0;white-space:nowrap;font-size:13px;color:var(--text2);cursor:pointer;font-variant-numeric:tabular-nums}
 .status:hover{color:var(--text)}
 .status.alert{color:var(--bad);font-weight:600}
 .egress{background:var(--bad-soft);color:var(--bad);font-weight:600;text-align:center;padding:10px 32px}
@@ -223,7 +223,10 @@ table{border-collapse:collapse;width:100%}
   #doc col.c-src{width:0}.doc .src{display:none}#doc col.c-id{width:44px}#doc col.c-u{width:66px}#doc col.c-v{width:112px}.doc .u{white-space:normal}
   .cards{grid-template-columns:1fr}.files{columns:1}.netpanel{left:12px;right:12px;width:auto}
   .doc input.txt{width:160px}
+  .items td:nth-child(2),.items th:nth-child(2){display:none}.items .fn{max-width:none}
+  .drawer-head,.drawer-body{padding-left:16px;padding-right:16px}
 }
+@media (max-width:600px){.top{gap:12px}.brand span{display:none}.status,.top .link{white-space:nowrap}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{
   @page{size:A4;margin:16mm 14mm 18mm;@bottom-center{content:"Gépi számítás, nem szakértői tanács — ellenőrizze a forrásokat · " counter(page) ". oldal";font-size:8pt;color:#555}}

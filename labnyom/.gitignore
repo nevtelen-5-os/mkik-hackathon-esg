@@ -1,3 +1,4 @@
 node_modules/
 deck/.venv/
 .DS_Store
+demo/
