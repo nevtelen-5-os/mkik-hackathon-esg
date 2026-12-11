@@ -34,16 +34,19 @@ ellenoriz: minta
 # Rejtett cég (21:50): make ceg CEG=<cégmappa> [VALASZOK=<valaszok.json>] [AZON=04]
 # -> kimenet/kimenet_$(AZON).json + .csv, reszletes_$(AZON).json, jelentes_$(AZON).html/.json/.pdf, formátum-ellenőrzés
 AZON ?= 04
+KI ?= kimenet
 ceg:
-	@test -n "$(CEG)" || { echo "Használat: make ceg CEG=<cégmappa> [VALASZOK=<valaszok.json>] [AZON=04]"; exit 2; }
+	@test -n "$(CEG)" || { echo "Használat: make ceg CEG=<cégmappa> [VALASZOK=<valaszok.json>] [AZON=04] [KI=kimenet]"; exit 2; }
 	@test -d "$(CEG)" || { echo "Nincs ilyen mappa: $(CEG)"; exit 2; }
-	mkdir -p kimenet
-	cd backend && $(PY) -m esg futtat "$(abspath $(CEG))" --ceg $(AZON) \
-	  -o ../kimenet/kimenet_$(AZON).json --csv ../kimenet/kimenet_$(AZON).csv \
-	  --reszletes ../kimenet/reszletes_$(AZON).json --jelentes ../kimenet \
-	  $(if $(VALASZOK),--valaszok "$(abspath $(VALASZOK))")
-	python3 -I $(CSOMAG)/kimeneti_formatum/ellenorzo.py kimenet/kimenet_$(AZON).json
-	@ls -l kimenet/*_$(AZON).*
+	@# szóközös/ékezetes út is jó: az abszolút utakat a shell számolja (a make $$(abspath) szóköznél szétvágna)
+	C="$$(cd "$(CEG)" && pwd)"; K="$$(mkdir -p "$(KI)" && cd "$(KI)" && pwd)"; V="$(VALASZOK)"; \
+	if [ -n "$$V" ]; then V="$$(cd "$$(dirname "$$V")" && pwd)/$$(basename "$$V")"; fi; \
+	cd backend && $(PY) -m esg futtat "$$C" --ceg $(AZON) \
+	  -o "$$K/kimenet_$(AZON).json" --csv "$$K/kimenet_$(AZON).csv" \
+	  --reszletes "$$K/reszletes_$(AZON).json" --jelentes "$$K" \
+	  $${V:+--valaszok "$$V"}
+	python3 -I $(CSOMAG)/kimeneti_formatum/ellenorzo.py "$(KI)/kimenet_$(AZON).json"
+	@ls -l "$(KI)"/*_$(AZON).*
 
 clean:
 	rm -rf kimenet feltoltesek frontend/dist

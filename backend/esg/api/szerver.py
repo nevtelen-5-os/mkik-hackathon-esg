@@ -94,7 +94,11 @@ async def futtatas(fajlok: list[UploadFile] = File(...), valaszok: Optional[str]
         cel.parent.mkdir(parents=True, exist_ok=True)
         with cel.open("wb") as ki:
             shutil.copyfileobj(f.file, ki)
-    v = Valaszok.model_validate_json(valaszok) if valaszok else None
+    try:
+        v = Valaszok.model_validate_json(valaszok) if valaszok else None
+    except ValueError as e:
+        shutil.rmtree(mappa, ignore_errors=True)
+        raise HTTPException(422, f"Hibás válaszok JSON: {e}") from e
     _FUTASOK[fid] = futtat(_ceg_gyoker(mappa), v)
     return _valasz(fid)
 
