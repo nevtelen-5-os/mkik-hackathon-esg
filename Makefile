@@ -4,7 +4,7 @@ PY ?= $(CURDIR)/.venv/bin/python
 CSOMAG := csomag/MKIK_ESG_versenyzoi_csomag
 CEGEK := 01_Kovaszos_Kenyer_Kft 02_Precizfem_Kft 03_Tiszaut_Trans_Kft
 
-.PHONY: install run dev test minta ellenoriz clean
+.PHONY: install run dev test minta ellenoriz ceg clean
 
 install:
 	$(PYTHON) -m venv .venv
@@ -30,6 +30,21 @@ minta:  ## 01-03 -> kimenet/kimenet_0X.json + .csv
 ellenoriz: minta
 	for c in $(CEGEK); do n=$${c%%_*}; \
 	  python3 -I $(CSOMAG)/kimeneti_formatum/ellenorzo.py kimenet/kimenet_$$n.json $(CSOMAG)/fejlesztesi_referencia/$${c}_referencia.json | head -2; done
+
+# Rejtett cég (21:50): make ceg CEG=<cégmappa> [VALASZOK=<valaszok.json>] [AZON=04]
+# -> kimenet/kimenet_$(AZON).json + .csv, reszletes_$(AZON).json, jelentes_$(AZON).html/.json/.pdf, formátum-ellenőrzés
+AZON ?= 04
+ceg:
+	@test -n "$(CEG)" || { echo "Használat: make ceg CEG=<cégmappa> [VALASZOK=<valaszok.json>] [AZON=04]"; exit 2; }
+	@test -d "$(CEG)" || { echo "Nincs ilyen mappa: $(CEG)"; exit 2; }
+	mkdir -p kimenet
+	cd backend && ../$(PY) -m esg futtat "$(abspath $(CEG))" --ceg $(AZON) \
+	  -o ../kimenet/kimenet_$(AZON).json --csv ../kimenet/kimenet_$(AZON).csv \
+	  --reszletes ../kimenet/reszletes_$(AZON).json --jelentes ../kimenet \
+	  $(if $(VALASZOK),--valaszok "$(abspath $(VALASZOK))")
+	-@sh tools/pdf.sh "$(CURDIR)/kimenet/jelentes_$(AZON).html" "$(CURDIR)/kimenet/jelentes_$(AZON).pdf"
+	python3 -I $(CSOMAG)/kimeneti_formatum/ellenorzo.py kimenet/kimenet_$(AZON).json
+	@ls -l kimenet/*_$(AZON).*
 
 clean:
 	rm -rf kimenet feltoltesek frontend/dist

@@ -10,10 +10,11 @@ Használat:
     python tools/feltolt.py --reszletek 6                           # egy feltöltés részletei (?b=6)
     python tools/feltolt.py --json ...                              # gépi (JSON) kimenet
     python tools/feltolt.py --vegleges kimenet_04.json              # CSAK így tölthető fel a 04!
+                                                                    # (formátum-ellenőrzés + begépelt megerősítés)
 
 Kilépési kód: 0 = minden feltöltés elfogadva, 1 = elutasított feltöltés
 (formátumhiba stb.), 2 = használati/belépési/hálózati hiba, 3 = 04-es cég
---vegleges nélkül (nem töltött fel semmit).
+--vegleges nélkül, helyi formátumhiba vagy hiányzó megerősítés (nem töltött fel semmit).
 """
 import argparse
 import http.cookiejar
@@ -412,6 +413,51 @@ def kod_betolt():
     return None
 
 
+# --------------------------------------------------------------------------- 04: ellenőrzés + megerősítés
+
+ELLENORZO = os.path.join(REPO_GYOKER, "csomag", "MKIK_ESG_versenyzoi_csomag", "kimeneti_formatum", "ellenorzo.py")
+MEGEROSITES = "04 VEGLEGES"
+
+
+def vegleges_ellenoriz(utvonal):
+    """Helyi formátum-ellenőrzés (ellenorzo.py) + összefoglaló + begépelt megerősítés a terminálról.
+    Visszaad: None ha mehet, különben hibaüzenet."""
+    import hashlib
+    import subprocess
+    if os.path.isfile(ELLENORZO):
+        r = subprocess.run([sys.executable, "-I", ELLENORZO, os.path.abspath(utvonal)],
+                           capture_output=True, text=True)
+        if r.returncode != 0:
+            return "az ellenorzo.py elutasítja a fájlt:\n" + (r.stdout + r.stderr).strip()
+    else:
+        print(f"figyelem: nincs ellenorzo.py ({ELLENORZO}), formátum-ellenőrzés kihagyva", file=sys.stderr)
+    with open(utvonal, "rb") as f:
+        raw = f.read()
+    try:
+        d = json.loads(raw.decode("utf-8-sig"))
+        ert, anom = d.get("ertekek", {}), d.get("anomaliak", [])
+        info = f"{len(ert)} mező, anomáliák: {', '.join(anom) or '-'}"
+    except ValueError:
+        info = "CSV"
+    if not sys.stdin.isatty():
+        return "a végleges feltöltéshez interaktív terminál kell (begépelt megerősítés)"
+    sys.stderr.write(
+        f"\n!!! VÉGLEGES FELTÖLTÉS – rejtett cég (az UTOLSÓ feltöltés számít)\n"
+        f"    fájl:   {os.path.abspath(utvonal)}\n"
+        f"    módosítva: {time.strftime('%H:%M:%S', time.localtime(os.path.getmtime(utvonal)))}"
+        f"   sha256: {hashlib.sha256(raw).hexdigest()[:16]}\n"
+        f"    {info}\n"
+        f"Gépeld be pontosan: {MEGEROSITES}\n> ")
+    sys.stderr.flush()
+    try:
+        valasz = sys.stdin.readline().strip()
+    except (OSError, KeyboardInterrupt):
+        valasz = ""
+    if valasz != MEGEROSITES:
+        return "nincs megerősítés – nem töltöttem fel semmit"
+    return None
+
+
 # --------------------------------------------------------------------------- kiírás
 
 def _p(*a):
@@ -506,6 +552,12 @@ def main(argv=None):
             print(f"figyelem: --vegleges megadva, de {p} cége {c}", file=sys.stderr)
     if a.vegleges and len(a.fajlok) != 1:
         return hiba("--vegleges csak pontosan egy fájllal használható", 2)
+
+    for p in a.fajlok:
+        if cegek[p] not in MINTACEGEK:
+            h = vegleges_ellenoriz(p)
+            if h:
+                return hiba(h, 3)
 
     kod = kod_betolt()
     if not kod:

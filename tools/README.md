@@ -15,9 +15,9 @@ python3 tools/feltolt.py -v kimenet_01.json    # az egyező mezősorok is
 python3 tools/feltolt.py --html dump/ ...      # nyers HTML mentése hibakereséshez
 ```
 
-**04 (rejtett cég, 21:50–22:00, az UTOLSÓ feltöltés számít):** csak `--vegleges` kapcsolóval és pontosan egy fájllal tölt fel. Minden más, nem 01/02/03 `ceg` értékű fájlt is visszautasít `--vegleges` nélkül.
+**04 (rejtett cég, 21:50–22:00, az UTOLSÓ feltöltés számít):** csak `--vegleges` kapcsolóval és pontosan egy fájllal tölt fel. Minden más, nem 01/02/03 `ceg` értékű fájlt is visszautasít `--vegleges` nélkül. `--vegleges` mellett előbb lefuttatja az `ellenorzo.py`-t, kiírja a fájl adatait (idő, sha256, mezőszám, anomáliák), és csak a begépelt `04 VEGLEGES` után tölt fel; interaktív terminál nélkül nem tölt fel. Lépések: `docs/LEADAS.md`.
 
-Kilépési kód: `0` elfogadva · `1` elutasítva (formátumhiba) · `2` használat/belépés/hálózat · `3` 04-es (vagy ismeretlen) cég `--vegleges` nélkül.
+Kilépési kód: `0` elfogadva · `1` elutasítva (formátumhiba) · `2` használat/belépés/hálózat · `3` 04-es (vagy ismeretlen) cég `--vegleges` nélkül, helyi formátumhiba vagy hiányzó megerősítés.
 
 Mit ad vissza az oldal (és a `--json`):
 - `pont`/`max_pont` (30 a max; E és G mezők ×3 súly), `mezo_egyezik`/`mezo_osszes` (54),
@@ -27,3 +27,7 @@ Mit ad vissza az oldal (és a `--json`):
 - Formátumhibánál (`elfogadva: false`, `hibak`): pl. `E01: szám kell, kapott: "78.512"`, `T03: logikai érték kell (true/false), kapott: "igen"`, `Ismeretlen mező: X99`, `Ismeretlen anomáliakód: …`. Ilyenkor a feltöltés nem kerül a listába.
 
 A referenciamegoldás (01) eredménye: 30/30 pont, 54/54 mező, 2/2 anomália.
+
+## pdf.sh
+
+`tools/pdf.sh be.html ki.pdf`: HTML → PDF headless Chrome/Chromiummal (`CHROME=` felülírja). A `make ceg` ezzel készíti a `jelentes_04.pdf`-et.

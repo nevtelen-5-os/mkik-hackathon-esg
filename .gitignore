@@ -12,3 +12,6 @@ kimenet*.json
 kimenet*.csv
 feltoltesek/
 .DS_Store
+
+# rejtett cég csomagja (21:50) – nem kerül a tárolóba
+rejtett/
