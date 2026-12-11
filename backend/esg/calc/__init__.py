@@ -39,7 +39,7 @@ def szamol(
         anomaliak=anom,
         forrasok=g.forras_szovegek(),
         reszletek=g.reszletek,
-        kerdesek=valaszmezok.nyitott_kerdesek(valaszok),
+        kerdesek=valaszmezok.nyitott_kerdesek(valaszok) + anomaliak.kerdesek(tetelek, tablazatok, valaszok),
     )
 
 
