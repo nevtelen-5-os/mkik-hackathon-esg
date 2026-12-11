@@ -1,0 +1,176 @@
+<!doctype html><html lang="hu"><head><meta charset="utf-8"><title>Kamara ESG – bemutató</title>
+<link rel="stylesheet" href="../print/_alap.css"><style>
+body { width: 1920px; height: 1080px; }
+.dia { display: none; width: 1920px; height: 1080px; position: relative; background: #fff; overflow: hidden; }
+.dia.on { display: block; }
+.sotet { background: var(--tinta); color: #fff; }
+
+.fej { position: absolute; top: 96px; left: 144px; right: 144px; display: flex; justify-content: space-between; align-items: center;
+  font-size: 24px; color: var(--ko); letter-spacing: 0.02em; }
+.fej img { height: 30px; }
+.fej b { color: var(--zold); font-weight: 500; margin-right: 18px; }
+.sotet .fej { color: #8F999D; }
+.sotet .fej b { color: var(--zold-vil); }
+
+h1 { position: absolute; left: 144px; right: 144px; top: 220px; font-size: 88px; font-weight: 600; letter-spacing: -0.045em; line-height: 1.02; }
+h1 span { color: var(--ko); }
+.sotet h1 span { color: #8F999D; }
+
+.lab { position: absolute; left: 144px; right: 144px; bottom: 96px; display: flex; gap: 56px; font-size: 22px; color: var(--ko); letter-spacing: 0.02em; }
+.sotet .lab { color: #8F999D; }
+.zaro { position: absolute; left: 144px; right: 144px; bottom: 96px; display: flex; align-items: center; gap: 22px;
+  font-size: 40px; font-weight: 500; letter-spacing: -0.02em; }
+.zaro i, .cimke i { width: 20px; height: 20px; background: var(--zold); flex: none; }
+
+/* számoszlopok */
+.szamok { position: absolute; left: 144px; right: 144px; display: grid; }
+.szamok > div + div { border-left: 2px solid var(--vonal); padding-left: 56px; }
+.szam { font-size: 200px; font-weight: 600; letter-spacing: -0.055em; line-height: 0.8; margin-left: -8px; white-space: nowrap; }
+.szamok.kis .szam { font-size: 150px; }
+.szam span { color: var(--ko); font-weight: 300; }
+.szam small { font-size: 0.42em; font-weight: 500; color: var(--ko); letter-spacing: -0.02em; margin-left: 10px; }
+.cimke { margin-top: 52px; display: flex; align-items: flex-start; gap: 18px; font-size: 30px; font-weight: 500; color: var(--grafit);
+  letter-spacing: -0.01em; line-height: 1.25; max-width: 400px; }
+.cimke i { margin-top: 11px; width: 16px; height: 16px; }
+.cimke.ures i { background: none; }
+
+/* képernyőkép */
+.kep { position: absolute; border: 2px solid var(--vonal); border-radius: 22px; overflow: hidden; background: #fff; }
+.kep img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+
+/* telepítés */
+.utak { position: absolute; left: 144px; width: 740px; top: 430px; }
+.ut { border-top: 2px solid var(--tinta); padding: 26px 0 30px; display: grid; grid-template-columns: 76px 1fr; }
+.ut + .ut { border-top-color: var(--vonal); }
+.ut .mono { font-size: 24px; color: var(--zold); letter-spacing: 0.04em; padding-top: 10px; }
+.ut h3 { font-size: 40px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
+.ut p { margin-top: 12px; font-size: 26px; color: var(--grafit); line-height: 1.3; letter-spacing: -0.005em; }
+.ut code { font-family: "Geist Mono", monospace; font-size: 23px; color: var(--tinta); background: var(--papir); padding: 3px 10px; border-radius: 8px; }
+
+/* működés */
+.lanc { position: absolute; left: 144px; right: 144px; top: 452px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 48px; }
+.lancszem { border-top: 2px solid var(--tinta); padding-top: 32px; position: relative; }
+.lancszem .mono { font-size: 24px; color: var(--zold); letter-spacing: 0.04em; }
+.lancszem h3 { margin-top: 24px; font-size: 52px; font-weight: 600; letter-spacing: -0.035em; line-height: 1; }
+.lancszem p { margin-top: 22px; font-size: 27px; color: var(--grafit); line-height: 1.32; letter-spacing: -0.01em; }
+.lancszem p b { color: var(--tinta); font-weight: 600; }
+
+/* forrás */
+.oldal { position: absolute; left: 144px; width: 640px; top: 440px; }
+.oldal p { font-size: 33px; line-height: 1.3; letter-spacing: -0.015em; color: var(--grafit); }
+.oldal p + p { margin-top: 32px; }
+.oldal p b { color: var(--tinta); font-weight: 600; }
+
+/* adatvédelem */
+.nulla { position: absolute; left: 144px; top: 470px; display: flex; align-items: flex-end; gap: 40px; }
+.nulla .szam { font-size: 300px; }
+.nulla .mit { font-size: 40px; font-weight: 500; line-height: 1.2; padding-bottom: 6px; letter-spacing: -0.02em; }
+.nulla .mit span { color: #8F999D; }
+.harmas { position: absolute; left: 1000px; right: 144px; top: 470px; }
+.harmas div { border-top: 1px solid #333D41; padding: 26px 0 30px; display: grid; grid-template-columns: 320px 1fr; align-items: baseline; }
+.harmas div:last-child { border-bottom: 1px solid #333D41; }
+.harmas h3 { font-size: 36px; font-weight: 600; letter-spacing: -0.02em; display: flex; align-items: center; gap: 16px; }
+.harmas h3 i { width: 14px; height: 14px; background: var(--zold-vil); }
+.harmas p { font-size: 28px; color: #B9C1C4; line-height: 1.3; }
+
+/* címdia, demó */
+.lockup { position: absolute; left: 144px; top: 404px; width: 1296px; }
+.igeret { position: absolute; left: 144px; bottom: 112px; font-size: 52px; font-weight: 500; letter-spacing: -0.02em; line-height: 1; }
+.igeret span { color: var(--ko); }
+.demo-jel { position: absolute; left: 144px; top: 300px; width: 176px; }
+.demo-cim { position: absolute; left: 144px; top: 560px; font-size: 200px; font-weight: 600; letter-spacing: -0.06em; line-height: 0.9; }
+.demo-al { position: absolute; left: 152px; top: 790px; font-size: 40px; font-weight: 500; color: #8F999D; letter-spacing: -0.015em; }
+</style></head><body>
+
+<!-- 1 · cím -->
+<section class="dia">
+  <div class="fej"><span>MKIK ESG Hackathon · 2026</span><span>kamaraesg.hu</span></div>
+  <img class="lockup" src="../../logo/kamaraesg_lockup_mkik.svg" alt="Kamara ESG">
+  <p class="igeret">Számlákból ESG-jelentés. <span>Helyben, 0 Ft-ért.</span></p>
+</section>
+
+<!-- 2 · probléma -->
+<section class="dia">
+  <div class="fej mono"><span><b>01</b>A PROBLÉMA</span><img src="../../logo/kamaraesg_lockup.svg" alt=""></div>
+  <h1>A megrendelő ESG-adatot kér.<br><span>A kisvállalkozásnak nincs rá embere.</span></h1>
+  <div class="szamok" style="top:540px; grid-template-columns: 1fr 1fr 1fr;">
+    <div><div class="szam">54</div><div class="cimke"><i></i>adatpont a VSME alapmodulban</div></div>
+    <div><div class="szam">≈50</div><div class="cimke ures"><i></i>számla és táblázat egy évben, részben szkennelve</div></div>
+    <div><div class="szam">0</div><div class="cimke ures"><i></i>IT-osztály vagy ESG-szakértő a cégnél</div></div>
+  </div>
+  <div class="zaro"><i></i>Aki nem tud adatot adni, kiesik a beszállítói láncból.</div>
+</section>
+
+<!-- 3 · telepítés -->
+<section class="dia">
+  <div class="fej mono"><span><b>02</b>TELEPÍTÉS</span><img src="../../logo/kamaraesg_lockup.svg" alt=""></div>
+  <h1>Telepítés: nincs.<br><span>Egy fájl, dupla kattintás.</span></h1>
+  <div class="utak">
+    <div class="ut"><div class="mono">01</div><div><h3>Letölti, megnyitja</h3><p><code>Labnyom.html</code> · 7,5 MB · Windows és Mac, Chrome vagy Edge. Fiók, jelszó, internet nem kell.</p></div></div>
+    <div class="ut"><div class="mono">02</div><div><h3>E-mailben, pendrive-on</h3><p><code>Labnyom.zip</code> · 4,4 MB, benne egy olvass-el. A könyvelő is továbbküldheti.</p></div></div>
+    <div class="ut"><div class="mono">03</div><div><h3>A kamara szerverén</h3><p><code>docker compose up -d</code> → :8080. A számla ekkor is a böngészőben marad.</p></div></div>
+  </div>
+  <div class="kep" style="left:964px; top:452px; width:812px; height:499px;"><img src="kepek/start_crop.png" alt=""></div>
+</section>
+
+<!-- 4 · működés -->
+<section class="dia">
+  <div class="fej mono"><span><b>03</b>HOGYAN MŰKÖDIK</span><img src="../../logo/kamaraesg_lockup.svg" alt=""></div>
+  <h1>Mappa be, jelentés ki.<br><span>46 fájl, 2 másodperc.</span></h1>
+  <div class="lanc">
+    <div class="lancszem"><div class="mono">01 · BEOLVAS</div><h3>Minden formátum</h3><p>PDF-számla soronként, Excel, ferdén szkennelt kép <b>offline OCR-rel</b>. A szkennelt sort a liter × egységár = összeg ellenőrzi.</p></div>
+    <div class="lancszem"><div class="mono">02 · SZÁMOL</div><h3>Képlettel, nem MI-vel</h3><p>A VSME módszertan 54 mezője, emissziós tényezőkkel. Felismeri a <b>helyesbítő számlát</b>, a hiányzó hónapot, a MJ/GJ csapdát.</p></div>
+    <div class="lancszem"><div class="mono">03 · KÉRDEZ</div><h3>Csak amit a papír nem tud</h3><p>Néhány igen/nem kérdés: szabályzatok, ISO 14001, védett terület. A válaszokat megjegyzi.</p></div>
+    <div class="lancszem"><div class="mono">04 · KIAD</div><h3>Kész a jelentés</h3><p>PDF: VSME B1–B11 és kitöltött <b>beszállítói kérdőív</b>. JSON és CSV a versenyformátumban.</p></div>
+  </div>
+</section>
+
+<!-- 5 · forrás -->
+<section class="dia">
+  <div class="fej mono"><span><b>04</b>FORRÁSKÖVETÉS</span><img src="../../logo/kamaraesg_lockup.svg" alt=""></div>
+  <h1>Minden számnak forrása van.</h1>
+  <div class="oldal">
+    <p><b>Egy kattintás a számra:</b> a képlet, a forrástételek és a kiemelt sor az eredeti számlán.</p>
+    <p>A márciusi gázszámlát helyesbítették. A program a helyes 34 508 kWh-t számolja, és meg is mutatja, miért.</p>
+  </div>
+  <div class="kep" style="left:888px; top:420px; width:888px; height:569px;"><img src="kepek/trace_drawer.png" alt=""></div>
+</section>
+
+<!-- 6 · adatvédelem -->
+<section class="dia sotet">
+  <div class="fej mono"><span><b>05</b>ADATVÉDELEM</span><img src="../../logo/kamaraesg_lockup_feher.svg" alt=""></div>
+  <h1>A számla el sem hagyja a gépet.</h1>
+  <div class="nulla"><div class="szam">0</div><div class="mit">hálózati kérés.<br><span>Nincs szerver, nincs felhő.</span></div></div>
+  <div class="harmas">
+    <div><h3><i></i>Észlel</h3><p>Minden kiküldési kísérletet elkap, mielőtt elindulna.</p></div>
+    <div><h3><i></i>Jelez</h3><p>Pirosan kiírja, mi próbált kimenni, és hová.</p></div>
+    <div><h3><i></i>Megakadályoz</h3><p>A böngésző semmilyen kimenő kapcsolatot nem enged.</p></div>
+  </div>
+  <div class="lab mono"><span>OCR HELYBEN</span><span>NINCS FIÓK</span><span>NINCS API-KULCS</span><span>EU-N KÍVÜLRE NEM MEGY ADAT</span></div>
+</section>
+
+<!-- 7 · eredmény -->
+<section class="dia">
+  <div class="fej mono"><span><b>06</b>EREDMÉNY</span><img src="../../logo/kamaraesg_lockup.svg" alt=""></div>
+  <h1>Egzakt egyezés, nem becslés.</h1>
+  <div class="szamok" style="top:480px; grid-template-columns: 1.4fr 1fr 1fr;">
+    <div><div class="szam">30<span>/</span>30</div><div class="cimke" style="max-width:560px"><i></i>pont és 54/54 mező a hivatalos ellenőrzővel, mind a 4 tesztcégen</div></div>
+    <div><div class="szam">2<small>mp</small></div><div class="cimke ures"><i></i>egy cég 46 dokumentuma</div></div>
+    <div><div class="szam">0<small>Ft</small></div><div class="cimke ures"><i></i>futásonként, felhő nélkül</div></div>
+  </div>
+  <div class="lab mono"><span>VSME B1–B11</span><span>BESZÁLLÍTÓI KÉRDŐÍV</span><span>OFFLINE OCR</span><span>EGY FÁJL, DUPLA KATTINTÁS</span></div>
+</section>
+
+<!-- 8 · demó -->
+<section class="dia sotet">
+  <div class="fej mono"><span>MKIK ESG Hackathon · 2026</span><span>kamaraesg.hu</span></div>
+  <img class="demo-jel" src="../../logo/kamaraesg_jel_feher.svg" alt="">
+  <div class="demo-cim">Élőben.</div>
+  <div class="demo-al">Kovászos Kenyér Kft. · mintacég · 46 fájl</div>
+</section>
+
+<script>
+const n = Number(new URLSearchParams(location.search).get('s') || 1);
+document.querySelectorAll('.dia')[n - 1].classList.add('on');
+</script>
+</body></html>
