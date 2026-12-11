@@ -49,6 +49,12 @@ def elemez(tetelek: list[Tetel], tablazatok: list[Tablazat], valaszok: Valaszok 
         "távhő": [t for t in tetelek if t.tipus == "tavho"],
         "víz": [t for t in tetelek if t.tipus == "viz"],
     }
+    if not sorok["villamos energia"] and not any(t.tipus == "villamos_energia" for t in tetelek):
+        out.append(Talalat("HIANYZO_SZAMLA", "Nincs egyetlen villamosenergia-számla sem, ezért a villamosenergia-"
+                           "fogyasztás (E01) 0. Töltse fel a számlákat, vagy erősítse meg, hogy nincs hálózati áram.", [],
+                           Kerdes(kulcs="egyeb.villamos_nincs_szamla", tipus="szoveg",
+                                  kerdes="Nem találtunk villamosenergia-számlát. Van a cégnek hálózati árama? "
+                                         "Ha igen, töltse fel a számlákat.")))
     for nev, lst in sorok.items():
         szamlak = ervenyes_szamlak(lst)
         for elo, kov, tol, ig in _hiany_idoszakok(szamlak):
@@ -65,9 +71,10 @@ def elemez(tetelek: list[Tetel], tablazatok: list[Tablazat], valaszok: Valaszok 
                          else "Mérőállásból nem pótolható: adja meg a mennyiséget (kWh, víznél m³) vagy töltse fel a számlát."))
             fr = [szamlak[i].forras for i in (elo, kov) if i >= 0]
             out.append(Talalat("HIANYZO_SZAMLA", leiras, fr,
-                               Kerdes(kulcs=f"egyeb.{kulcs}", tipus="szoveg",
+                               None if potolhato else Kerdes(kulcs=f"egyeb.{kulcs}", tipus="szoveg",
                                       kerdes=f"Hiányzik a(z) {nev} számlája ({tol.isoformat()} – {ig.isoformat()}). "
-                                             "Mi történt vele? Ha megvan, töltse fel.")))
+                                             "Ha megvan, töltse fel; ha nincs, írja be a mennyiséget "
+                                             f"({'m³' if nev == 'víz' else 'kWh'}), például: 6500.")))
 
     # IDOSZAK_ATNYULIK
     for t in tetelek:
@@ -201,7 +208,11 @@ def kerdesek(tetelek: list[Tetel], tablazatok: list[Tablazat], valaszok: Valaszo
     for a in elemez(tetelek, tablazatok, valaszok):
         if a.kerdes and a.kerdes.kulcs not in latott:
             kulcs = a.kerdes.kulcs.split(".", 1)[1]
-            if kulcs not in valaszok.egyeb:
+            if kulcs.startswith("hianyzo_"):
+                megvalaszolt = valasz_szam(valaszok.egyeb, kulcs, viz=kulcs.startswith("hianyzo_viz_")) is not None
+            else:
+                megvalaszolt = kulcs in valaszok.egyeb
+            if not megvalaszolt:
                 out.append(a.kerdes)
             latott.add(a.kerdes.kulcs)
     return out

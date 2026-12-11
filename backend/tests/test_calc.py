@@ -252,3 +252,15 @@ def test_napelem_termelt_minusz_betaplalt():
     d = energia.elokeszit([], [_tabla("napelem", ["Hónap", "Termelt (kWh)", "Betáplált (kWh)"],
                                       [["2025-06", "1000", "300"], ["2025-07", "1200", "500"]])])
     assert d.napelem_kwh == pytest.approx(1400)
+
+
+def test_hianyzo_kerdes_csak_szamvalaszra_tunik_el_es_nincs_villanyszamla():
+    from esg.calc import anomaliak
+    sor = [_vill(4, 100, None, None), _vill(6, 100, None, None)]
+    kulcs = "egyeb.hianyzo_villamos_2025_05"
+    szoveges = anomaliak.kerdesek(sor, [], Valaszok(egyeb={"hianyzo_villamos_2025_05": "Elveszett."}))
+    assert any(q.kulcs == kulcs for q in szoveges)  # szöveges válaszra a hiány nem pótlódik, a kérdés marad
+    szammal = anomaliak.kerdesek(sor, [], Valaszok(egyeb={"hianyzo_villamos_2025_05": "6 500 kWh"}))
+    assert not any(q.kulcs == kulcs for q in szammal)
+    ures = anomaliak.kerdesek([], [], Valaszok())
+    assert any(q.kulcs == "egyeb.villamos_nincs_szamla" for q in ures)  # 0 számla: nem csendes E01 = 0
