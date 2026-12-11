@@ -281,6 +281,8 @@
     } else if (files.length) startWith(normaliseEntries(files.map(function (f) { return { path: f.name, file: f }; })));
   });
   $('pick-dir').onclick = function () { $('in-dir').click(); };
+  $('drop').onclick = function (e) { if (e.target.closest('button, .start-err')) return; $('in-dir').click(); };
+  $('drop').onkeydown = function (e) { if (e.target === this && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); $('in-dir').click(); } };
   $('pick-zip').onclick = function () { $('in-zip').click(); };
   $('in-dir').onchange = function () {
     var fs = Array.prototype.slice.call(this.files);
