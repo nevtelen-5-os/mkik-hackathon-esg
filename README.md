@@ -1,10 +1,18 @@
-# KKV ESG-jelentés asszisztens
+# Kamara ESG – KKV ESG-jelentés számlákból
+
+**Zsűrinek, 30 másodperc:**
+
+- **Telepítés nélkül:** nyisd meg a `labnyom/dist/Labnyom.html` fájlt bármelyik böngészőben. Egy fájl, offline fut, adat nem hagyja el a gépet.
+- **Dockerrel:** `docker compose up -d --build`, majd http://localhost:8080 (Kamara ESG). A fejlesztői API a :8000-en (`/docs`).
+- **Prezentáció:** `brand/alkalmazasok/prezentacio/KamaraESG_prezentacio.pdf` (és `.pptx`).
+- **Eredmény a mintacégeken:** 4/4 cég 30/30 pont, 54/54 mező, minden számnál forrás (fájl + sor).
+
 
 Kisvállalati számlákból (PDF, szkennelt JPG, xlsx) VSME B1–B11 jelentés, beszállítói ESG-kérdőív és a
 versenyformátumú gépi kimenet (54 mező, JSON/CSV – `MKIK-ESG-2026`), minden számhoz képlettel és forrással.
 A számolás determinisztikus Python; az adatok a gépen maradnak (OCR helyben, LLM csak helyi vagy EU-s végponttal).
 
-## Indítás
+## Indítás (fejlesztői backend)
 
 ```
 ./start.sh        # macOS / Linux
