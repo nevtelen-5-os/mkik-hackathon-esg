@@ -73,8 +73,7 @@
     updateNetPill();
   }
   function updateNetPill() {
-    $('netpill-text').textContent = (net.blocked.length ? net.blocked.length + ' küldés megakadályozva · ' : 'offline · ') +
-      net.requests + ' kérés · 0 Ft';
+    $('netpill-text').textContent = net.blocked.length ? net.blocked.length + ' küldés megakadályozva' : net.requests ? net.requests + ' hálózati kérés' : 'offline';
     $('np-req').textContent = net.requests;
     $('np-blk').textContent = net.blocked.length;
   }
@@ -294,7 +293,7 @@
     else startWith(normaliseEntries(fs.map(function (f) { return { path: f.name, file: f }; })));
     this.value = '';
   };
-  $('btn-new').onclick = function () { closeDrawer(); S.root = ''; S.result = null; S.ref = null; S.docs = []; S.review = null; S.extractDone = false; S.ocrPending = 0; $('filelist').hidden = true; $('proc-bar').style.width = '0'; setStep('start'); renderDoc(); };
+  $('btn-new').onclick = function () { closeDrawer(); S.root = ''; S.result = null; S.ref = null; S.docs = []; S.review = null; S.extractDone = false; S.ocrPending = 0; $('filelist').hidden = true; $('all').open = false; $('proc-bar').style.width = '0'; setStep('start'); renderDoc(); };
   $('brand').onclick = function () { if (S.step === 'start') return; $('btn-new').click(); };
 
   // test hook: window.__labnyomLoadFiles([{path, bytes|file}] | File[])
@@ -380,7 +379,7 @@
     S.result = null; S.extractDone = false; S.prevDisp = {}; S.flash = {}; S.ocrPending = 0; S.qcur = null; S.skipped = {};
     setStep('proc');
     $('proc-bar').classList.remove('done'); $('files').innerHTML = ''; $('filelist').hidden = false; $('filelist').open = false;
-    $('proc-what').textContent = summaryText(entries).text;
+    $('proc-what').textContent = entries.length + ' fájl';
     S.answers = Object.assign({}, lsGet(answersKey()) || {});
     renderDoc();
     var t0 = performance.now();
@@ -416,7 +415,7 @@
     chain.then(function () {
       S.t_extract = performance.now() - t0;
       if (!S.docs.length && !images.length) { startError('Egyik fájlt sem tudtam megnyitni (sérültek vagy jelszóval védettek). Próbáld újra a céged eredeti mappájával!'); return; }
-      $('proc-sum').textContent = (S.bad.length ? ' · ' + S.bad.length + ' sérült' : '') + ' · ' + (S.t_extract / 1000).toLocaleString('hu-HU', { maximumFractionDigits: 1 }) + ' mp';
+      $('proc-sum').textContent = S.bad.length ? ' · ' + S.bad.length + ' sérült' : '';
       if (images.length) { S.ocrTotal = images.length; S.ocrDone = 0; S.ocrPending = images.length; runOcr(images, rows); }
       S.extractDone = true; $('proc-bar').classList.add('done');
       recompute();
@@ -730,7 +729,7 @@
     });
     S.prevDisp = newDisp;
     if (Object.keys(S.flash || {}).some(function (k) { return Date.now() - S.flash[k].t < 1400; })) { clearTimeout(S.flashT); S.flashT = setTimeout(function () { renderDoc(); }, 1450); }
-    if (r && S.extractDone) { renderAnoms(); renderWhatIf(); } else { $('anoms').innerHTML = ''; $('whatif').innerHTML = ''; }
+    if (r && S.extractDone) { renderAnoms(); renderWhatIf(); } else { $('anoms').innerHTML = ''; $('anoms-all').innerHTML = ''; $('whatif').innerHTML = ''; }
     renderQMode();
     renderNotes();
   }
@@ -881,22 +880,27 @@
   function val(id) { return S.result && S.result.ertekek ? S.result.ertekek[id] : undefined; }
   function answeredField(id) { var q = fieldQ(id); return !!(q && isAnswered(q)); }
   function renderResult() { renderDoc(); }
+  // on the main screen only what the owner has to look at; everything that was noticed is listed under "Minden adat"
+  var ANOM_MAIN = /^(HIANYZO_SZAMLA|KIUGRO_ERTEK|MINIMALBER_ALATT|FLOTTA_VALTOZAS)$/;
   function renderAnoms() {
-    var r = S.result, p = $('anoms'); p.innerHTML = '';
-    var det = (r.anomaliaReszletek || []).slice();
+    var r = S.result, det = (r.anomaliaReszletek || []).slice();
     (r.anomaliak || []).forEach(function (k) { if (!det.some(function (d) { return d.kod === k; })) det.push({ kod: k, uzenet: ANOM_TXT[k] || k }); });
-    if (!det.length) return;
-    p.appendChild(h('h2', { text: 'Eltérések' }));
-    var list = h('div', { class: 'cards' });
-    det.forEach(function (d) {
-      var has = !!(d.fajl && S.blobs[d.fajl]);
-      list.appendChild(h('button', { type: 'button', class: 'card' + (/HIANYZO|MINIMALBER/.test(d.kod) ? ' bad' : ''), onclick: function () { if (has) openDocDrawer(d); } }, [
-        h('b', { text: ANOM_TXT[d.kod] || d.kod }),
-        d.uzenet ? h('span', { text: d.uzenet }) : null,
-        d.fajl ? h('span', { class: 'fn', text: d.fajl.split('/').pop() }) : null
-      ]));
-    });
-    p.appendChild(list);
+    function fill(p, list) {
+      p.innerHTML = '';
+      if (!list.length) return;
+      p.appendChild(h('h2', { text: 'Eltérések' }));
+      var box = h('div', { class: 'cards' });
+      list.forEach(function (d) {
+        var has = !!(d.fajl && S.blobs[d.fajl]);
+        box.appendChild(h('button', { type: 'button', class: 'card' + (/HIANYZO|MINIMALBER/.test(d.kod) ? ' bad' : ''), onclick: function () { if (has) openDocDrawer(d); } }, [
+          h('b', { text: ANOM_TXT[d.kod] || d.kod }),
+          d.uzenet ? h('span', { text: d.uzenet }) : null
+        ]));
+      });
+      p.appendChild(box);
+    }
+    fill($('anoms'), det.filter(function (d) { return ANOM_MAIN.test(d.kod); }));
+    fill($('anoms-all'), det);
   }
   // ---- bonus: Mi változtatna a legtöbbet?
   function factor(key, fallbackKgPerKwh) {

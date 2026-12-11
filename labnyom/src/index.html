@@ -13,7 +13,7 @@
   <button class="brand" id="brand" type="button"><img src="@LOGO@" alt="Magyar Kereskedelmi és Iparkamara" width="84" height="40"><span>Lábnyom</span></button>
   <span class="topsp"></span>
   <button class="link" id="btn-new" type="button" hidden>Új cég</button>
-  <button class="status" id="netpill" type="button"><span id="netpill-text">offline · 0 kérés · 0 Ft</span></button>
+  <button class="status" id="netpill" type="button"><span id="netpill-text">offline</span></button>
 </header>
 <div class="egress" id="egress" hidden></div>
 
@@ -39,7 +39,6 @@
           <div class="headrow">
             <h1 id="co"></h1>
             <div class="row actions">
-              <button class="link" id="btn-selfcheck" type="button">Önellenőrzés</button>
               <button class="btn" id="btn-pdf" type="button">PDF</button>
               <button class="btn" id="btn-csv" type="button">CSV</button>
               <button class="btn primary" id="btn-json" type="button">JSON</button>
@@ -56,10 +55,15 @@
       <div class="notes" id="notes"></div>
       <section class="qmode" id="qmode" hidden></section>
       <article class="paper" id="paper">
-        <section id="xq"></section>
-        <table class="doc" id="doc"></table>
         <section class="docsec" id="anoms"></section>
-        <section class="docsec" id="whatif"></section>
+        <details class="all" id="all">
+          <summary>Minden adat <span class="quiet">54</span></summary>
+          <section id="xq"></section>
+          <table class="doc" id="doc"></table>
+          <section class="docsec" id="anoms-all"></section>
+          <section class="docsec" id="whatif"></section>
+          <div class="all-foot"><button class="link" id="btn-selfcheck" type="button">Önellenőrzés</button></div>
+        </details>
       </article>
       <details class="filelist" id="filelist" hidden>
         <summary id="files-sum">Fájlok</summary>
