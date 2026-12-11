@@ -208,7 +208,10 @@ def ell_csomagok(n: Naplo) -> bool:
 
 
 def tesseract_keres() -> tuple[str | None, bool]:
-    """(út, a PATH-on van-e)."""
+    """(út, a PATH-on van-e). ESG_TESSERACT: kifejezett út (a backend tesseract-rétege is ezt nézi)."""
+    kezi = os.environ.get("ESG_TESSERACT", "").strip()
+    if kezi and os.path.isfile(kezi):
+        return kezi, shutil.which("tesseract") == kezi
     p = shutil.which("tesseract")
     if p:
         return p, True
@@ -274,6 +277,15 @@ def minta_kep(szoveg: str, meret: int = 44):
     x0, y0, x1, y1 = d.textbbox((0, 0), szoveg, font=font)
     im = Image.new("L", (x1 - x0 + 80, y1 - y0 + 60), 255)
     ImageDraw.Draw(im).text((40 - x0, 30 - y0), szoveg, fill=0, font=font)
+    return im
+
+
+def minta_oldal(szoveg: str = MINTA):
+    """Szkennelt oldal mása: A4-szélesség 300 dpi-n (2480 px), ~10 pt-os sor – a backend így nem nagyít rajta."""
+    from PIL import Image, ImageDraw
+    font, _ = _font(42)
+    im = Image.new("L", (2480, 200), 255)
+    ImageDraw.Draw(im).text((150, 70), szoveg, fill=0, font=font)
     return im
 
 
@@ -383,7 +395,7 @@ def ell_tesseract(n: Naplo, ocr_kotelezo: bool, minden: bool) -> None:
         n.figyelem("a backend OCR-öntesztje kihagyva (esg.extract.ocr.kep_szoveg nincs meg)")
         return
     try:
-        bsz = fv(minta_kep(MINTA))
+        bsz = fv(minta_oldal())
     except Exception as e:  # noqa: BLE001
         jel(f"a backend OCR-útja hibát dob: {type(e).__name__}: {str(e)[:300]}", utmutato_hun(mappa, minden))
         return
