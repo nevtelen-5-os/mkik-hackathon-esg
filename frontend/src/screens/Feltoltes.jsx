@@ -108,6 +108,10 @@ export default function Feltoltes({ onKesz }) {
     }
   }
 
+  // Demó: a gombok a beépített mintacég dokumentumait töltik be, fájlválasztó nélkül.
+  const demoFeltoltes = () =>
+    indit(demo.fajlok.map((ut) => ({ ut })), demo.cegadatok?.cegnev ?? 'Mintacég')
+
   const valasztott = (e) => {
     const lista = [...e.target.files].map((file) => ({ ut: file.webkitRelativePath || file.name, file }))
     e.target.value = ''
@@ -131,7 +135,7 @@ export default function Feltoltes({ onKesz }) {
       <div
         className={`fe-zona${huzas ? ' is-huzas' : ''}`}
         onDragEnter={dragEnter} onDragLeave={dragLeave} onDragOver={dragOver} onDrop={drop}
-        onClick={(e) => { if (!e.target.closest('button')) fajlInput.current.click() }}
+        onClick={(e) => { if (!e.target.closest('button')) demoFeltoltes() }}
       >
         <svg className="fe-ikon" viewBox="0 0 48 48" aria-hidden="true">
           <path d="M24 8v22M15 21l9 9 9-9" />
@@ -139,10 +143,10 @@ export default function Feltoltes({ onKesz }) {
         </svg>
         <h1 className="fe-cim">{huzas ? 'Engedje el' : 'Húzza ide a számlákat'}</h1>
         <div className="fe-gombok">
-          <button type="button" className="btn btn-primary" onClick={() => fajlInput.current.click()}>
+          <button type="button" className="btn btn-primary" onClick={demoFeltoltes}>
             Fájlok
           </button>
-          <button type="button" className="btn" onClick={() => mappaInput.current.click()}>
+          <button type="button" className="btn" onClick={demoFeltoltes}>
             Mappa
           </button>
         </div>
