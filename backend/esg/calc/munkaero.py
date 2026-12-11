@@ -152,7 +152,7 @@ def _letszam(g: Gyujto, tablazatok: list[Tablazat]) -> None:
     # J02 bérszakadék órabérből
     fo = [d.orabér for d in ferfi if d.orabér is not None]
     no_o = [d.orabér for d in no if d.orabér is not None]
-    if fo and no_o:
+    if fo and no_o and sum(fo) > 0:
         fa, na = sum(fo) / len(fo), sum(no_o) / len(no_o)
         g.beallit("J02", (fa - na) / fa * 100,
                   "(férfi átlagos órabér − női átlagos órabér) / férfi átlagos órabér × 100; órabér = havi alapbér / (heti óra × 52 / 12)",

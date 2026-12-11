@@ -4,6 +4,7 @@ Közbenső értéket itt sem kerekítünk.
 """
 from __future__ import annotations
 
+import math
 import re
 import unicodedata
 from datetime import date, datetime
@@ -38,9 +39,10 @@ def szam(v: Any) -> Optional[float]:
     else:
         s = s.replace(",", ".")
     try:
-        return float(s)
+        x = float(s)
     except ValueError:
         return None
+    return x if math.isfinite(x) else None  # "nan", "inf", "1e999" nem szám (különben a kimenet 500-at adna)
 
 
 def datum(v: Any) -> Optional[date]:
@@ -101,7 +103,8 @@ def osszesito_sor(ertekek: dict) -> bool:
 # ---------- időszakok ----------
 
 def napok(tol: date, ig: date) -> int:
-    return (ig - tol).days + 1
+    """Napok száma a zárt [tol, ig] időszakban; fordított időszaknál is legalább 1 (nincs nullával osztás)."""
+    return abs((ig - tol).days) + 1
 
 
 def targyev_arany(tol: Optional[date], ig: Optional[date]) -> float:
@@ -128,9 +131,42 @@ def ervenyes_szamlak(tetelek: list[Tetel]) -> list[Tetel]:
 
     Ha a helyesbítő csak különbözetet hordoz (mennyiseg == kulonbozet és van eredeti), az eredeti + különbözet
     számít – ezt B jelzi azzal, hogy a `mennyiseg` a helyes mennyiség; itt a szerződés szerinti esetet kezeljük.
+
+    Helyesbítő lánc (A <- H1 <- H2): minden olyan számla kiesik, amelyre egy másik hivatkozik, így csak a lánc
+    utolsó tagja számít. A számlaszámokat írásmód-függetlenül (szóköz, kis- és nagybetű) vetjük össze.
+    Ugyanaz a számla kétszer (azonos számlaszám és típus) csak egyszer számít.
     """
-    helyesbitett = {t.helyesbitett_szamlaszam for t in tetelek if t.helyesbitett_szamlaszam}
-    return [t for t in tetelek if not (t.szamlaszam and t.szamlaszam in helyesbitett and not t.helyesbitett_szamlaszam)]
+    tetelek = egyedi(tetelek)
+    helyesbitett = {szamlaszam_kulcs(t.helyesbitett_szamlaszam) for t in tetelek if t.helyesbitett_szamlaszam}
+    out, latott = [], set()
+    for t in tetelek:
+        k = szamlaszam_kulcs(t.szamlaszam)
+        if k and k in helyesbitett:
+            continue
+        if k:
+            if (t.tipus, k) in latott:
+                continue
+            latott.add((t.tipus, k))
+        out.append(t)
+    return out
+
+
+def szamlaszam_kulcs(s: Optional[str]) -> str:
+    return re.sub(r"\s+", "", str(s or "")).upper()
+
+
+def egyedi(tetelek: list[Tetel]) -> list[Tetel]:
+    """Kétszer kinyert tétel (ugyanaz a fájl, oldal, sor és szöveg, mennyiség) csak egyszer számít."""
+    out, latott = [], set()
+    for t in tetelek:
+        f = t.forras
+        if f.szoveg:
+            k = (t.tipus, f.fajl, f.oldal, f.lap, f.sor, f.szoveg, t.mennyiseg, t.egyseg)
+            if k in latott:
+                continue
+            latott.add(k)
+        out.append(t)
+    return out
 
 
 def forras_szoveg(f: Forras) -> str:

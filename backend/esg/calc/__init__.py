@@ -30,7 +30,7 @@ def szamol(
     g = Gyujto()
     valaszmezok.szamol(g, cegadatok, valaszok)
     energia.szamol(g, tetelek, tablazatok, cegadatok, valaszok)
-    hulladek.szamol(g, tetelek, tablazatok)
+    hulladek.szamol(g, tetelek, tablazatok, valaszok)
     munkaero.szamol(g, tablazatok)
     anom = anomaliak.felismer(tetelek, tablazatok, valaszok)
     return Kimenet(

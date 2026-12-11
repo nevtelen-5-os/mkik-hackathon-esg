@@ -26,20 +26,34 @@ def viz_m3(t: Tetel) -> float:
     return m
 
 
-def szamol(g: Gyujto, tetelek: list[Tetel], tablazatok: list[Tablazat]) -> None:
-    _viz(g, tetelek)
+def szamol(g: Gyujto, tetelek: list[Tetel], tablazatok: list[Tablazat], valaszok=None) -> None:
+    _viz(g, tetelek, valaszok.egyeb if valaszok else None)
     _hulladek(g, tetelek, tablazatok)
 
 
-def _viz(g: Gyujto, tetelek: list[Tetel]) -> None:
+def _viz(g: Gyujto, tetelek: list[Tetel], egyeb: dict | None = None) -> None:
     viz = ervenyes_szamlak([t for t in tetelek if t.tipus == "viz"])
     if not viz:
         return
+    from .energia import _hiany_idoszakok, hianyzo_kulcs, meroallas_potlas, valasz_szam
     ossz = 0.0
+    forrasok = [t.forras for t in viz]
     for t in viz:
         ossz += viz_m3(t) * targyev_arany(datum(t.idoszak_tol), datum(t.idoszak_ig))
-    g.beallit("V01", int(_kerekit(ossz)), "Σ víziközmű-számlák vízfogyasztása (m³), tárgyévre napok arányában",
-              [t.forras for t in viz])
+    # hiányzó negyedév: szomszédos számlák mérőállásából, különben a cégvezető számmal adott válaszából
+    potolt = []
+    for elo, kov, tol, ig in _hiany_idoszakok(viz):
+        if tol.year > TARGYEV or ig.year < TARGYEV:
+            continue
+        p = meroallas_potlas(viz[elo], viz[kov], viz=True) if elo >= 0 and kov >= 0 else None
+        m3 = p[0] if p else valasz_szam(egyeb, hianyzo_kulcs("viz", tol))
+        if m3 is not None:
+            ossz += m3 * targyev_arany(tol, ig)
+            potolt.append(f"{tol.isoformat()} – {ig.isoformat()}")
+    kep = "Σ víziközmű-számlák vízfogyasztása (m³), tárgyévre napok arányában"
+    if potolt:
+        kep += "; pótolva: " + ", ".join(potolt)
+    g.beallit("V01", int(_kerekit(ossz)), kep, forrasok)
 
 
 def _kerekit(x: float) -> int:

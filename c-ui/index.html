@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESG számítómotor: ellenőrző pult</title>
+<style>
+:root {
+  --papir: #f6f7f4;
+  --lap: #ffffff;
+  --tinta: #17211d;
+  --halvany: #5d6963;
+  --vonal: #dde2dd;
+  --vonal-finom: #ecefeb;
+  --fenyo: #17624d;
+  --fenyo-hatter: #e7f0ec;
+  --elteres: #a13d1c;
+  --elteres-hatter: #f8ebe5;
+  --cimbetu: "Iowan Old Style", "Palatino Linotype", Cambria, Georgia, serif;
+  --betu: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { background: var(--papir); }
+body {
+  margin: 0; color: var(--tinta); font: 16px/1.5 var(--betu);
+  -webkit-font-smoothing: antialiased;
+}
+.keret { max-width: 1040px; margin: 0 auto; padding: 0 28px 96px; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--fenyo); outline-offset: 2px; }
+
+/* fejléc */
+.fejlec {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px 32px; flex-wrap: wrap;
+  padding: 22px 0; border-bottom: 1px solid var(--vonal);
+}
+.jel { font-size: 0.9rem; color: var(--halvany); }
+.jel strong { color: var(--tinta); font-weight: 600; }
+.cegek { display: flex; gap: 4px; flex-wrap: wrap; }
+.cegek button {
+  border: 0; background: none; padding: 7px 14px; border-radius: 999px; cursor: pointer;
+  font-size: 0.92rem; color: var(--halvany);
+}
+.cegek button:hover { color: var(--tinta); background: var(--vonal-finom); }
+.cegek button[aria-selected="true"] { background: var(--fenyo); color: #fff; }
+
+/* eredmény */
+.eredmeny { padding: 56px 0 36px; }
+.eredmeny h1 {
+  font: 400 1.5rem/1.25 var(--cimbetu); margin: 0 0 22px; letter-spacing: 0.005em;
+}
+.pontsor { display: flex; align-items: baseline; gap: 14px 44px; flex-wrap: wrap; }
+.pont {
+  font: 400 clamp(4rem, 12vw, 7.25rem)/0.95 var(--cimbetu);
+  font-variant-numeric: lining-nums; letter-spacing: -0.02em; color: var(--fenyo);
+  margin: 0;
+}
+.pont .max { color: var(--halvany); font-size: 0.42em; letter-spacing: 0; margin-left: 0.18em; }
+.pont.hianyos { color: var(--elteres); }
+.mellek { margin: 0; color: var(--halvany); font-size: 1rem; }
+.mellek b { color: var(--tinta); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* mezőtérkép: mind az 54 mező egy-egy cella */
+.terkep { display: flex; flex-wrap: wrap; gap: 14px 22px; margin: 36px 0 0; padding: 0; list-style: none; }
+.terkep li { display: flex; align-items: center; gap: 7px; }
+.terkep .betu { font: 600 0.8rem var(--betu); color: var(--halvany); width: 0.9em; }
+.terkep .cellak { display: flex; gap: 3px; }
+.terkep a {
+  display: block; width: 11px; height: 22px; border-radius: 2px; background: var(--fenyo);
+}
+.terkep a.rossz { background: var(--elteres); }
+.terkep a:hover { transform: translateY(-2px); }
+
+/* szakaszok */
+.szakasz { padding: 28px 0; border-top: 1px solid var(--vonal); display: grid; grid-template-columns: 190px 1fr; gap: 12px 24px; }
+.szakasz h2 { font: 400 1.1rem/1.4 var(--cimbetu); margin: 0; }
+.cimkek { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.cimkek li {
+  background: var(--lap); border: 1px solid var(--vonal); border-radius: 4px; padding: 7px 12px;
+  font-size: 0.93rem; line-height: 1.35;
+}
+.cimkek code { display: block; font: 0.72rem var(--betu); color: var(--halvany); letter-spacing: 0.03em; margin-top: 2px; }
+.cimkek li.hianyzik, .cimkek li.felesleges { border-color: var(--elteres); background: var(--elteres-hatter); }
+.cimkek .allapot { color: var(--elteres); font-weight: 600; }
+.kerdesek { margin: 0; padding: 0; list-style: none; max-width: 68ch; }
+.kerdesek li { padding: 0 0 10px; }
+.kerdesek li + li { padding-top: 10px; border-top: 1px solid var(--vonal-finom); }
+.ures { color: var(--halvany); margin: 0; }
+
+/* táblázat */
+.tablafej { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; padding: 32px 0 14px; border-top: 1px solid var(--vonal); }
+.tablafej h2 { font: 400 1.1rem/1.4 var(--cimbetu); margin: 0; }
+.szuro { display: inline-flex; align-items: center; gap: 8px; font-size: 0.93rem; cursor: pointer; user-select: none; }
+.szuro input { width: 16px; height: 16px; accent-color: var(--fenyo); margin: 0; }
+.tablatok { background: var(--lap); border: 1px solid var(--vonal); border-radius: 6px; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+th, td { padding: 9px 14px; text-align: left; vertical-align: baseline; }
+tbody.csoport > tr.csoportfej th {
+  font: 400 1rem var(--cimbetu); padding: 22px 14px 8px; border-bottom: 1px solid var(--vonal);
+}
+tbody.csoport:first-of-type > tr.csoportfej th { padding-top: 16px; }
+.csoportfej .betu { display: inline-block; width: 1.5em; color: var(--fenyo); font-family: var(--betu); font-weight: 600; font-size: 0.9rem; }
+.csoportfej .db { float: right; font: 0.82rem var(--betu); color: var(--halvany); font-variant-numeric: tabular-nums; }
+tr.mezo { cursor: pointer; }
+tr.mezo td { border-bottom: 1px solid var(--vonal-finom); }
+tr.mezo:hover td { background: #fafbf9; }
+tr.mezo.nyitva td { background: var(--fenyo-hatter); border-bottom-color: transparent; }
+td.az { width: 4.2em; color: var(--halvany); font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.az button { border: 0; background: none; padding: 0; cursor: pointer; color: inherit; }
+td.az button::before { content: "+"; display: inline-block; width: 1em; color: var(--fenyo); font-weight: 600; }
+tr.nyitva td.az button::before { content: "\2212"; }
+td.ertek { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
+td.me { color: var(--halvany); white-space: nowrap; width: 7em; }
+td.egy { width: 3em; text-align: center; white-space: nowrap; }
+.pipa { color: var(--fenyo); font-weight: 700; }
+.nemok { color: var(--elteres); font-weight: 700; }
+tr.mezo.rossz td.ertek { color: var(--elteres); }
+tr.reszlet td { padding: 4px 14px 20px calc(14px + 4.2em); background: var(--fenyo-hatter); border-bottom: 1px solid var(--vonal); }
+.reszlet dl { margin: 0; display: grid; grid-template-columns: 6.5em 1fr; gap: 8px 12px; font-size: 0.9rem; max-width: 86ch; }
+.reszlet dt { color: var(--halvany); }
+.reszlet dd { margin: 0; min-width: 0; }
+.reszlet .vart { color: var(--elteres); font-weight: 600; }
+.forrasok { margin: 0; padding: 0; list-style: none; max-height: 300px; overflow: auto; }
+.forrasok li { padding: 4px 0; border-top: 1px solid rgba(23, 98, 77, 0.14); overflow-wrap: anywhere; }
+.forrasok li:first-child { border-top: 0; padding-top: 0; }
+.forrasok .hely { color: var(--halvany); }
+.forrasok q { quotes: "\201E" "\201D"; display: block; }
+.tobb { border: 0; background: none; padding: 6px 0 0; color: var(--fenyo); cursor: pointer; text-decoration: underline; font-size: 0.9rem; }
+.nincs-elteres { padding: 28px 14px; color: var(--halvany); margin: 0; }
+
+.uzenet { margin: 56px 0; padding: 16px 18px; border-left: 3px solid var(--elteres); background: var(--elteres-hatter); max-width: 68ch; }
+.tolt { padding: 72px 0; color: var(--halvany); }
+[hidden] { display: none !important; }
+
+@media (max-width: 720px) {
+  .keret { padding: 0 16px 64px; }
+  .szakasz { grid-template-columns: 1fr; }
+  .eredmeny { padding-top: 36px; }
+  th, td { padding: 8px 9px; }
+  td.me { width: auto; }
+  tr.reszlet td { padding-left: 12px; }
+  .reszlet dl { grid-template-columns: 1fr; gap: 2px; }
+  .reszlet dd { margin-bottom: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } .terkep a:hover { transform: none; } }
+</style>
+</head>
+<body>
+<div class="keret">
+  <header class="fejlec">
+    <div class="jel"><strong>ESG számítómotor</strong>, ellenőrző pult</div>
+    <nav class="cegek" id="cegek" role="tablist" aria-label="Mintacég"></nav>
+  </header>
+
+  <p class="tolt" id="tolt">Számolás folyamatban.</p>
+  <div class="uzenet" id="hiba" role="alert" hidden></div>
+
+  <main id="tartalom" hidden>
+    <section class="eredmeny" aria-live="polite">
+      <h1 id="cegnev"></h1>
+      <div class="pontsor">
+        <p class="pont" id="pont"></p>
+        <p class="mellek" id="mellek"></p>
+      </div>
+      <ul class="terkep" id="terkep" aria-label="Az 54 mező egyezése a referenciával"></ul>
+    </section>
+
+    <section class="szakasz">
+      <h2>Anomáliák</h2>
+      <div id="anomaliak"></div>
+    </section>
+
+    <section class="szakasz">
+      <h2>Kérdések a cégvezetőnek</h2>
+      <div id="kerdesek"></div>
+    </section>
+
+    <div class="tablafej">
+      <h2>Mezők</h2>
+      <label class="szuro"><input type="checkbox" id="csak-elteres"> Csak eltérés</label>
+    </div>
+    <div class="tablatok">
+      <table id="tabla">
+        <colgroup><col><col><col><col><col></colgroup>
+      </table>
+      <p class="nincs-elteres" id="nincs-elteres" hidden>Nincs eltérés: minden mező egyezik a referenciával.</p>
+    </div>
+  </main>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var CSOPORTOK = [
+    ["E", "Energia"], ["G", "Üvegházgáz"], ["T", "Telephely"], ["V", "Víz"], ["H", "Hulladék"],
+    ["M", "Munkaerő"], ["S", "Biztonság"], ["J", "Juttatás"], ["C", "Korrupció"], ["P", "Szabályzatok"]
+  ];
+  var FORRAS_LIMIT = 40;
+  var $ = function (id) { return document.getElementById(id); };
+  var adat = null, kerés = 0;
+
+  function el(nev, attr, gyerekek) {
+    var e = document.createElement(nev);
+    if (attr) Object.keys(attr).forEach(function (k) {
+      if (k === "text") e.textContent = attr[k];
+      else if (k === "class") e.className = attr[k];
+      else e.setAttribute(k, attr[k]);
+    });
+    (gyerekek || []).forEach(function (g) { if (g) e.appendChild(typeof g === "string" ? document.createTextNode(g) : g); });
+    return e;
+  }
+
+  // magyar számformátum: tizedesvessző, ezres (nem törő) szóköz
+  function szam(x, tizedes) {
+    if (x === null || x === undefined || isNaN(Number(x))) return "nincs adat";
+    var s = Math.abs(Number(x)).toFixed(tizedes || 0).split(".");
+    var egesz = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+    var jel = Number(x) < 0 && Number(s.join(".")) !== 0 ? "−" : "";
+    return jel + egesz + (s[1] ? "," + s[1] : "");
+  }
+  function ertek(m, x) {
+    if (m.tipus === "logikai") return x === true ? "igen" : (x === false ? "nem" : "nincs adat");
+    return szam(x, m.tipus === "egesz" ? 0 : m.tizedes);
+  }
+  function egyseg(m) { return m.tipus === "logikai" || !m.mertekegyseg ? "" : m.mertekegyseg; }
+
+  function hiba(szoveg) {
+    $("tolt").hidden = true; $("tartalom").hidden = true;
+    $("hiba").textContent = szoveg; $("hiba").hidden = false;
+  }
+
+  function leker(ut, torzs) {
+    // Telefonos / offline változat (c-ui/statikus.py): az eredmények a fájlba vannak ágyazva, szerver nem kell.
+    if (window.ESG_ADAT) {
+      if (ut === "/api/cegek") return Promise.resolve({ cegek: window.ESG_ADAT.cegek });
+      var talalt = torzs && window.ESG_ADAT.eredmenyek[torzs.ceg];
+      return talalt ? Promise.resolve(talalt) : Promise.reject(new Error("Ehhez a céghez nincs adat ebben a fájlban."));
+    }
+    return fetch(ut, torzs ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(torzs) } : undefined)
+      .then(function (r) {
+        return r.json().catch(function () { return { hiba: "A szerver válasza nem olvasható (" + r.status + ")." }; })
+          .then(function (j) { if (!r.ok || j.hiba) throw new Error(j.hiba || ("Hiba: " + r.status)); return j; });
+      });
+  }
+
+  function valaszt(ceg) {
+    var en = ++kerés;
+    Array.prototype.forEach.call($("cegek").children, function (b) {
+      b.setAttribute("aria-selected", String(b.dataset.ceg === ceg));
+    });
+    $("hiba").hidden = true;
+    if (!adat) $("tolt").hidden = false;
+    leker("/api/szamol", { ceg: ceg }).then(function (j) {
+      if (en !== kerés) return;
+      adat = j; rajzol();
+    }).catch(function (e) { if (en === kerés) hiba(e.message + " Fut a szerver? Indítás: python c-ui/szerver.py"); });
+  }
+
+  function forrasSor(f) {
+    var hely = [f.fajl];
+    if (f.oldal != null) hely.push(f.oldal + ". oldal");
+    if (f.lap) hely.push("„" + f.lap + "” lap");
+    if (f.sor != null) hely.push(f.sor + ". sor");
+    return el("li", null, [el("span", { class: "hely", text: hely.join(", ") }), f.szoveg ? el("q", { text: f.szoveg }) : null]);
+  }
+
+  function reszletSor(m) {
+    var r = adat.reszletek[m.id] || {}, o = adat.osszevetes.sorok[m.id] || {};
+    var dl = el("dl");
+    function par(cim, tartalom) { dl.appendChild(el("dt", { text: cim })); dl.appendChild(tartalom); }
+    if (!o.ok) par("Referencia", el("dd", { class: "vart", text: ertek(m, o.vart) + (egyseg(m) ? " " + egyseg(m) : "") }));
+    par("Képlet", el("dd", { text: r.keplet || "Nincs megadva." }));
+    if (r.megjegyzes) par("Megjegyzés", el("dd", { text: r.megjegyzes }));
+    var forrasok = r.forrasok || [], dd = el("dd");
+    if (!forrasok.length) dd.textContent = "Nincs forrásdokumentum.";
+    else {
+      var ul = el("ul", { class: "forrasok" });
+      forrasok.slice(0, FORRAS_LIMIT).forEach(function (f) { ul.appendChild(forrasSor(f)); });
+      dd.appendChild(ul);
+      if (forrasok.length > FORRAS_LIMIT) {
+        var gomb = el("button", { class: "tobb", type: "button", text: "Mind a " + szam(forrasok.length, 0) + " forrás" });
+        gomb.addEventListener("click", function () {
+          forrasok.slice(FORRAS_LIMIT).forEach(function (f) { ul.appendChild(forrasSor(f)); });
+          gomb.remove();
+        });
+        dd.appendChild(gomb);
+      }
+    }
+    par(forrasok.length > 1 ? "Források (" + szam(forrasok.length, 0) + ")" : "Forrás", dd);
+    var td = el("td", { colspan: "5" }, [dl]);
+    return el("tr", { class: "reszlet", id: "reszlet-" + m.id }, [td]);
+  }
+
+  function valt(tr, m, nyit) {
+    var nyitva = tr.classList.contains("nyitva");
+    if (nyit === nyitva) return;
+    var gomb = tr.querySelector("button");
+    if (nyitva) {
+      tr.classList.remove("nyitva"); gomb.setAttribute("aria-expanded", "false");
+      if (tr.nextSibling && tr.nextSibling.classList.contains("reszlet")) tr.nextSibling.remove();
+    } else {
+      tr.classList.add("nyitva"); gomb.setAttribute("aria-expanded", "true");
+      tr.parentNode.insertBefore(reszletSor(m), tr.nextSibling);
+    }
+  }
+
+  function rajzol() {
+    var o = adat.osszevetes, sorok = o.sorok;
+    $("tolt").hidden = true; $("tartalom").hidden = false;
+    $("cegnev").textContent = adat.cegnev;
+    var teljes = o.pont >= o.max_pont;
+    $("pont").className = "pont" + (teljes ? "" : " hianyos");
+    $("pont").replaceChildren(szam(o.pont, o.pont % 1 ? 1 : 0), el("span", { class: "max", text: "/ " + o.max_pont }));
+    $("pont").setAttribute("aria-label", szam(o.pont, 1) + " pont a " + o.max_pont + " pontból");
+    $("mellek").replaceChildren(el("b", { text: o.egyezik + " / " + o.osszes }), " mező egyezik a referenciával");
+
+    // anomáliák
+    var an = $("anomaliak");
+    if (!adat.anomaliak.length) an.replaceChildren(el("p", { class: "ures", text: "A motor nem jelzett anomáliát." }));
+    else {
+      var cimkek = el("ul", { class: "cimkek" });
+      adat.anomaliak.forEach(function (a) {
+        var jelzes = a.allapot === "hianyzik" ? "Nem találta meg: " : (a.allapot === "felesleges" ? "A referenciában nincs: " : "");
+        cimkek.appendChild(el("li", { class: a.allapot }, [
+          jelzes ? el("span", { class: "allapot", text: jelzes }) : null, a.jelentes, el("code", { text: a.kod })
+        ]));
+      });
+      an.replaceChildren(cimkek);
+    }
+
+    // kérdések
+    var ke = $("kerdesek");
+    if (!adat.kerdesek.length) ke.replaceChildren(el("p", { class: "ures", text: "Nincs nyitott kérdés." }));
+    else {
+      var lista = el("ul", { class: "kerdesek" });
+      adat.kerdesek.forEach(function (k) { lista.appendChild(el("li", { text: k.kerdes })); });
+      ke.replaceChildren(lista);
+    }
+
+    // mezőtérkép és táblázat
+    var terkep = $("terkep"), tabla = $("tabla");
+    terkep.replaceChildren();
+    Array.prototype.slice.call(tabla.tBodies).forEach(function (b) { b.remove(); });
+    var ismert = CSOPORTOK.map(function (c) { return c[0]; });
+    var csoportok = CSOPORTOK.slice();
+    adat.mezok.forEach(function (m) { // ismeretlen betűjel se vesszen el
+      if (ismert.indexOf(m.id[0]) < 0) { ismert.push(m.id[0]); csoportok.push([m.id[0], m.id[0]]); }
+    });
+    csoportok.forEach(function (c) {
+      var mezok = adat.mezok.filter(function (m) { return m.id[0] === c[0]; });
+      if (!mezok.length) return;
+      var jo = mezok.filter(function (m) { return sorok[m.id] && sorok[m.id].ok; }).length;
+      var cellak = el("span", { class: "cellak" });
+      var tbody = el("tbody", { class: "csoport" });
+      tbody.appendChild(el("tr", { class: "csoportfej" }, [el("th", { colspan: "5", scope: "colgroup" }, [
+        el("span", { class: "betu", text: c[0] }), c[1], el("span", { class: "db", text: jo + " / " + mezok.length })
+      ])]));
+      mezok.forEach(function (m) {
+        var ok = !!(sorok[m.id] && sorok[m.id].ok);
+        var gomb = el("button", { type: "button", "aria-expanded": "false", "aria-label": m.id + ": képlet és források", text: m.id });
+        var tr = el("tr", { class: "mezo" + (ok ? "" : " rossz"), id: "mezo-" + m.id }, [
+          el("td", { class: "az" }, [gomb]),
+          el("td", { text: m.megnevezes }),
+          el("td", { class: "ertek", text: ertek(m, adat.ertekek[m.id]) }),
+          el("td", { class: "me", text: egyseg(m) }),
+          el("td", { class: "egy" }, [ok
+            ? el("span", { class: "pipa", title: "Egyezik a referenciával", "aria-label": "egyezik", text: "✓" })
+            : el("span", { class: "nemok", title: "Eltér a referenciától", "aria-label": "eltér", text: "eltér" })])
+        ]);
+        tr.addEventListener("click", function () { valt(tr, m, !tr.classList.contains("nyitva")); });
+        tbody.appendChild(tr);
+        var a = el("a", { href: "#mezo-" + m.id, class: ok ? "" : "rossz",
+          title: m.id + " " + m.megnevezes + (ok ? "" : " (eltér)"), "aria-label": m.id + (ok ? " egyezik" : " eltér") });
+        a.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          if ($("csak-elteres").checked && ok) { $("csak-elteres").checked = false; szur(); }
+          valt(tr, m, true);
+          tr.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+          gomb.focus({ preventScroll: true });
+        });
+        cellak.appendChild(a);
+      });
+      tabla.appendChild(tbody);
+      terkep.appendChild(el("li", { title: c[1] }, [el("span", { class: "betu", text: c[0] }), cellak]));
+    });
+    szur();
+  }
+
+  function szur() {
+    var csak = $("csak-elteres").checked, lathato = 0;
+    Array.prototype.forEach.call($("tabla").tBodies, function (tb) {
+      var db = 0;
+      Array.prototype.forEach.call(tb.querySelectorAll("tr.mezo"), function (tr) {
+        var rejt = csak && !tr.classList.contains("rossz");
+        tr.hidden = rejt;
+        if (tr.nextSibling && tr.nextSibling.classList.contains("reszlet")) tr.nextSibling.hidden = rejt;
+        if (!rejt) db++;
+      });
+      tb.hidden = db === 0; lathato += db;
+    });
+    $("nincs-elteres").hidden = lathato > 0;
+    $("tabla").hidden = lathato === 0;
+  }
+
+  $("csak-elteres").addEventListener("change", szur);
+
+  leker("/api/cegek").then(function (j) {
+    j.cegek.forEach(function (c) {
+      var b = el("button", { type: "button", role: "tab", "aria-selected": "false", "data-ceg": c.azonosito, text: c.cegnev });
+      b.addEventListener("click", function () { valaszt(c.azonosito); });
+      $("cegek").appendChild(b);
+    });
+    if (j.cegek.length) valaszt(j.cegek[0].azonosito);
+  }).catch(function (e) { hiba(e.message + " Fut a szerver? Indítás: python c-ui/szerver.py"); });
+})();
+</script>
+</body>
+</html>

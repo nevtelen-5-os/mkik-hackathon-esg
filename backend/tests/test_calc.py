@@ -134,3 +134,50 @@ def test_hivatalos_pont_30(ceg):
     from osszevet import osszevet
     e = osszevet(futtat(ceg).beadando(), referencia(ceg))
     assert e["pont"] == 30, (e["pont"], e["anomalia_hianyzik"], e["anomalia_felesleges"])
+
+
+# ---------- a 100 fős drill (drill/OKOKOZAT-1.md) találatainak regressziós tesztjei ----------
+
+def _vill(ho, menny, nyito, zaro, szam=None, **kw):
+    utolso = {2: 28, 4: 30, 6: 30, 9: 30, 11: 30}.get(ho, 31)
+    return t(tipus="villamos_energia", alfajta="halozat", mennyiseg=menny, egyseg="kWh",
+             idoszak_tol=f"2025-{ho:02d}-01", idoszak_ig=f"2025-{ho:02d}-{utolso}",
+             meroallas_nyito=nyito, meroallas_zaro=zaro, szamlaszam=szam or f"V{ho}",
+             forras=Forras(fajl=f"v{ho}.pdf", oldal=1, szoveg=f"{menny} kWh"), **kw)
+
+
+def test_negativ_meroallas_kulonbseg_nem_potol():
+    s = energia.sorozat([_vill(4, 100, 0, 100), _vill(6, 100, 50, 150)], "villamos", "villamos")
+    assert s.osszeg == pytest.approx(200) and s.hianyzo  # mérőcsere: nincs negatív pótlás, kérdés marad
+
+
+def test_hiany_potlasa_szammal_adott_valaszbol():
+    s = energia.sorozat([_vill(4, 100, None, None), _vill(6, 100, None, None)], "villamos", "villamos",
+                        {"hianyzo_villamos_2025_05": "6 500 kWh"})
+    assert s.osszeg == pytest.approx(6700) and not any("2025-05" in h for h in s.hianyzo)
+    s = energia.sorozat([_vill(4, 100, None, None), _vill(6, 100, None, None)], "villamos", "villamos",
+                        {"hianyzo_villamos_2025_05": "Elveszett, a júniusi számlán rajta van."})
+    assert s.osszeg == pytest.approx(200) and any("2025-05" in h for h in s.hianyzo)
+
+
+def test_helyesbito_lanc_es_irasmod():
+    a = t(tipus="foldgaz", mennyiseg=100, egyseg="kWh", szamlaszam="KMG-1", idoszak_tol="2025-01-01", idoszak_ig="2025-01-31")
+    h1 = t(tipus="foldgaz", mennyiseg=90, egyseg="kWh", szamlaszam="H1", helyesbitett_szamlaszam="kmg-1 ",
+           idoszak_tol="2025-01-01", idoszak_ig="2025-01-31")
+    h2 = t(tipus="foldgaz", mennyiseg=95, egyseg="kWh", szamlaszam="H2", helyesbitett_szamlaszam="H1",
+           idoszak_tol="2025-01-01", idoszak_ig="2025-01-31")
+    assert energia.sorozat([a, h1, h2], "gáz").osszeg == pytest.approx(95)
+
+
+def test_duplikalt_szamla_es_tranzakcio_egyszer_szamit():
+    v = _vill(1, 100, 0, 100)
+    assert energia.sorozat([v, v], "villamos").osszeg == pytest.approx(100)
+    tr = t(tipus="uzemanyag", mennyiseg=40, egyseg="l", termek="Gázolaj", datum="2025-02-01",
+           forras=Forras(fajl="k.pdf", oldal=1, szoveg="2025.02.01. Győr MNT-1 Gázolaj 40,00 l"))
+    assert energia.elokeszit([tr, tr], []).liter["gazolaj"] == pytest.approx(40)
+
+
+def test_markas_benzin_alfajta_nelkul():
+    for nev in ("EVO 95", "Shell V-Power 100", "Super 95 E10"):
+        assert energia.uzemanyag_fajta(t(tipus="uzemanyag", mennyiseg=1, egyseg="l", termek=nev)) == "benzin", nev
+    assert energia.uzemanyag_fajta(t(tipus="uzemanyag", mennyiseg=1, egyseg="l", termek="Shell V-Power Diesel")) == "gazolaj"

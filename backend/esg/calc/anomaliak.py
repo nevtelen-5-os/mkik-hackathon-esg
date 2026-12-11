@@ -11,7 +11,7 @@ from datetime import date
 
 from ..katalogus import anomalia_kodok
 from ..models import Forras, Kerdes, Tablazat, Tetel, Valaszok
-from .energia import _hiany_idoszakok, kwh, uzemanyag_fajta, villamos_fajta
+from .energia import _hiany_idoszakok, kwh, meroallas_potlas, uzemanyag_fajta, valasz_szam, villamos_fajta
 from .kozos import (TARGYEV, atnyulik, datum, ervenyes_szamlak, napok, norm, osszesito_sor, oszlop, sor_forras,
                     szam, tablak)
 from .munkaero import dolgozok_beolvas, minimalber_alatt
@@ -55,11 +55,14 @@ def elemez(tetelek: list[Tetel], tablazatok: list[Tablazat], valaszok: Valaszok 
             if tol.year > TARGYEV or ig.year < TARGYEV:
                 continue
             kulcs = f"hianyzo_{ROVID[nev]}_{tol.year}_{tol.month:02d}"
-            potolhato = (elo >= 0 and kov >= 0 and szamlak[elo].meroallas_zaro is not None
-                         and szamlak[kov].meroallas_nyito is not None)
+            # ugyanaz a szabály dönt, mint a számolásban (energia.meroallas_potlas, energia.valasz_szam)
+            potolhato = (elo >= 0 and kov >= 0
+                         and meroallas_potlas(szamlak[elo], szamlak[kov], viz=(nev == "víz")) is not None)
+            valaszolt = valasz_szam(valaszok.egyeb if valaszok else None, kulcs) is not None
             leiras = (f"Hiányzik a(z) {nev} számlája: {tol.isoformat()} – {ig.isoformat()}. "
-                      + ("A mennyiséget a szomszédos számlák mérőállásaiból pótoltuk."
-                         if potolhato else "Mérőállásból nem pótolható – adja meg a mennyiséget vagy töltse fel a számlát."))
+                      + ("A mennyiséget a szomszédos számlák mérőállásaiból pótoltuk." if potolhato
+                         else "A mennyiséget a cégvezető válaszából pótoltuk." if valaszolt
+                         else "Mérőállásból nem pótolható: adja meg a mennyiséget (kWh, víznél m³) vagy töltse fel a számlát."))
             fr = [szamlak[i].forras for i in (elo, kov) if i >= 0]
             out.append(Talalat("HIANYZO_SZAMLA", leiras, fr,
                                Kerdes(kulcs=f"egyeb.{kulcs}", tipus="szoveg",
