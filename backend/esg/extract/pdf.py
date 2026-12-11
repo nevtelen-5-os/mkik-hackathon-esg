@@ -283,13 +283,16 @@ def kivonat_brutto(szoveg: str) -> bool:
 
 def kivonat_tetelek(oldalak: list[str], rel: str) -> list[Tetel]:
     brutto = kivonat_brutto("\n".join(oldalak))
+    mk = _keres(r"(?:Kivonat száma|Kivonatszám|Számla sorszáma)\s*:?\s*([A-Z0-9][\w/\-.]*)", "\n".join(oldalak))
     out = []
     for i, txt in enumerate(oldalak, start=1):
         for sor in txt.splitlines():
             s = sor.strip()
             m = TRANZ.match(s)
             if m:
-                out.append(tranz_tetel(m, s, rel, i, brutto))
+                t = tranz_tetel(m, s, rel, i, brutto)
+                t.szamlaszam = mk.group(1) if mk else None
+                out.append(t)
     return out
 
 
