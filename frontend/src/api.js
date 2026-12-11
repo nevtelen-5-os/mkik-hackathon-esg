@@ -21,6 +21,7 @@ export const valaszokKuldese = (id, valaszok) =>
     body: JSON.stringify(valaszok),
   }).then(json)
 
+export const kerdesek = (id) => fetch(`/api/futtatas/${id}/kerdesek`).then(json)
 export const jelentes = (id) => fetch(`/api/futtatas/${id}/jelentes`).then(json)
 export const torles = (id) => fetch(`/api/futtatas/${id}`, { method: 'DELETE' }).then(json)
 export const letoltesUrl = (id, tipus) => `/api/futtatas/${id}/kimenet.${tipus}`
