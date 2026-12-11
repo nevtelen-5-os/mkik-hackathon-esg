@@ -1297,7 +1297,7 @@
     y += 22; doc.line(M, y, W - M, y);
     y += 7;
     font('normal', 8.5, GREY);
-    doc.text('Gépi számítás, nem szakértői tanács. Minden érték mellett a forrásdokumentum szerepel; ellenőrizze a forrásokat.', M, y);
+    doc.text('Minden érték mellett a forrásdokumentum szerepel.', M, y);
     y += 6;
 
     var AT = window.jspdfAutoTable && window.jspdfAutoTable.autoTable;
@@ -1366,7 +1366,7 @@
       doc.setPage(i);
       doc.setDrawColor.apply(doc, LINE); doc.setLineWidth(0.2); doc.line(M, H - 12, W - M, H - 12);
       font('normal', 7.5, GREY);
-      doc.text('Kamara ESG · ' + name + ' · ' + date + ' · gépi számítás, nem szakértői tanács', M, H - 7.5);
+      doc.text('Kamara ESG · ' + name + ' · ' + date, M, H - 7.5);
       doc.text(i + ' / ' + n, W - M, H - 7.5, { align: 'right' });
     }
     return { bytes: new Uint8Array(doc.output('arraybuffer')), pages: n };
@@ -1382,7 +1382,7 @@
     var r = S.result, rep = $('report'); rep.innerHTML = '';
     rep.appendChild(h('h1', { text: 'Fenntarthatósági jelentés 2025' }));
     rep.appendChild(h('div', { class: 'meta', text: (r.cegnev || S.root) + ' · VSME alapmodul (B1–B11, egyszerűsített) · készült: ' + new Date().toLocaleDateString('hu-HU') + ' · Kamara ESG, offline' }));
-    rep.appendChild(h('div', { class: 'disc', text: 'Gépi számítás, nem szakértői tanács — ellenőrizze a forrásokat. Minden érték mellett a forrásdokumentum szerepel.' }));
+    rep.appendChild(h('div', { class: 'disc', text: 'Minden érték mellett a forrásdokumentum szerepel.' }));
     GROUPS.forEach(function (g) {
       rep.appendChild(h('h2', { text: g[1] }));
       var t = h('table', { class: 'vt' }, [h('colgroup', null, [h('col', { class: 'c1' }), h('col', { class: 'c2' }), h('col', { class: 'c3' }), h('col', { class: 'c4' }), h('col', { class: 'c5' })])]);
@@ -1403,7 +1403,7 @@
     var kt = h('table', { class: 'kt' }, [h('colgroup', null, [h('col', { class: 'c1' }), h('col', { class: 'c2' }), h('col', { class: 'c3' })])]);
     KERDOIV.forEach(function (k) { kt.appendChild(h('tr', null, [h('td', { class: 'id', text: k.id }), h('td', { text: k.kerdes }), h('td', { class: 'n', text: kAnswer(k) })])); });
     rep.appendChild(kt);
-    rep.appendChild(h('div', { class: 'foot', text: 'Gépi számítás, nem szakértői tanács — ellenőrizze a forrásokat. · ' + (r.cegnev || '') + ' · Kamara ESG' }));
+    rep.appendChild(h('div', { class: 'foot', text: (r.cegnev || '') + ' · Kamara ESG' }));
   }
   window.addEventListener('beforeprint', function () { if (S.result) buildReport(); });
 

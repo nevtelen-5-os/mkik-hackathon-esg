@@ -70,7 +70,6 @@ export default function App() {
         {lepes === 'jelentes' && eredmeny && <Jelentes {...kozos} />}
       </main>
 
-      <footer className="disclaimer">MI-vel készült, nem szakértői tanács. Beküldés előtt nézze át az értékeket.</footer>
 
       {forras && eredmeny && (
         <ForrasPanel

@@ -286,7 +286,7 @@ table{border-collapse:collapse;width:100%}
 @media (max-width:600px){.ready-t{font-size:24px}.outfile{gap:12px}.outfile .btn{min-width:0;padding:0 14px}.of-sub{white-space:normal}.of-sub .fn{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.of-sub .sep{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{
-  @page{size:A4;margin:16mm 14mm 18mm;@bottom-center{content:"Gépi számítás, nem szakértői tanács — ellenőrizze a forrásokat · " counter(page) ". oldal";font-size:8pt;color:#555}}
+  @page{size:A4;margin:16mm 14mm 18mm;@bottom-center{content:counter(page) ". oldal";font-size:8pt;color:#555}}
   body>*:not(.report){display:none!important}
   .report{display:block;font-size:10.5pt;color:#000}
   .report h1{font-size:20pt;margin-bottom:2pt}

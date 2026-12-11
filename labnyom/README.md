@@ -101,4 +101,3 @@ test/               Node tesztek a mintacégekre
 Dockerfile, docker-compose.yml
 ```
 
-Gépi számítás, nem szakértői tanács — ellenőrizze a forrásokat.

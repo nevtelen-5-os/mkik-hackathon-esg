@@ -2,7 +2,6 @@
 import { mezoErtek, vsmeSzakasz, SZAKASZ_CIM, szam } from '../lib/format.js'
 import { normalizal } from './gepi.js'
 
-const LABLEC = 'MI-vel készült, nem szakértői tanács.'
 const SZAKASZ_SORREND = ['B2', 'B3', 'B5', 'B6', 'B7', 'B8', 'B9', 'B10', 'B11', 'Kérdőív']
 const TERULET = { E: 'Környezet', S: 'Társadalom', G: 'Vállalatirányítás' }
 
@@ -37,7 +36,6 @@ function forrasCella(reszlet) {
 
 const ALAP_CSS = () => `
 @page { size: A4; margin: 18mm 18mm 20mm;
-  @bottom-left { content: "${LABLEC}"; font: 7.5pt -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; color: #6e6e73; vertical-align: top; padding-top: 5mm; }
   @bottom-right { content: counter(page) " / " counter(pages); font: 7.5pt -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; color: #6e6e73; vertical-align: top; padding-top: 5mm; } }
 * { box-sizing: border-box; }
 html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -85,7 +83,7 @@ th:last-child, td:last-child { padding-right: 0; }
 
 function dokumentum(cim, tartalom) {
   return `<!doctype html><html lang="hu"><head><meta charset="utf-8"><title>${esc(cim)}</title><style>${ALAP_CSS()}</style></head>
-<body>${tartalom}<div class="lablec"><span>${esc(LABLEC)}</span><span>${esc(cim)}</span></div></body></html>`
+<body>${tartalom}<div class="lablec"><span></span><span>${esc(cim)}</span></div></body></html>`
 }
 
 function fejlec(cimke, eredmeny) {
