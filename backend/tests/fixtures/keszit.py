@@ -67,6 +67,9 @@ def szamla_tetel(rel: str, txt: str) -> list[dict]:
             t["meroallas_nyito"], t["meroallas_zaro"] = hu(a.group(1)), hu(z.group(1))
         if re.search(r"származási garancia|zöldáram", txt, re.I):
             t["megujulo_igazolt"] = True
+            m = re.search(r"[^.\n]*\d+(?:,\d+)?\s*%-a\s+megújuló[^.\n]*", txt)
+            if m:  # részleges garancia: a mondat a megjegyzésbe (a C ebből olvassa az arányt)
+                t["megjegyzes"] = m.group(0).strip()
     elif "foldgaz" in rel:
         t.update(tipus="foldgaz")
         if "helyesbitett_szamlaszam" in t:

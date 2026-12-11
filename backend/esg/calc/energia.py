@@ -18,7 +18,7 @@ from ..katalogus import tenyezok
 from ..models import Forras, Tablazat, Tetel, Valaszok
 from .gyujto import Gyujto
 from .kozos import (EV_ELEJE, egyedi, EV_VEGE, TARGYEV, datum, ervenyes_szamlak, norm, osszesito_sor, oszlop, sor_forras,
-                    szam, tablak, targyev_arany)
+                    szam, szamlaszam_kulcs, tablak, targyev_arany)
 
 NEM_UZEMANYAG_SZAVAK = ("adblue", "mos", "ablakmos", "folyadek", "olaj", "kave", "uditio", "etel", "matrica",
                         "autopalya", "parkol", "hutofolyadek", "fagyallo")
@@ -95,6 +95,7 @@ class Sor:
     kwh: float
     forras: Forras
     keplet: str
+    megujulo: float = 0.0  # származási garanciával igazolt hányad (0..1), csak hálózati villamosnál
 
 
 @dataclass
@@ -126,10 +127,31 @@ def _hiany_idoszakok(tetelek: list[Tetel]) -> list[tuple[int, int, date, date]]:
     return out
 
 
+def megujulo_arany(t: Tetel) -> float:
+    """A számla igazoltan megújuló hányada (0..1). Ha a garancia csak a mennyiség egy részére szól, B a mondatot
+    a megjegyzésbe teszi ("A vételezett villamos energia 50%-a megújuló..."); különben igazolt = 1, nem igazolt = 0."""
+    if not t.megujulo_igazolt:
+        return 0.0
+    m = re.search(r"(\d+(?:[.,]\d+)?)\s*%-a\s+megújuló", " ".join(x for x in (t.megjegyzes, t.forras.szoveg) if x))
+    return min(max(float(m.group(1).replace(",", ".")) / 100, 0.0), 1.0) if m else 1.0
+
+
 def sorozat(tetelek: list[Tetel], nev: str, rovid: str = "", egyeb: Optional[dict] = None) -> Sorozat:
     """Számlák -> tárgyévi kWh sorok; helyesbítés, időarányosítás, mérőállásos pótlás."""
     s = Sorozat()
     szamlak = ervenyes_szamlak(tetelek)
+    szam_szerint = {szamlaszam_kulcs(t.szamlaszam): t for t in tetelek if t.szamlaszam}
+
+    def zold(t: Tetel) -> float:  # a helyesbítő (garancia-szöveg nélkül) az eredeti számla hányadát örökli
+        latott = set()
+        while not megujulo_arany(t) and t.helyesbitett_szamlaszam:
+            k = szamlaszam_kulcs(t.helyesbitett_szamlaszam)
+            if k in latott or k not in szam_szerint:
+                break
+            latott.add(k)
+            t = szam_szerint[k]
+        return megujulo_arany(t)
+
     for t in szamlak:
         e = kwh(t)
         if e is None:
@@ -143,7 +165,7 @@ def sorozat(tetelek: list[Tetel], nev: str, rovid: str = "", egyeb: Optional[dic
             kep += " → kWh"
         if ar != 1:
             kep += f" × {ar:.6g} (tárgyévre eső napok aránya)"
-        s.sorok.append(Sor(e * ar, t.forras, kep))
+        s.sorok.append(Sor(e * ar, t.forras, kep, zold(t)))
     # hiányzó időszak pótlása: 1. mérőállásból (szomszédos számlák), 2. a cégvezető számmal adott válaszából
     for elo, kov, tol, ig in _hiany_idoszakok(szamlak):
         if tol.year > TARGYEV or ig.year < TARGYEV:
@@ -164,7 +186,8 @@ def sorozat(tetelek: list[Tetel], nev: str, rovid: str = "", egyeb: Optional[dic
             fr = Forras(fajl="cégvezetői válasz", szoveg=f"egyeb.{hianyzo_kulcs(rovid, tol)}")
         if ar != 1:
             kep += f" × {ar:.6g} (tárgyévre eső napok aránya)"
-        s.sorok.append(Sor(e * ar, fr, kep))
+        szomszed = [zold(szamlak[i]) for i in (elo, kov) if i >= 0]
+        s.sorok.append(Sor(e * ar, fr, kep, min(szomszed) if szomszed else 0.0))
         s.potolt.append(leiras)
     return s
 
@@ -249,10 +272,10 @@ def elokeszit(tetelek: list[Tetel], tablazatok: list[Tablazat], egyeb: Optional[
     vill = [t for t in tetelek if t.tipus == "villamos_energia"]
     hal = [t for t in vill if villamos_fajta(t) == "halozat"]
     d.halozat = sorozat(hal, "hálózati villamos energia", "villamos", egyeb)
-    for t in ervenyes_szamlak(hal):
-        if t.megujulo_igazolt:
-            d.zold_kwh += (kwh(t) or 0.0) * targyev_arany(datum(t.idoszak_tol), datum(t.idoszak_ig))
-            d.zold_forras.append(t.forras)
+    for s in d.halozat.sorok:  # számlánként a garanciával igazolt hányad; helyesbítő és pótolt időszak is
+        if s.megujulo:
+            d.zold_kwh += s.kwh * s.megujulo
+            d.zold_forras.append(s.forras)
     d.gaz = sorozat([t for t in tetelek if t.tipus == "foldgaz"], "földgáz", "foldgaz", egyeb)
     d.tavho = sorozat([t for t in tetelek if t.tipus == "tavho"], "távhő", "tavho", egyeb)
 
