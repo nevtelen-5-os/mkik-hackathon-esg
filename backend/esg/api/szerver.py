@@ -127,6 +127,7 @@ def vsme(fid: str) -> dict:
 
 
 @app.get("/api/futtatas/{fid}/jelentes.pdf")
+@app.get("/api/futtatas/{fid}/kimenet.pdf", include_in_schema=False)  # letoltesUrl(id, 'pdf') a frontendben
 def letolt_pdf(fid: str) -> Response:
     """VSME B1–B11 + anomáliák + beszállítói kérdőív PDF-ben (fpdf2, böngésző nélkül)."""
     b, k = _lekér(fid)
