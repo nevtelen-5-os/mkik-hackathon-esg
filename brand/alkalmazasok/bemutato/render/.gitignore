@@ -1,0 +1,2 @@
+# a render.sh nyers kimenete (diánként ~5 MB); a build.py ebből JPEG-et készít, az kerül a repóba
+*.png
