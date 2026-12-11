@@ -5,7 +5,7 @@
 - **Telepítés nélkül:** nyisd meg a `labnyom/dist/Labnyom.html` fájlt bármelyik böngészőben. Egy fájl, offline fut, adat nem hagyja el a gépet.
 - **Dockerrel:** `docker compose up -d --build`, majd http://localhost:8080 (Kamara ESG). A fejlesztői API a :8000-en (`/docs`).
 - **Prezentáció (2 perc: működés, telepítés, előnyök):** `brand/alkalmazasok/bemutato/KamaraESG_bemutato.pdf` (és `.pptx`, beszéd az előadói jegyzetben).
-- **Eredmény a mintacégeken:** 4/4 cég 30/30 pont, 54/54 mező, minden számnál forrás (fájl + sor).
+- **Eredmény a mintacégeken:** 01 és 02: 30/30 pont, 54/54 mező; 03: 48/54 mező (szkennelt üzemanyag-kivonat OCR-eltérése). Minden számnál forrás (fájl + sor).
 
 
 Kisvállalati számlákból (PDF, szkennelt JPG, xlsx) VSME B1–B11 jelentés, beszállítói ESG-kérdőív és a
