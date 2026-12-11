@@ -32,6 +32,7 @@ make dev                      # fejlesztés: backend :8000 + vite :5173
 ### Költség és erőforrás
 
 Alapból nincs külső hívás: OCR (Tesseract), számolás és PDF (fpdf2, beágyazott DejaVu Sans) helyben fut, LLM csak `.env`-ben megadott helyi/EU-s végponttal.
+LLM: alapból helyi Ollama (`qwen2.5:7b-instruct`), nélküle is teljes értékű; nem-EU végpont tiltva. Részletek: [docs/ADATVEDELEM.md](docs/ADATVEDELEM.md).
 Mérés (Apple M, colima, arm64): image 537 MB a lemezen (132 MB letöltés, `docker images`); memória üresjáratban 64 MiB (`docker stats`), csúcs 128 MiB (01-es cég API-feldolgozása + mind a 40 PDF szövegkinyerése, cgroup `memory.peak`).
 PDF-jelentés (VSME B1–B11 + kérdőív + anomáliák, 01-es cég, 6 oldal, 50 KB): 0,5 s a konténerben; `GET /api/futtatas/{id}/jelentes.pdf`, CLI: `--jelentes <mappa>`.
 

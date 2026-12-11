@@ -4,6 +4,7 @@ import Feltoltes from './screens/Feltoltes.jsx'
 import Ellenorzes from './screens/Ellenorzes.jsx'
 import Jelentes from './screens/Jelentes.jsx'
 import ForrasPanel from './components/ForrasPanel.jsx'
+import { LlmCimke, LlmSav, useLlm } from './components/LlmAllapot.jsx'
 
 const LEPESEK = [
   { id: 'feltoltes', cim: 'Dokumentumok' },
@@ -20,6 +21,7 @@ export default function App() {
   const [valaszok, setValaszok] = useState({})
   // Nyitott forrás: { mezoId, forras } vagy null
   const [forras, setForras] = useState(null)
+  const llm = useLlm()
 
   useEffect(() => { window.scrollTo(0, 0) }, [lepes])
 
@@ -59,10 +61,9 @@ export default function App() {
             </button>
           ))}
         </nav>
-        <div className="privacy" title="A dokumentumok ezen a gépen maradnak. Nincs külső MI-szolgáltatás.">
-          <span className="dot" /><span className="label">Helyi feldolgozás</span>
-        </div>
+        <LlmCimke llm={llm} />
       </header>
+      <LlmSav llm={llm} />
 
       <main className="page">
         {lepes === 'feltoltes' && <Feltoltes onKesz={kesz} />}
