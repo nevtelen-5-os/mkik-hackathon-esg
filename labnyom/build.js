@@ -50,6 +50,7 @@ const data = [
   jsonData('LABNYOM_MEZOK', path.join(PKG, 'kimeneti_formatum/mezok.json'), P('data/mezok.json')),
   jsonData('LABNYOM_KERDOIV', path.join(PKG, 'tamogato_anyagok/esg_kerdoiv_verseny_valtozat.json'), P('data/esg_kerdoiv_verseny_valtozat.json')),
   jsonData('LABNYOM_TENYEZOK', path.join(PKG, 'tamogato_anyagok/emisszios_tenyezok_verseny_konvencio.json'), P('data/emisszios_tenyezok_verseny_konvencio.json')),
+  jsonData('LABNYOM_KOLTSEG', process.env.KOLTSEG || P('data/koltseg.json'), null),
 ].join('\n');
 
 let html = read(P('src/index.html'));
@@ -65,3 +66,18 @@ fs.mkdirSync(P('dist'), { recursive: true });
 fs.writeFileSync(P('dist/Labnyom.html'), html);
 const mb = (Buffer.byteLength(html) / 1048576).toFixed(1);
 console.log(`dist/Labnyom.html kész – ${mb} MB${ocrAssets ? '' : ' (OCR nélkül)'}`);
+
+// ---- terjesztés: dist/Labnyom.zip (e-mail / pendrive) + dist/index.html (letöltő oldal)
+const fflate = require('fflate');
+const olvass = 'Lábnyom – ESG-jelentés a céged számláiból, internet nélkül.\r\n' +
+  '1. Nyisd meg a Labnyom.html fájlt dupla kattintással (Chrome vagy Edge).\r\n' +
+  '2. Húzd rá a céged mappáját. Semmi nem megy fel az internetre.\r\n';
+const zip = fflate.zipSync({ 'Labnyom.html': [Buffer.from(html), { level: 9 }], 'OLVASSEL.txt': [Buffer.from(olvass), { level: 0 }] });
+fs.writeFileSync(P('dist/Labnyom.zip'), zip);
+const img = (f) => exists(P('assets/landing', f)) ? 'data:image/jpeg;base64,' + fs.readFileSync(P('assets/landing', f)).toString('base64') : '';
+let landing = read(P('src/landing.html'))
+  .replace(/@SIZE@/g, mb.replace('.', ','))
+  .replace(/@ZIPSIZE@/g, (zip.length / 1048576).toFixed(1).replace('.', ','))
+  .replace(/@IMG_(\w+)@/g, (_, n) => img(n.toLowerCase() + '.jpg'));
+fs.writeFileSync(P('dist/index.html'), landing);
+console.log(`dist/Labnyom.zip – ${(zip.length / 1048576).toFixed(1)} MB · dist/index.html – ${(Buffer.byteLength(landing) / 1024).toFixed(0)} KB`);

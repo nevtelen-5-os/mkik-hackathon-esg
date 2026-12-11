@@ -1,4 +1,5 @@
 node_modules
 dist
+!assets
 deck_assets
 test/pdftotext_dump

@@ -1,0 +1,199 @@
+{
+  "frissitve": "2026-12-11",
+  "arfolyam": {
+    "USD_HUF": 339.83,
+    "EUR_HUF": 368.31
+  },
+  "atlag": {
+    "dokumentum_per_ceg": 51.25,
+    "oldal_per_dokumentum": 1.12,
+    "szkennelt_oldal_per_ceg": 1.0,
+    "tokens_per_oldal": 529
+  },
+  "labnyom": {
+    "nev": "Lábnyom (helyi)",
+    "ft_per_oldal": 0.0023,
+    "ft_per_dokumentum": 0.00013,
+    "ft_per_ceg": 0.0069,
+    "ft_per_1000_ceg": 6.9,
+    "eu": true,
+    "megjegyzes": "Csak a laptop áramfogyasztása: 30 W × mért idő, 80 Ft/kWh. Szkennelt oldal OCR ≈ 3,4 s (Chromium, mért), szöveges PDF-oldal ≈ 0,1 s, cégenként ≈ 10 s. Az ft_per_oldal a legrosszabb eset (szkennelt oldal), az ft_per_dokumentum a cégátlag / dokumentumszám. Adat nem hagyja el a gépet; nincs API-díj, előfizetés, szerver. A már meglévő gép amortizációja nincs benne."
+  },
+  "opciok": [
+    {
+      "id": "azure_read_weu",
+      "nev": "Azure AI Document Intelligence – Read",
+      "regio": "West Europe",
+      "eu": true,
+      "forras": "https://prices.azure.com/api/retail/prices (Document Intelligence, West Europe; az azure.microsoft.com árlap csak \"$-\" helyőrzőt mutat)",
+      "megjegyzes": "$1,50/1000 oldal (0–1M), 500 oldal/hó ingyenes. Adat a választott régióban, 24 órás tárolás, nem tanítanak rajta. Csak szöveg+sorok, táblázatot nem rak össze.",
+      "tipus": "felho_ocr",
+      "ft_per_oldal": 0.51,
+      "ft_per_dokumentum": 0.57,
+      "ft_per_ceg": 26.1,
+      "ft_per_1000_ceg": 26100
+    },
+    {
+      "id": "azure_layout_weu",
+      "nev": "Azure AI Document Intelligence – Layout",
+      "regio": "West Europe",
+      "eu": true,
+      "forras": "https://prices.azure.com/api/retail/prices (Document Intelligence, West Europe)",
+      "megjegyzes": "$10/1000 oldal (prebuilt/Layout mérő). Táblázatfelismeréssel. 24 órás tárolás, nem tanítanak rajta.",
+      "tipus": "felho_ocr",
+      "ft_per_oldal": 3.4,
+      "ft_per_dokumentum": 3.81,
+      "ft_per_ceg": 174.0,
+      "ft_per_1000_ceg": 174200
+    },
+    {
+      "id": "google_docai_ocr_eu",
+      "nev": "Google Document AI – Enterprise Document OCR",
+      "regio": "eu (multi-régió)",
+      "eu": true,
+      "forras": "https://cloud.google.com/document-ai/pricing",
+      "megjegyzes": "$1,50/1000 oldal (1K–5M), az első 1000 oldal/hó ingyenes. Vision API DOCUMENT_TEXT_DETECTION ugyanennyi (https://cloud.google.com/vision/pricing). Nem tanítanak az adaton, online kérés nem kerül lemezre.",
+      "tipus": "felho_ocr",
+      "ft_per_oldal": 0.51,
+      "ft_per_dokumentum": 0.57,
+      "ft_per_ceg": 26.1,
+      "ft_per_1000_ceg": 26100
+    },
+    {
+      "id": "google_layout_eu",
+      "nev": "Google Document AI – Layout Parser",
+      "regio": "eu (csak v1.0)",
+      "eu": true,
+      "forras": "https://cloud.google.com/document-ai/pricing",
+      "megjegyzes": "$10/1000 oldal. Az eu régióban csak a v1.0 elérhető (v1.5: europe-west4, v1.6: csak global).",
+      "tipus": "felho_ocr",
+      "ft_per_oldal": 3.4,
+      "ft_per_dokumentum": 3.81,
+      "ft_per_ceg": 174.0,
+      "ft_per_1000_ceg": 174200
+    },
+    {
+      "id": "aws_textract_text_fra",
+      "nev": "AWS Textract – DetectDocumentText",
+      "regio": "eu-central-1 (Frankfurt)",
+      "eu": true,
+      "forras": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonTextract/current/eu-central-1/index.json",
+      "megjegyzes": "$1,50/1000 oldal. FIGYELEM: alapértelmezés szerint az AWS felhasználhatja a bemenetet saját modelljei fejlesztésére (https://aws.amazon.com/textract/faqs/), AI-services opt-out policy kell.",
+      "tipus": "felho_ocr",
+      "ft_per_oldal": 0.51,
+      "ft_per_dokumentum": 0.57,
+      "ft_per_ceg": 26.1,
+      "ft_per_1000_ceg": 26100
+    },
+    {
+      "id": "aws_textract_tf_fra",
+      "nev": "AWS Textract – AnalyzeDocument (Tables + Forms)",
+      "regio": "eu-central-1 (Frankfurt)",
+      "eu": true,
+      "forras": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonTextract/current/eu-central-1/index.json",
+      "megjegyzes": "$15 (Tables) + $50 (Forms) /1000 oldal, együtt számlázva. Alapértelmezés szerint tanításra felhasználható, opt-out kell.",
+      "tipus": "felho_ocr",
+      "ft_per_oldal": 22.09,
+      "ft_per_dokumentum": 24.74,
+      "ft_per_ceg": 1132.0,
+      "ft_per_1000_ceg": 1132100
+    },
+    {
+      "id": "mistral_ocr_3",
+      "nev": "Mistral OCR 3",
+      "regio": "EU (api.eu.mistral.ai)",
+      "eu": true,
+      "forras": "https://docs.mistral.ai/inference/pricing",
+      "megjegyzes": "$2/1000 oldal; táblázatot Markdownként ad vissza. EU-s cég, EU-hosting alapértelmezett; API-adaton nem tanítanak (help.mistral.ai, csak keresési kivonatból ellenőrizve).",
+      "tipus": "felho_ocr",
+      "ft_per_oldal": 0.68,
+      "ft_per_dokumentum": 0.76,
+      "ft_per_ceg": 34.8,
+      "ft_per_1000_ceg": 34800
+    },
+    {
+      "id": "mistral_ocr_41",
+      "nev": "Mistral OCR 4.1 (legújabb)",
+      "regio": "EU (api.eu.mistral.ai)",
+      "eu": true,
+      "forras": "https://docs.mistral.ai/inference/pricing",
+      "megjegyzes": "$4/1000 oldal; batch állítólag ~50% kedvezmény (nem ellenőrzött).",
+      "tipus": "felho_ocr",
+      "ft_per_oldal": 1.36,
+      "ft_per_dokumentum": 1.52,
+      "ft_per_ceg": 69.7,
+      "ft_per_1000_ceg": 69700
+    },
+    {
+      "id": "claude_sonnet_55",
+      "nev": "Claude Sonnet 5.5 (képből kinyerés)",
+      "regio": "global / US (EU csak Bedrock/Vertex útvonalon, +10%)",
+      "eu": false,
+      "forras": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "megjegyzes": "Közvetlen API-n nincs EU-s adatrezidencia (inference_geo: global|us). Kép-token = ceil(w/28)·ceil(h/28), 1000×1400 px ≈ 1800. Számítás: 1800 kép-token + 300 prompt be, 400 ki / oldal; $2/$10 per 1M token.",
+      "tipus": "llm",
+      "ft_per_oldal": 2.79,
+      "ft_per_dokumentum": 3.12,
+      "ft_per_ceg": 149.0,
+      "ft_per_1000_ceg": 148800
+    },
+    {
+      "id": "claude_haiku_55",
+      "nev": "Claude Haiku 5.5 (képből kinyerés)",
+      "regio": "global / US (EU csak Bedrock/Vertex útvonalon, +10%)",
+      "eu": false,
+      "forras": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "megjegyzes": "100K token alatti promptra érvényes ár. Közvetlen API-n nincs EU-s adatrezidencia. Számítás: 1800 kép-token + 300 prompt be, 400 ki / oldal; $0.1/$0.5 per 1M token.",
+      "tipus": "llm",
+      "ft_per_oldal": 0.14,
+      "ft_per_dokumentum": 0.16,
+      "ft_per_ceg": 7.4,
+      "ft_per_1000_ceg": 7439
+    },
+    {
+      "id": "openai_gpt54_mini",
+      "nev": "OpenAI gpt-5.4-mini (képből kinyerés)",
+      "regio": "global (EU: eu.api.openai.com, külön jóváhagyással, +10%)",
+      "eu": false,
+      "forras": "https://developers.openai.com/api/docs/pricing",
+      "megjegyzes": "Alapból nem tanítanak, 30 napig visszaélés-napló. EU-rezidencia szerződéses szervezetnek, képbemenethez külön jóváhagyás kell. Kép-token: 32 px-es patch ×1,2. Számítás: 1690 kép-token + 300 prompt be, 400 ki / oldal; $0.75/$4.5 per 1M token.",
+      "tipus": "llm",
+      "ft_per_oldal": 1.12,
+      "ft_per_dokumentum": 1.25,
+      "ft_per_ceg": 59.8,
+      "ft_per_1000_ceg": 59800
+    },
+    {
+      "id": "mistral_small_4",
+      "nev": "Mistral Small 4 (képből kinyerés)",
+      "regio": "EU (api.eu.mistral.ai)",
+      "eu": true,
+      "forras": "https://docs.mistral.ai/inference/pricing",
+      "megjegyzes": "Képbemenet a Mistral vision-dokumentációban nem szerepel (nem ellenőrzött); kép-token becslés. Számítás: 1800 kép-token + 300 prompt be, 400 ki / oldal; $0.15/$0.6 per 1M token.",
+      "tipus": "llm",
+      "ft_per_oldal": 0.19,
+      "ft_per_dokumentum": 0.21,
+      "ft_per_ceg": 10.1,
+      "ft_per_1000_ceg": 10100
+    },
+    {
+      "id": "mistral_large_4",
+      "nev": "Mistral Large 4 (a kivezetett Medium helyett)",
+      "regio": "EU (api.eu.mistral.ai)",
+      "eu": true,
+      "forras": "https://docs.mistral.ai/inference/pricing",
+      "megjegyzes": "A Mistral Medium 3.5 kivezetés alatt, ára már nincs listázva, ezért a Large 4 szerepel. A mistral.ai/pricing GYIK $0,50/$1,50-et ír, a docs $0,70/$2,10-et – a magasabbal számolunk. Kép-token becslés. Számítás: 1800 kép-token + 300 prompt be, 400 ki / oldal; $0.7/$2.1 per 1M token.",
+      "tipus": "llm",
+      "ft_per_oldal": 0.79,
+      "ft_per_dokumentum": 0.88,
+      "ft_per_ceg": 41.8,
+      "ft_per_1000_ceg": 41800
+    }
+  ],
+  "tartalek": {
+    "opcio_id": "google_docai_ocr_eu",
+    "oldal_per_ceg": 2,
+    "ft_per_ceg": 1.02,
+    "indoklas": "Csak azokra a szkennelt oldalakra, ahol a helyi OCR után a soronkénti és végösszeg-ellenőrzés nem egyezik vagy 'ellenőrizendő' sor marad. Mért legrosszabb eset: 03-as cég, 119 sorból 4 ellenőrizendő, 2 oldalon (a 3 szkennelt oldalból); a többi cégnél 0. Tervezési érték: 2 oldal/cég (átlag 0,5). EU multi-régió, nem tanítanak rajta, és havi 1000 ingyenes oldal – 1000 cég × 2 oldal/év ≈ 170 oldal/hó, tehát a gyakorlatban a keretben marad. Az ár listaáron számolva. Azonos árú EU-s alternatíva: Azure Read (West Europe)."
+  }
+}

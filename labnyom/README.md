@@ -11,7 +11,8 @@ nem üzemanyag tétel stb.), és minden szám mellé megmutatja, melyik dokument
 
 1. **Nyissa meg** a `Labnyom.html` fájlt dupla kattintással (Chrome vagy Edge ajánlott; Safariban és Firefoxban
    is fut, de ott a szkennelt kivonatok több sorát kéri kézi ellenőrzésre).
-2. **Húzza rá a cég mappáját** (vagy „Mappa kiválasztása” / ZIP). A program felteszi azt a néhány kérdést,
+2. **Húzza rá a cég mappáját** (vagy „Mappa kiválasztása” / „Fájlok kiválasztása” / ZIP). A program kiírja, mit talált
+   („48 fájl: 40 számla/PDF, 4 táblázat, 3 szkennelt kép…”); a sérült, jelszavas vagy ismeretlen fájlokat érthetően jelzi és kihagyja. A program felteszi azt a néhány kérdést,
    amire a dokumentumokból nem derül ki a válasz – billentyűzettel: `I` igen, `N` nem, `Enter` tovább.
    A válaszokat a böngésző megjegyzi.
 3. **Eredmény**: bármelyik számra kattintva látszik a képlet, a forrástételek és a kiemelt sor az eredeti
@@ -19,6 +20,10 @@ nem üzemanyag tétel stb.), és minden szám mellé megmutatja, melyik dokument
    (benne a kitöltött beszállítói kérdőív K01–K22).
 
 **Telepítés: nincs — dupla katt a `Labnyom.html`-re.**
+
+Terjesztés: `dist/index.html` egy apró letöltő oldal (egy „Letöltés” gomb + 3 lépés képekkel), `dist/Labnyom.zip`
+a `Labnyom.html` + `OLVASSEL.txt` e-mailhez vagy pendrive-ra. A fejlécben a „0 Ft” mellett a panel megmutatja,
+mennyibe került volna ugyanez a futás felhős OCR-rel / LLM-mel (`data/koltseg.json`), és hogy az EU-ban maradna-e az adat.
 
 Önellenőrzés: egy referencia-JSON-t az eredményoldalra húzva (vagy „Önellenőrzés”) megjelenik a becsült
 automatikus pontszám és mezőnként a ✓/✗ – ugyanazzal a szabállyal, mint az `ellenorzo.py`
@@ -50,12 +55,14 @@ node build.js            # -> dist/Labnyom.html (egyetlen önálló fájl)
 node test/run_refs.js    # motor: 3 mintacég + 04-szerű stresszcég, az ellenorzo.py szabályával
 node cli.js <cégmappa> --answers valaszok.json --out 04.json   # parancssori tartalékút
 node dev/e2e.js          # böngészős végigjátszás (headless Chromium, file://), képernyőképek: deck_assets/
+node dev/xbrowser.js firefox|webkit|chromium <mappa>   # böngészők közötti füstteszt
+node dev/errors.js <hibás-mappák> <kimenet>            # üres mappa, sérült/jelszavas fájl, rossz ZIP
 ```
 
 Opcionális Docker (a zsűri kódszempontjához; a termékhez nem kell):
 
 ```
-docker compose up        # http://localhost:8080 – nginx szolgálja ki a dist-et
+docker compose up        # http://localhost:8080 – letöltő oldal; /Labnyom.html az alkalmazás
 ```
 
 ## Szkennelt dokumentumok

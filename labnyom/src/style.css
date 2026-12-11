@@ -47,6 +47,21 @@ main{max-width:1280px;margin:0 auto;padding:32px 24px 80px}
 .drop h1{font-size:28px}
 .drop.over{border-color:var(--acc);background:var(--acc-weak)}
 .drop .row{margin-top:12px;justify-content:center}
+.btn.big{font-size:16px;padding:14px 22px;border-radius:12px;min-height:48px}
+.drop{cursor:pointer}
+.start-err{margin-top:16px;max-width:560px;background:var(--red-weak);color:var(--red);border-radius:10px;padding:12px 16px;font-weight:500;text-align:left}
+.proc-what{font-size:16px;margin-top:8px;color:var(--fg)}
+.netpanel{max-height:calc(100vh - 80px);overflow:auto;width:460px}
+.ctab td:nth-child(2){white-space:nowrap}
+.netpanel h4+dl{margin-top:8px}
+#np-cost{border-top:1px solid var(--line);padding-top:12px;margin-bottom:12px}
+.small{font-size:12px}
+.ctab{margin:6px 0}
+.ctab th{font-size:11px;color:var(--fg3);font-weight:500;text-align:left;padding:3px 4px;border-bottom:1px solid var(--line)}
+.ctab td{font-size:12.5px;padding:4px;border-bottom:1px solid var(--bg2)}
+.ctab .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ctab tr.me td{font-weight:600;color:var(--acc)}
+.ctab td.noeu{color:var(--red)}
 .howto{list-style:none;display:flex;gap:40px;padding:0;margin:40px 0 0;color:var(--fg2)}
 .howto b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--bg2);color:var(--fg);font-size:12px;margin-right:8px}
 

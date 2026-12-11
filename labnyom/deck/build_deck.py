@@ -15,6 +15,8 @@ Screenshot slots (file name in labnyom/deck_assets/, first match wins):
     slide 4  trace      -> trace.png  (drawer only)
     slide 5  review     -> review.png (the "sum of rows = statement total" band)
     slide 6  privacy    -> privacy_blocked.png (red badge + popover)
+    slide 7  cost       -> cost.png (the "Költség: 0 API-hívás, 0 Ft" block)
+    slide 10 download   -> download.png (download page hero)
 Crop boxes are in CROPS (px of a 2880x1800 screenshot). No device frames.
 """
 import glob
@@ -52,17 +54,21 @@ SLOTS = {
     "trace": ["trace.png", "drawer*.png", "forras*.png"],
     "review": ["review.png", "review*.png"],
     "privacy": ["privacy_blocked.png", "privacy*.png"],
+    "cost": ["cost.png"],
+    "download": ["download.png"],
 }
 
 # Crop boxes (left, top, right, bottom) in px of a 2880x1800 screenshot;
 # scaled to the real image size. Missing key = whole image.
 CROPS = {
-    "start": (560, 140, 2320, 1240),        # drop zone + 3 steps
+    "start": (560, 200, 2320, 1300),        # drop zone + 3 steps
     "questions": (200, 230, 2180, 1467),    # question list + current question
     "results": (190, 226, 2690, 1789),      # KPIs, 30/30, OCR notice, table
     "trace": (1360, 0, 2880, 1800),         # the trace drawer only
     "review": (202, 416, 2678, 583),        # "Σ sorok = kivonat végösszege ✓" band
     "privacy": (1850, 0, 2880, 730),        # red badge + privacy popover
+    "cost": (2077, 505, 2827, 870),         # popover "Költség" block: 0 API-hívás, 0 Ft
+    "download": (666, 107, 2213, 833),      # download page hero
 }
 
 FONT = "Arial"  # metric-safe: Arial in PowerPoint/Keynote, Liberation Sans in LibreOffice
@@ -243,7 +249,7 @@ header(s, "Így működik", "Három lépés. Nincs telepítés, nincs fiók.")
 gap = 0.45
 cw = (W - 2 * M - 2 * gap) / 3
 steps = [
-    ("1", "Behúzza a mappát", "PDF-számlák, Excel-nyilvántartások, szkennelt kivonatok.", "start"),
+    ("1", "Húzd be a mappát", "PDF-számlák, Excel-nyilvántartások, szkennelt kivonatok.", "start"),
     ("2", "Igen/nem kérdések", "Csak arra kérdez rá, amit a papírokból nem lehet tudni.", "questions"),
     ("3", "Kész a jelentés", "54 VSME-mező, JSON/CSV, PDF-riport, kitöltött beszállítói kérdőív.", "results"),
 ]
@@ -353,7 +359,59 @@ notes(s, "A számlák üzleti titkot tartalmaznak. A legjobb adatvédelem az, ha
          "elkapjuk, pirosan kiírjuk, és megállítjuk: észlel, jelez, megakadályoz, ahogy a feladat kérte. "
          "A felületen egy gombbal ki is lehet próbálni. Nincs EU-n kívüli feldolgozó, mert egyáltalán nincs feldolgozó.")
 
-# 7 — Accuracy & tests --------------------------------------------------------------
+# 7 — Cost (data: labnyom/data/koltseg.json, docs/koltseg.md) --------------------------
+s = prs.slides.add_slide(BLANK)
+bg(s, WHITE)
+header(s, "Költség", "1 000 cég egy éve: ≈7 Ft áram.")
+cols_x = [M, M + 3.35, M + 4.95, M + 6.25]   # name | where | Ft/doc | Ft/1000 cég/év
+cols_w = [3.25, 1.5, 1.2, 1.4]
+TX_R = M + 7.65
+rows = [
+    ("Megoldás", "Adat helye", "Ft / dok.", "Ft / 1 000 cég / év", "head"),
+    ("Lábnyom, helyben", "a saját gép", "≈0,0001", "≈7", "us"),
+    ("Legolcsóbb EU-s felhő-OCR", "EU", "0,57", "26 100", ""),
+    ("Claude Sonnet 5.5 (LLM)", "global / US", "3,12", "148 800", ""),
+    ("AWS Textract Tables+Forms", "EU (Frankfurt)", "24,7", "1 132 100", ""),
+]
+ty, rh = 2.2, 0.52
+for r, row in enumerate(rows):
+    kind = row[4]
+    y = ty + r * rh
+    for c in range(4):
+        if kind == "head":
+            opts = dict(size=12, bold=True, color=GRAY)
+        elif kind == "us":
+            opts = dict(size=16, bold=True, color=GREEN)
+        else:
+            opts = dict(size=16, bold=(c == 0), color=INK if c != 1 else GRAY)
+        text(s, cols_x[c], y, cols_w[c], rh, row[c], anchor=MSO_ANCHOR.MIDDLE,
+             align=PP_ALIGN.RIGHT if c >= 2 else PP_ALIGN.LEFT, **opts)
+    if r < len(rows) - 1:
+        ln = s.shapes.add_connector(1, Inches(M), Inches(y + rh), Inches(TX_R), Inches(y + rh))
+        ln.line.color.rgb = LINE if r else GRAY
+        ln.line.width = Pt(0.75)
+        _nostyle(ln)
+CWD = W - M - (TX_R + 0.5)
+used["cost"] = screenshot(s, "cost", TX_R + 0.5, 2.2, CWD, CWD * (870 - 505) / (2827 - 2077))
+text(s, TX_R + 0.5, 2.3 + CWD * (870 - 505) / (2827 - 2077), CWD, 0.6,
+     "Az eszköz minden futásnál kiírja.", size=12, color=GRAY, line=1.1)
+text(s, M, 5.15, W - 2 * M, 0.4,
+     "A felhő is olcsó. A valódi különbség: a számla el sem hagyja a gépet.", size=19, bold=True)
+text(s, M, 5.65, W - 2 * M, 0.7,
+     "Ha egyszer mégis szerver kellene: csak a ki nem bogozható szkennelt oldalak (≈2 / cég) mennének "
+     "Google Document AI OCR-re, EU-régióba, hozzájárulással. ≈1 Ft / cég, az ingyenes kereten belül. "
+     "Nyelvi modellt tartaléknak sem: számot találhat ki.", size=14, color=GRAY, line=1.1)
+text(s, M, 6.7, W - 2 * M, 0.3,
+     "Listaárak 2026. 12. 11-én olvasva · MNB-árfolyam: 1 USD = 339,83 Ft · helyi költség: 30 W × mért idő × 80 Ft/kWh "
+     "· cégenként ≈51 dokumentum · részletek: docs/koltseg.md", size=10, color=GRAY)
+notes(s, "Mennyibe kerül? Megmértük. Egy cég feldolgozása a laptopon tíz másodperc, ez áramban kevesebb mint "
+         "egy fillér; ezer cég egy éve nagyjából hét forint. A legolcsóbb európai felhős szövegfelismerővel ugyanez "
+         "huszonhatezer forint, egy nyelvi modellel százötvenezer, a legdrágább felhős táblázatfelismerővel egymillió felett. "
+         "De legyünk őszinték: a felhő is olcsó. A valódi különbség az, hogy a számla el sem hagyja a gépet. "
+         "Ha egyszer mégis kellene szerver, csak a kibogozhatatlan szkennelt oldalakat küldenénk EU-s OCR-re, "
+         "nagyjából egy forint cégenként, nyelvi modellt pedig tartaléknak sem, mert számot találhat ki.")
+
+# 8 — Accuracy & tests --------------------------------------------------------------
 s = prs.slides.add_slide(BLANK)
 bg(s, WHITE)
 header(s, "Pontosság", "Mezőre pontosan, minden cégen.")
@@ -393,7 +451,7 @@ notes(s, "Pontosság: a hivatalos ellenőrző szkript szerint mindhárom mintac�
          "Ez azért lehetséges, mert nyelvi modell nem számol: a módszertan minden szabálya kódban van. "
          "Egy cég beolvasása és kiszámítása fél másodperc, a szkennelt oldalak a háttérben futnak, amíg a tulajdonos válaszol.")
 
-# 8 — Architecture ----------------------------------------------------------------
+# 9 — Architecture ----------------------------------------------------------------
 s = prs.slides.add_slide(BLANK)
 bg(s, WHITE)
 header(s, "Felépítés", "Miért egyetlen fájl?")
@@ -408,7 +466,7 @@ layers = [
 bh = 0.62 + len(layers) * 0.72 + 0.12
 rect(s, bx, by, bw, bh, WHITE, radius=0.04, line=LINE)
 text(s, bx + 0.3, by + 0.2, bw - 0.6, 0.4,
-     [[("Labnyom.html", {}), ("   ≈7 MB", {"color": GRAY, "bold": False, "size": 15})]],
+     [[("Labnyom.html", {}), ("   ≈6,8 MB", {"color": GRAY, "bold": False, "size": 15})]],
      size=18, bold=True, color=GREEN)
 for i, (t, d) in enumerate(layers):
     y = by + 0.7 + i * 0.72
@@ -432,7 +490,30 @@ notes(s, "Miért egyetlen fájl? Mert a feladat szerint szűz laptopon fogják k
          "Nincs szerver, amit üzemeltetni vagy feltörni kellene. Aki mégis szerveren akarja, annak van Docker, "
          "a repóban magyar README és automata tesztek.")
 
-# 9 — Next steps (+ bonus) -----------------------------------------------------------
+# 10 — Download -------------------------------------------------------------------
+s = prs.slides.add_slide(BLANK)
+bg(s, WHITE)
+header(s, "Kipróbálás", "Letöltés, dupla katt, húzd rá a mappát.")
+steps = [
+    ("1", "Töltsd le", "Labnyom.html, ≈6,8 MB (ZIP-ben 4,1 MB)."),
+    ("2", "Dupla katt", "Megnyílik a böngészőben, Windowson és Macen, internet nélkül."),
+    ("3", "Húzd rá a céged mappáját", "Pár kérdés, és kész a jelentés, minden szám forrásával."),
+]
+DW = 5.9
+dx = W - M - DW
+for i, (n, t, d) in enumerate(steps):
+    y = 2.35 + i * 1.3
+    text(s, M, y, dx - M - 0.5, 0.5, [[(n + "  ", {"color": GREEN}), (t, {})]], size=24, bold=True)
+    text(s, M + 0.45, y + 0.52, dx - M - 0.95, 0.7, d, size=16, color=GRAY, line=1.1)
+used["download"] = screenshot(s, "download", dx, 2.35, DW, DW * (833 - 107) / (2213 - 666))
+text(s, dx, 2.35 + DW * (833 - 107) / (2213 - 666) + 0.2, DW, 0.4,
+     "Nincs telepítés, fiók vagy rendszergazda.", size=14, color=GRAY)
+notes(s, "Hogyan jut el egy vállalkozóhoz? Letölti a Lábnyom HTML-fájlt, nagyjából hét megabájt, "
+         "vagy megkapja ZIP-ben e-mailben, pendrive-on a könyvelőjétől vagy a kamarától. Dupla kattintás, "
+         "megnyílik a böngészőben, Windowson és Macen is, internet nélkül. Ráhúzza a cég mappáját, "
+         "válaszol pár kérdésre, és kész a jelentés, minden szám forrásával. Nincs telepítés, fiók, rendszergazda.")
+
+# 11 — Next steps (+ bonus) -----------------------------------------------------------
 s = prs.slides.add_slide(BLANK)
 bg(s, DARK_BG)
 header(s, "Tovább", "A jelentéstől a döntésig.", dark=True)
