@@ -183,6 +183,7 @@ def html_jelentes(k: Kimenet, cegadatok: dict, fajlok: list | None = None,
         r.append(f"<tr><td>{e(q['id'])}</td><td>{e(q.get('terulet', ''))}</td><td>{e(q['kerdes'])}</td>"
                  f"<td class=\"sz\">{e(val)}</td><td>{e(q['mezo'] or '')}</td></tr>")
     r.append("</table>")
+    r += _javaslat_html(k, cegadatok)
 
     if fajlok:
         r.append("<h2>Feldolgozott dokumentumok</h2><table><tr><th>Fájl</th><th>Formátum</th><th>Állapot</th></tr>")
@@ -194,3 +195,25 @@ def html_jelentes(k: Kimenet, cegadatok: dict, fajlok: list | None = None,
         r.append("<h2>Figyelmeztetések</h2><ul>" + "".join(f"<li>{e(w)}</li>" for w in figyelmeztetesek) + "</ul>")
     r.append("</body></html>")
     return "\n".join(r)
+
+
+def _javaslat_html(k: Kimenet, cegadatok: dict) -> list[str]:
+    """„Fejlesztési javaslatok és támogatások” szakasz (esg/bonusz); hiba esetén kimarad."""
+    from html import escape as e
+    try:
+        from .bonusz.javaslatok import jelentes_sorok
+        js = jelentes_sorok(k, cegadatok)
+    except Exception:  # noqa: BLE001 – a bónusz nem ronthatja el a jelentést
+        return []
+    if not js["javaslatok"]:
+        return []
+    br = lambda x: "<br>".join(e(s) for s in x.split("\n"))  # noqa: E731
+    r = ["<h2>Fejlesztési javaslatok és támogatások</h2>", f"<p class=\"meta\">{e(js['cegmeret'])}</p>",
+         "<table><tr><th>Javaslat</th><th>Kiváltó adat</th><th>Becsült hatás</th><th>Támogatás</th></tr>"]
+    r += [f"<tr><td>{e(a)}</td><td class=\"kis\">{br(b)}</td><td class=\"kis\">{br(c)}</td><td class=\"kis\">{br(d)}</td></tr>"
+          for a, b, c, d in js["javaslatok"]]
+    r.append("</table><table><tr><th>Támogatás</th><th>Kiíró</th><th>Forrás</th><th>Állapot</th></tr>")
+    r += [f"<tr><td>{e(a)}</td><td class=\"kis\">{e(b)}</td><td class=\"kis\"><a href=\"{e(c)}\">{e(c)}</a></td>"
+          f"<td class=\"kis\">{e(d)}</td></tr>" for a, b, c, d in js["tamogatasok"]]
+    r.append("</table>")
+    return r

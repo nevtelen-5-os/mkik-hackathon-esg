@@ -1,0 +1,11 @@
+.jv-meta { color: var(--text-2); font-size: 14px; display: flex; align-items: center; gap: 12px; margin: 0 0 8px; }
+.jv-gorget { overflow-x: auto; }
+.jv-tabla { width: 100%; border-collapse: collapse; font-size: 14px; }
+.jv-tabla th { text-align: left; font-weight: 500; color: var(--text-2); font-size: 13px; padding: 8px 8px 8px 0; border-bottom: 1px solid var(--line); }
+.jv-tabla td { vertical-align: top; padding: 10px 8px 10px 0; border-bottom: 1px solid var(--line); }
+.jv-tabla a { color: var(--accent); text-decoration: none; }
+.jv-tabla a:hover { text-decoration: underline; }
+.jv-kis { font-size: 12px; color: var(--text-2); }
+.jv-al { font-size: 16px; font-weight: 600; margin: 24px 0 8px; }
+.jv-feltolt { display: inline-block; margin-bottom: 8px; cursor: pointer; }
+.jv-hiba { color: var(--bad); }

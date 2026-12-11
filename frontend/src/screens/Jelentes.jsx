@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { mezoErtek, vsmeSzakasz, SZAKASZ_CIM } from '../lib/format.js'
 import ExportMenu from '../export/ExportMenu.jsx'
+import Javaslatok from '../components/Javaslatok.jsx'
 import './jelentes.css'
 
 const KULCS = [
@@ -173,6 +174,8 @@ export default function Jelentes({ eredmeny, mezok, ertekek, javitasok, onJavit,
           </ul>
         </section>
       ))}
+
+      <Javaslatok id={eredmeny?.id} />
     </div>
   )
 }

@@ -131,6 +131,8 @@ def pdf_jelentes(k: Kimenet, cegadatok: dict, fajlok: list | None = None,
     _tabla(pdf, ["#", "Terület", "Kérdés", "Válasz", "Mező"], sorok, (9, 26, 103, 32, 12),
            ("LEFT", "LEFT", "LEFT", "RIGHT", "LEFT"))
 
+    _javaslatok(pdf, k, cegadatok)
+
     if fajlok:
         _cim(pdf, "Feldolgozott dokumentumok")
         sorok = []
@@ -144,3 +146,24 @@ def pdf_jelentes(k: Kimenet, cegadatok: dict, fajlok: list | None = None,
         for w in figyelmeztetesek:
             pdf.multi_cell(0, 4.2, f"• {w}", new_x="LMARGIN", new_y="NEXT")
     return bytes(pdf.output())
+
+
+def _javaslatok(pdf: _Pdf, k: Kimenet, cegadatok: dict) -> None:
+    """„Fejlesztési javaslatok és támogatások” (esg/bonusz); hiba esetén a szakasz kimarad."""
+    try:
+        from .bonusz.javaslatok import jelentes_sorok
+        js = jelentes_sorok(k, cegadatok)
+    except Exception:  # noqa: BLE001 – a bónusz nem ronthatja el a jelentést
+        return
+    if not js["javaslatok"]:
+        return
+    _cim(pdf, "Fejlesztési javaslatok és támogatások")
+    pdf.set_text_color(*SZURKE)
+    pdf.multi_cell(0, 4.2, js["cegmeret"], new_x="LMARGIN", new_y="NEXT")
+    pdf.set_text_color(0)
+    pdf.ln(1)
+    _tabla(pdf, ["Javaslat", "Kiváltó adat", "Becsült hatás", "Támogatás"], js["javaslatok"],
+           (38, 44, 58, 42), ("LEFT", "LEFT", "LEFT", "LEFT"), 7.5)
+    pdf.ln(2)
+    _tabla(pdf, ["Támogatás", "Kiíró", "Forrás", "Állapot"], js["tamogatasok"],
+           (48, 46, 50, 38), ("LEFT", "LEFT", "LEFT", "LEFT"), 7.5)
