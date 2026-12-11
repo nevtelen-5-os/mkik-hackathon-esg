@@ -42,6 +42,7 @@ button{font:inherit;color:inherit}
 .status{border:0;background:none;padding:0;white-space:nowrap;font-size:13px;color:var(--text2);cursor:pointer;font-variant-numeric:tabular-nums}
 .status:hover{color:var(--text)}
 .status.alert{color:var(--bad);font-weight:600}
+.status:not(.alert){display:none}
 .egress{background:var(--bad-soft);color:var(--bad);font-weight:600;text-align:center;padding:10px 32px}
 
 /* head: start prompt, then the report head */
