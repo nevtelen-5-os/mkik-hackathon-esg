@@ -119,8 +119,19 @@ def kep_szoveg(im) -> str:
     return motor.szoveg(g, 4, "hun")
 
 
+def ocr_szoveg_tisztit(szoveg: str) -> str:
+    """OCR-zaj a címke és a szám között ('Záró mérőállás ! 487 094'), széttört/összefolyt ezres tagolás
+    ('1114 610', '471840') -> a szövegparszer által várt alak (tagolás nélküli egész szám)."""
+    sorok = []
+    for sor in szoveg.splitlines():
+        sor = re.sub(r"\s[!|\[\]{}]+(?=\s)", " ", sor)
+        sor = re.sub(r"(?<=\d) (?=\d{3}(?![\d,.]))", "", sor)
+        sorok.append(sor)
+    return "\n".join(sorok)
+
+
 def _altalanos(im, rel: str, oldal: int) -> list[Tetel]:
-    szoveg = kep_szoveg(im)
+    szoveg = ocr_szoveg_tisztit(kep_szoveg(im))
     tetelek, _ = pdfx.szoveg_tetelek([szoveg], rel)
     for t in tetelek:
         t.szkennelt = True
