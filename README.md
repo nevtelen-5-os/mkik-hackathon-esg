@@ -43,6 +43,34 @@ Alapból nincs külső hívás: OCR (Tesseract), számolás és PDF (fpdf2, beá
 Mérés (Apple M, colima, arm64): image 537 MB a lemezen (132 MB letöltés, `docker images`); memória üresjáratban 64 MiB (`docker stats`), csúcs 128 MiB (01-es cég API-feldolgozása + mind a 40 PDF szövegkinyerése, cgroup `memory.peak`).
 PDF-jelentés (VSME B1–B11 + kérdőív + anomáliák, 01-es cég, 6 oldal, 50 KB): 0,5 s a konténerben; `GET /api/futtatas/{id}/jelentes.pdf`, CLI: `--jelentes <mappa>`.
 
+## Telepítés / OCR
+
+Egy lépésben, Docker nélkül (venv + csomagok + felület-build, ha van Node + telepítés-ellenőrzés + indítás):
+
+```
+./start.sh                 # macOS / Linux  -> http://127.0.0.1:8000
+start.bat                  # Windows (dupla kattintás is jó)
+./start.sh --ellenoriz     # csak az ellenőrzés  (Windows: start.bat --ellenoriz; make: make ellenoriz-telepites)
+```
+
+Indítás előtt a `tools/ellenoriz_telepites.py` megnézi: Python 3.10+, `.venv`, minden csomag a `backend/requirements.txt`-ből
+importálható, a backend betölt, `tesseract` (PATH-on vagy a szokásos helyen: Homebrew, MacPorts, `C:\Program Files\Tesseract-OCR`),
+verzió ≥ 4, telepített nyelvek, **magyar modell (`hun`)**, végül OCR-önteszt: egy „1 234,56 kWh” feliratú képet a tesseract és a
+backend saját OCR-útja is el kell olvasson. Ha valami hiányzik, **nem indul félig működő alkalmazás**: a hiba mellé kiírja az adott
+rendszerre szóló javítást. (Magyar modell nélkül a szkennelt számlák csendben 0-nak számítanának.) A `make run / minta / ceg` is
+lefuttatja. Poppler nem kell: a PDF-oldalakat a pdfplumber a pypdfium2-vel rendereli.
+
+| Rendszer | Tesseract + magyar nyelv |
+|---|---|
+| macOS | `brew install tesseract tesseract-lang` |
+| Debian / Ubuntu | `sudo apt install tesseract-ocr tesseract-ocr-hun` |
+| Fedora / Arch | `sudo dnf install tesseract tesseract-langpack-hun` · `sudo pacman -S tesseract tesseract-data-hun` |
+| Windows | [UB-Mannheim telepítő](https://github.com/UB-Mannheim/tesseract/wiki) (vagy `winget install UB-Mannheim.TesseractOCR`), a telepítőben *Additional language data → Hungarian*. Ha utólag kell: a [`hun.traineddata`](https://github.com/tesseract-ocr/tessdata_fast/raw/main/hun.traineddata) ide: `C:\Program Files\Tesseract-OCR\tessdata\`. A `start.bat` a tesseract mappáját magától a PATH-ra teszi. |
+
+Csak a magyar modell hiányzik (pl. Homebrew `tesseract` `tesseract-lang` nélkül): a `hun.traineddata` a `tesseract --list-langs` által
+kiírt mappába másolandó – az ellenőrző a pontos `curl` parancsot is kiírja. OCR nélküli próbafuttatás (a szkennelt számlák
+kimaradnak!): `ESG_OCR_NELKUL=1 ./start.sh` (Windows: `set ESG_OCR_NELKUL=1` majd `start.bat`).
+
 ## Parancssor
 
 ```
