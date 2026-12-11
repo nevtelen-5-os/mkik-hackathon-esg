@@ -148,6 +148,19 @@ def elemez(tetelek: list[Tetel], tablazatok: list[Tablazat], valaszok: Valaszok 
                                Kerdes(kulcs=f"egyeb.flotta_{norm(rsz)}", tipus="szoveg",
                                       kerdes=f"A(z) {rsz} jármű tankolt a cégkártyával, de nincs a flottalistán. "
                                              "Mi történt vele (eladták, új, bérelt)?")))
+        # új jármű: rajta van a listán, de csak év közben kezdett tankolni (első tárgyévi tankolása > 60 nappal a cégé után)
+        napok_rsz: dict[str, list] = {}
+        for t in tetelek:
+            d = datum(t.datum or t.idoszak_tol) if t.tipus == "uzemanyag" and t.rendszam else None
+            if d is not None and d.year == TARGYEV:
+                napok_rsz.setdefault(_rendszam(t.rendszam), []).append((d, t))
+        if napok_rsz and not ismeretlen:
+            elso_ceg = min(min(d for d, _ in v) for v in napok_rsz.values())
+            for rsz, v in sorted(napok_rsz.items()):
+                d0, t0 = min(v, key=lambda x: x[0])
+                if rsz in flotta and (d0 - elso_ceg).days > 60:
+                    out.append(Talalat("FLOTTA_VALTOZAS", f"{t0.rendszam}: az első tankolás {d0.isoformat()}, év közben "
+                                       "került a flottába (új jármű). A tankolásai beszámítanak.", [t0.forras]))
 
     # MERTEKEGYSEG_*
     for t in tetelek:
