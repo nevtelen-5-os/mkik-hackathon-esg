@@ -1,0 +1,33 @@
+<!doctype html><html lang="hu"><head><meta charset="utf-8"><title>Kamara ESG · Kezdőképernyő</title><link rel="stylesheet" href="alap.css">
+<style>
+html,body{background:#DCE1DF}
+body{width:390px;height:844px;overflow:hidden;position:relative}
+.status{height:47px;display:flex;align-items:center;justify-content:space-between;padding:6px 30px 0 34px;font:600 16px Geist,sans-serif}
+.status .jobb{display:flex;gap:6px;align-items:center}
+.racs{position:absolute;top:72px;left:27px;right:27px;display:grid;grid-template-columns:repeat(4,62px);justify-content:space-between;row-gap:26px}
+.app{display:flex;flex-direction:column;align-items:center;gap:7px}
+.ik{width:62px;height:62px;border-radius:14px;background:#C5CCCA}
+.ik.b{background:#B9C1BF}.ik.c{background:#CFD5D3}
+.cimke{height:14px;display:flex;align-items:center}
+.cimke i{display:block;width:38px;height:6px;border-radius:3px;background:#B3BBB9}
+.cimke.k{font:500 11.5px/14px Geist,sans-serif;color:var(--tinta);letter-spacing:-.005em;white-space:nowrap}
+img.ik{background:none;display:block;box-shadow:0 0 0 .5px rgba(18,24,26,.08)}
+.pontok{position:absolute;bottom:128px;left:50%;transform:translateX(-50%);display:flex;gap:8px}
+.pontok span{width:7px;height:7px;border-radius:4px;background:rgba(18,24,26,.22)}
+.pontok span:first-child{background:rgba(18,24,26,.7)}
+.dokk{position:absolute;left:12px;right:12px;bottom:12px;height:94px;border-radius:32px;background:rgba(255,255,255,.45);display:flex;align-items:center;justify-content:space-between;padding:0 15px}
+.sav{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:var(--tinta)}
+</style></head><body>
+<div class="status"><span>9:41</span><span class="jobb">
+<svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#12181A"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#12181A"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#12181A"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#12181A"/></svg>
+<svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="#12181A" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2" fill="#12181A"/><rect x="25" y="4.5" width="1.5" height="4" rx=".75" fill="#12181A" opacity=".4"/></svg></span></div>
+<div class="racs" id="racs"></div>
+<div class="pontok"><span></span><span></span></div>
+<div class="dokk"><span class="ik"></span><span class="ik b"></span><span class="ik c"></span><span class="ik"></span></div>
+<script>
+const T=["","b","c","","c","","b","","","c","","b","b","","c","","","b","",""];
+racs.innerHTML=T.map((t,i)=>i===9
+ ?`<div class="app"><img class="ik" src="../../logo/kamaraesg_appikon_1024.svg" alt=""><span class="cimke k">Kamara ESG</span></div>`
+ :`<div class="app"><span class="ik ${t}"></span><span class="cimke"><i></i></span></div>`).join("");
+</script>
+</body></html>

@@ -1,0 +1,75 @@
+<!doctype html><html lang="hu"><head><meta charset="utf-8"><title>Kamara ESG · Eredmény</title><link rel="stylesheet" href="alap.css">
+<style>
+body{width:1440px;height:900px;overflow:hidden}
+main{width:1248px;margin:0 auto;padding-top:48px}
+.ceg{display:flex;align-items:center;justify-content:space-between}
+h1{font-size:28px;font-weight:600;letter-spacing:-.025em;line-height:1}
+.meta{margin-top:10px;font-size:13px;color:var(--ko);display:flex;gap:16px}
+.allapot{display:flex;align-items:center;gap:12px}
+.allapot .chip{height:28px;padding:0 12px;border-radius:14px;font-size:13px}
+.kpik{margin-top:28px;display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.kpi{background:var(--feher);border-radius:14px;padding:18px 20px 16px;height:160px;display:flex;flex-direction:column}
+.kpi .cim{font-size:13px;font-weight:500;color:var(--grafit)}
+.ertek{margin-top:auto;display:flex;align-items:baseline;gap:6px}
+.ertek b{font:500 36px/1 Geist,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.035em}
+.ertek span{font-size:13px;color:var(--ko)}
+.forras{margin-top:14px;align-self:flex-start;display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:6px;background:var(--papir);font-size:11.5px;color:var(--grafit)}
+.forras svg{width:12px;height:12px;color:var(--ko)}
+.racs{margin-top:12px;display:grid;grid-template-columns:1fr 400px;gap:12px}
+.kartya{background:var(--feher);border-radius:14px;padding:20px 24px}
+.kartya h2{font-size:15px;font-weight:600;letter-spacing:-.01em;display:flex;justify-content:space-between;align-items:baseline}
+.kartya h2 small{font:500 12px "Geist Mono",monospace;color:var(--ko)}
+table{width:100%;margin-top:10px;border-collapse:collapse;font-size:13px}
+td{height:34px;border-top:1px solid var(--vonal)}
+tr:first-child td{border-top:0}
+td.kod{width:52px;font:500 12px "Geist Mono",monospace;color:var(--zold)}
+td.db{width:64px;text-align:right;font:500 12px "Geist Mono",monospace;color:var(--grafit)}
+td.sav{width:200px;padding-left:24px}
+.s{height:4px;border-radius:2px;background:var(--zold)}
+.le{display:flex;flex-direction:column}
+.le .sor{display:flex;align-items:center;gap:14px;height:68px;border-top:1px solid var(--vonal)}
+.le .sor:first-of-type{border-top:0;margin-top:6px}
+.fajl{width:36px;height:36px;border-radius:8px;background:var(--papir);display:grid;place-items:center;font:600 9.5px "Geist Mono",monospace;color:var(--grafit);letter-spacing:.02em}
+.fajl.f{background:var(--zold-tint);color:var(--zold-mely)}
+.le .nev{flex:1;font-size:14px;font-weight:500}
+.le .nev div{font:400 11.5px "Geist Mono",monospace;color:var(--ko);margin-top:3px}
+.le .gomb{height:32px;padding:0 12px;font-size:13px}
+.le .gomb svg{width:14px;height:14px}
+.zip{margin-top:auto;width:100%;height:40px}
+</style></head><body>
+<header class="fej">
+  <img class="lockup" src="../../logo/kamaraesg_lockup.svg" alt="Kamara ESG">
+  <nav class="lepesek">
+    <span class="lepes kesz"><i><svg viewBox="0 0 12 12" width="10" height="10"><path d="M2.5 6.2 5 8.5l4.5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Feltöltés</span><span class="lepes-vonal"></span>
+    <span class="lepes kesz"><i><svg viewBox="0 0 12 12" width="10" height="10"><path d="M2.5 6.2 5 8.5l4.5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Kérdések</span><span class="lepes-vonal"></span>
+    <span class="lepes aktiv"><i>3</i>Letöltés</span>
+  </nav>
+  <div class="fej-jobb"><span class="chip"><span class="pont"></span>Helyi feldolgozás · 0 Ft</span><button class="gomb" style="height:32px;font-size:13px">Új cég</button></div>
+</header>
+<main>
+  <div class="ceg">
+    <div><h1>Kovászos Kenyér Kft.</h1><div class="meta"><span class="mono">2025</span><span>VSME alapmodul</span><span><span class="mono">214</span> dokumentum</span></div></div>
+    <div class="allapot"><span class="chip zold"><span class="pont"></span>Kész · 54/54 mező</span></div>
+  </div>
+  <div class="kpik" id="kpik"></div>
+  <div class="racs">
+    <section class="kartya"><h2>Adatpontok <small>B1–B11</small></h2><table id="b"></table></section>
+    <section class="kartya le"><h2>Letöltés</h2>
+      <div class="sor"><span class="fajl f">JSON</span><div class="nev">Beadandó JSON<div>vsme_2025.json</div></div><button class="gomb zold">LE</button></div>
+      <div class="sor"><span class="fajl">PDF</span><div class="nev">Jelentés<div>vsme_jelentes_2025.pdf</div></div><button class="gomb">LE</button></div>
+      <div class="sor"><span class="fajl">PDF</span><div class="nev">Beszállítói kérdőív<div>beszallitoi_kerdoiv.pdf</div></div><button class="gomb">LE</button></div>
+      <div class="sor"><span class="fajl">CSV</span><div class="nev">Forrástábla<div>forrastabla.csv</div></div><button class="gomb">LE</button></div>
+      <button class="gomb fo zip">Minden letöltése (ZIP)</button>
+    </section>
+  </div>
+</main>
+<script>
+const DOC='<svg viewBox="0 0 12 12"><path d="M3 1.5h4l2 2v7H3z" fill="none" stroke="currentColor" stroke-width="1"/></svg>';
+const K=[["Scope 1","109,5","tCO₂e","38 számla"],["Scope 2","18,1","tCO₂e","12 számla"],["Energia","587,4","MWh","50 számla"],["Víz","733","m³","4 számla"],["Hulladék","19,43","t","6 szállítólevél"],["Létszám","18","fő","1 bérjegyzék"]];
+kpik.innerHTML=K.map(k=>`<div class="kpi"><div class="cim">${k[0]}</div><div class="ertek"><b>${k[1]}</b><span>${k[2]}</span></div><span class="forras">${DOC}${k[3]}</span></div>`).join("");
+const B=[["B1","Alapadatok",6],["B2","Gyakorlatok, szabályzatok",4],["B3","Energia és üvegházhatású gázok",12],["B4","Szennyezés",2],["B5","Biodiverzitás",3],["B6","Víz",2],["B7","Erőforrás-használat, hulladék",5],["B8","Munkavállalók",7],["B9","Munkabiztonság",4],["B10","Bér, kollektív szerződés, képzés",5],["B11","Korrupcióellenesség",4]];
+b.innerHTML=B.map(x=>`<tr><td class="kod">${x[0]}</td><td>${x[1]}</td><td class="sav"><div class="s"></div></td><td class="db">${x[2]}/${x[2]}</td></tr>`).join("");
+const DL='<svg viewBox="0 0 16 16"><path d="M8 2.5v8m0 0L4.5 7M8 10.5 11.5 7M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+document.querySelectorAll(".le .sor .gomb").forEach(g=>g.innerHTML=DL+"Letöltés");
+</script>
+</body></html>

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kamara ESG</title>
+<meta name="description" content="VSME B1–B11 és MKIK-ESG-2026 beadvány a saját gépen, 0 Ft-ért.">
+<link rel="icon" href="../../logo/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Geist";src:url("../../fonts/Geist-latin-hu.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url("../../fonts/GeistMono-latin-hu.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --tinta:#12181A;--grafit:#4A5358;--ko:#667074;--vonal:#E1E5E4;--papir:#F4F6F5;
+  --zold:#1B7F54;--zold-mely:#0F5A3A;--zold-vil:#5DB47C;--zold-tint:#E6F2EB;--borostyan:#8F5400;
+  --max:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:#fff;color:var(--tinta);font-family:"Geist",system-ui,sans-serif;font-feature-settings:"ss01","tnum";-webkit-font-smoothing:antialiased;hyphens:manual;-webkit-hyphens:manual}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid var(--vonal)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+nav .logo img{display:block;height:20px;width:auto}
+nav ul{display:flex;gap:28px;list-style:none;font-size:14px;color:var(--grafit);align-items:center}
+nav ul a:hover{color:var(--tinta)}
+nav .navcta{color:#fff;background:var(--tinta);padding:7px 14px;border-radius:999px;font-weight:500}
+nav .navcta:hover{color:#fff;background:#000}
+
+/* hero */
+.hero{text-align:center;padding:88px 0 0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:"Geist Mono",monospace;font-size:12.5px;letter-spacing:.02em;color:var(--zold);margin-bottom:22px}
+.eyebrow i{width:6px;height:6px;background:var(--zold);display:block}
+h1{font-size:72px;line-height:1.02;letter-spacing:-.042em;font-weight:600;text-wrap:balance;max-width:880px;margin:0 auto}
+h1 span{color:var(--ko)}
+.sub{margin:24px auto 0;max-width:600px;font-size:20px;line-height:1.5;letter-spacing:-.012em;color:var(--grafit);text-wrap:balance}
+.ctas{display:flex;gap:12px;justify-content:center;margin-top:36px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 26px;border-radius:999px;font-size:16px;font-weight:500;letter-spacing:-.01em;transition:background .15s}
+.btn-p{background:var(--zold);color:#fff}
+.btn-p:hover{background:var(--zold-mely)}
+.btn-s{color:var(--tinta);box-shadow:inset 0 0 0 1px var(--vonal)}
+.btn-s:hover{background:var(--papir)}
+.btn svg{width:16px;height:16px}
+
+/* product frame */
+.stage{margin-top:64px;padding:0 32px}
+.frame{max-width:var(--max);margin:0 auto;border:1px solid var(--vonal);border-radius:16px;background:#fff;overflow:hidden;text-align:left;box-shadow:0 1px 2px rgba(18,24,26,.04),0 24px 48px -24px rgba(18,24,26,.12)}
+.bar{display:flex;align-items:center;gap:16px;height:52px;padding:0 20px;border-bottom:1px solid var(--vonal)}
+.dots{display:flex;gap:7px}.dots i{width:11px;height:11px;border-radius:50%;background:var(--vonal);display:block}
+.addr{flex:1;display:flex;justify-content:center}
+.addr span{font-family:"Geist Mono",monospace;font-size:12px;color:var(--ko);background:var(--papir);padding:5px 14px;border-radius:7px}
+.bar .sp{width:47px}
+.app{padding:32px 36px 36px;background:#fff}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px}
+.head small{display:block;font-family:"Geist Mono",monospace;font-size:12px;color:var(--ko);margin-bottom:6px}
+.head h2{font-size:26px;font-weight:600;letter-spacing:-.025em}
+.status{display:flex;align-items:center;gap:14px}
+.meter{width:140px;height:4px;border-radius:2px;background:var(--zold)}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:500;color:var(--zold-mely);background:var(--zold-tint);padding:6px 12px;border-radius:999px;white-space:nowrap}
+.pill svg{width:13px;height:13px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--vonal);border-radius:12px}
+.kpi{padding:22px 24px 24px}
+.kpi+.kpi{border-left:1px solid var(--vonal)}
+.kpi .l{font-size:13px;color:var(--grafit);display:flex;justify-content:space-between;gap:8px}
+.kpi .l em{font-style:normal;font-family:"Geist Mono",monospace;font-size:11.5px;color:var(--ko)}
+.kpi .v{margin-top:18px;font-size:40px;font-weight:600;letter-spacing:-.035em;line-height:1}
+.kpi .v u{text-decoration:none;font-size:14px;font-weight:500;color:var(--ko);letter-spacing:0;margin-left:6px}
+table{width:100%;border-collapse:collapse;margin-top:24px;font-size:14px}
+th{font-family:"Geist Mono",monospace;font-weight:400;font-size:11.5px;color:var(--ko);text-align:left;padding:0 0 10px;border-bottom:1px solid var(--vonal);letter-spacing:.02em}
+td{padding:13px 0;border-bottom:1px solid var(--vonal)}
+tr:last-child td{border-bottom:0}
+td.c{font-family:"Geist Mono",monospace;color:var(--ko);width:72px;font-size:13px}
+td.n,th.n{text-align:right;font-weight:500;padding-right:28px}
+th.n{font-weight:400}
+td.u{color:var(--ko);width:80px}
+td.s{width:90px;text-align:right}
+.ok{display:inline-block;font-size:12px;font-weight:500;color:var(--zold-mely);background:var(--zold-tint);padding:3px 9px;border-radius:999px}
+
+/* facts */
+.facts{padding:112px 0 120px}
+.facts .wrap{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--vonal)}
+.fact{padding:36px 32px 0 0}
+.fact+.fact{padding-left:32px;border-left:1px solid var(--vonal)}
+.fact b{display:block;white-space:nowrap;font-size:36px;font-weight:600;letter-spacing:-.035em;line-height:1.05}
+.fact span{display:block;margin-top:10px;font-size:15px;color:var(--grafit);line-height:1.45}
+
+footer{border-top:1px solid var(--vonal);background:var(--papir)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-top:40px;padding-bottom:40px}
+footer img{display:block;height:56px;width:auto}
+footer p{font-size:13px;color:var(--ko);text-align:right;line-height:1.6}
+footer p a{color:var(--grafit)}
+
+@media (max-width:900px){
+  h1{font-size:56px}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .kpi:nth-child(3){border-left:0}
+  .kpi:nth-child(n+3){border-top:1px solid var(--vonal)}
+}
+@media (max-width:600px){
+  .wrap{padding:0 20px}
+  nav ul .hide{display:none}
+  nav .logo img{height:17px}
+  .hero{padding-top:56px}
+  .eyebrow{font-size:11.5px;margin-bottom:18px}
+  h1{font-size:44px;letter-spacing:-.04em}
+  .sub{font-size:17px;margin-top:18px}
+  .ctas{margin-top:28px;flex-direction:column;align-items:stretch;padding:0 20px}
+  .stage{margin-top:48px;padding:0 20px}
+  .bar{height:40px;padding:0 14px}.dots i{width:9px;height:9px}.bar .sp{width:41px}
+  .addr span{font-size:11px;padding:4px 10px}
+  .app{padding:20px 18px 18px}
+  .head{flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:18px}
+  .head h2{font-size:21px}
+  .meter{display:none}
+  .kpi{padding:16px 16px 18px}
+  .kpi .v{font-size:28px;margin-top:12px}
+  .kpi .v u{font-size:12px;margin-left:4px}
+  .kpi .l em{display:none}
+  table{font-size:13px}
+  td.u,th.u{display:none}
+  td.n,th.n{padding-right:12px}
+  td.c{width:48px}
+  td.s{width:auto}
+  .facts{padding:72px 0 80px}
+  .facts .wrap{grid-template-columns:1fr;border-top:0}
+  .fact,.fact+.fact{padding:24px 0;border-left:0;border-top:1px solid var(--vonal)}
+  .fact b{font-size:32px}
+  footer .wrap{flex-direction:column;align-items:flex-start}
+  footer p{text-align:left}
+  footer img{height:48px}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="Kamara ESG"><img src="../../logo/kamaraesg_lockup.svg" alt="Kamara ESG"></a>
+    <ul>
+      <li class="hide"><a href="#tenyek">Működés</a></li>
+      <li class="hide"><a href="https://github.com/csabagabor21/mkik-esg-goal">GitHub</a></li>
+      <li><a class="navcta" href="https://github.com/csabagabor21/mkik-esg-goal#gyorsind%C3%ADt%C3%A1s">Indítás</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><i></i>VSME B1–B11 · MKIK-ESG-2026</div>
+    <h1>ESG-jelentés a&nbsp;számlákból. <span>A&nbsp;saját gépén.</span></h1>
+    <p class="sub">Számlákból és nyilvántartásokból kész VSME-adatpontok és az 54&nbsp;mezős kamarai beadvány. Feltöltés nélkül.</p>
+    <div class="ctas">
+      <a class="btn btn-p" href="https://github.com/csabagabor21/mkik-esg-goal#gyorsind%C3%ADt%C3%A1s">Indítás</a>
+      <a class="btn btn-s" href="https://github.com/csabagabor21/mkik-esg-goal">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>
+        GitHub</a>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="frame" role="img" aria-label="Kamara ESG eredmény nézet">
+      <div class="bar">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <div class="addr"><span>127.0.0.1:8000</span></div>
+        <div class="sp"></div>
+      </div>
+      <div class="app">
+        <div class="head">
+          <div><small>2025 · Mintacég</small><h2>Kovászos Kenyér Kft.</h2></div>
+          <div class="status">
+            <div class="meter"></div>
+            <span class="pill"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg>54/54 mező</span>
+          </div>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><div class="l">Scope 1 <em>B3</em></div><div class="v">109,5<u>tCO₂e</u></div></div>
+          <div class="kpi"><div class="l">Scope 2 <em>B3</em></div><div class="v">18,1<u>tCO₂e</u></div></div>
+          <div class="kpi"><div class="l">Energia <em>B3</em></div><div class="v">587,4<u>MWh</u></div></div>
+          <div class="kpi"><div class="l">Létszám <em>B8</em></div><div class="v">18<u>fő</u></div></div>
+        </div>
+        <table>
+          <thead><tr><th>KÓD</th><th>ADAT</th><th class="n">ÉRTÉK</th><th class="u">EGYSÉG</th><th></th></tr></thead>
+          <tbody>
+            <tr><td class="c">E01</td><td>Villamos energia</td><td class="n">78,512</td><td class="u">MWh</td><td class="s"><span class="ok">számolt</span></td></tr>
+            <tr><td class="c">E03</td><td>Földgáz</td><td class="n">402,440</td><td class="u">MWh</td><td class="s"><span class="ok">számolt</span></td></tr>
+            <tr><td class="c">E05</td><td>Gázolaj</td><td class="n">96,069</td><td class="u">MWh</td><td class="s"><span class="ok">számolt</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="facts" id="tenyek">
+  <div class="wrap">
+    <div class="fact"><b>0 Ft</b><span>Dokumentumonként, külső API nélkül</span></div>
+    <div class="fact"><b>Helyben fut</b><span>Offline is, telepíthető webappként</span></div>
+    <div class="fact"><b>EU-s adattárolás</b><span>Nyílt forráskód, felhőfeltöltés nélkül</span></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="../../logo/kamaraesg_lockup_mkik.svg" alt="Kamara ESG · MKIK ESG Hackathon 2026">
+    <p>kamaraesg.hu · <a href="https://github.com/csabagabor21/mkik-esg-goal">Nyílt forráskód</a></p>
+  </div>
+</footer>
+</body>
+</html>
