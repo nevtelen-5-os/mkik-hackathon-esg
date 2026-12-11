@@ -4,27 +4,36 @@ Kisvállalati számlákból (PDF, szkennelt JPG, xlsx) VSME B1–B11 jelentés, 
 versenyformátumú gépi kimenet (54 mező, JSON/CSV – `MKIK-ESG-2026`), minden számhoz képlettel és forrással.
 A számolás determinisztikus Python; az adatok a gépen maradnak (OCR helyben, LLM csak helyi vagy EU-s végponttal).
 
-## Futtatás Dockerrel
-
-Kell: Docker (Compose v2).
+## Indítás
 
 ```
-docker compose up --build
+./start.sh        # macOS / Linux
+start.bat         # Windows (dupla kattintás)
 ```
-Felület és API: http://localhost:8000 (API-leírás: `/docs`, állapot: `/api/allapot`).
-Egy image: a frontend buildelve, Python 3.12 + Tesseract magyar nyelvvel; a port csak a 127.0.0.1-en figyel.
-Beállítás (opcionális): `cp .env.example .env` – LLM-végpont; üresen az LLM ki van kapcsolva.
-A feltöltött fájlok a `feltoltesek` kötetben vannak; törlés: `docker compose down -v`.
+Ha fut a Docker, azzal indít (`docker compose up -d --build`), ha nem, helyi Pythonnal (`.venv`); utána megnyitja a
+böngészőt: http://127.0.0.1:8000 (API-leírás: `/docs`). Foglalt 8000-es portnál a következő szabadot választja (`PORT=8010` felülírja).
 
-## Futtatás Docker nélkül
-
-Kell: Python 3.10+, Node 18+, Tesseract magyar nyelvvel (`brew install tesseract tesseract-lang` / `apt install tesseract-ocr tesseract-ocr-hun`).
+### Dockerrel
 
 ```
-make install      # .venv + Python csomagok + frontend build (frontend/dist)
-make run          # http://127.0.0.1:8000 (felület + API)
-make dev          # fejlesztés: backend :8000 + vite :5173
+docker compose up        # leállítás: docker compose down; feltöltések törlése: docker compose down -v
 ```
+Egy image: buildelt frontend, Python 3.12, Tesseract magyar nyelvvel; a port csak a 127.0.0.1-en figyel.
+
+### Docker nélkül
+
+Kell: Python 3.10+; a felület buildjéhez Node 18+; szkennelt képekhez Tesseract magyar nyelvvel
+(`brew install tesseract tesseract-lang` / `apt install tesseract-ocr tesseract-ocr-hun`).
+```
+make install && make run      # .venv + csomagok + frontend build, majd http://127.0.0.1:8000
+make dev                      # fejlesztés: backend :8000 + vite :5173
+```
+
+### Költség és erőforrás
+
+Alapból nincs külső hívás: OCR (Tesseract), számolás és PDF (fpdf2, beágyazott DejaVu Sans) helyben fut, LLM csak `.env`-ben megadott helyi/EU-s végponttal.
+Mérés (Apple M, colima, arm64): image 537 MB a lemezen (132 MB letöltés, `docker images`); memória üresjáratban 64 MiB (`docker stats`), csúcs 128 MiB (01-es cég API-feldolgozása + mind a 40 PDF szövegkinyerése, cgroup `memory.peak`).
+PDF-jelentés (VSME B1–B11 + kérdőív + anomáliák, 01-es cég, 6 oldal, 50 KB): 0,5 s a konténerben; `GET /api/futtatas/{id}/jelentes.pdf`, CLI: `--jelentes <mappa>`.
 
 ## Parancssor
 
