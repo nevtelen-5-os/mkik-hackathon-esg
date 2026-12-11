@@ -104,7 +104,7 @@ def hulladek_sorok(tetelek: list[Tetel], tablazatok: list[Tablazat]) -> list[Hul
         c_dat = oszlop(t, "dátum", "datum", "átadás", "atadas", kizar=("mennyis", "tomeg", "suly"))
         if not c_menny:
             continue
-        fej_tonna = _egyseg_tonna(re.sub(r".*\((.*)\).*", r"\1", c_menny)) if "(" in c_menny else (
+        fej_tonna = _egyseg_tonna((re.search(r"\(([^()]*)\)", c_menny) or re.match(r"(.*)", c_menny)).group(1)) if "(" in c_menny else (
             True if "tonna" in norm(c_menny) else None)
         for s in t.sorok:
             e = s.ertekek

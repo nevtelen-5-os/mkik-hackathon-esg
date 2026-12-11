@@ -23,7 +23,8 @@ def main() -> int:
     cegek = szerver.cegek()
     eredmenyek = {c["azonosito"]: szerver.szamol(c["azonosito"]) for c in cegek}
     adat = json.dumps({"cegek": cegek, "eredmenyek": eredmenyek}, ensure_ascii=False, separators=(",", ":"))
-    adat = adat.replace("</", "<\\/")  # a beágyazott JSON nem zárhatja le a <script> blokkot
+    for c in "<>&\u2028\u2029":  # a beágyazott JSON nem zárhatja le és nem nyithat <script> blokkot
+        adat = adat.replace(c, f"\\u{ord(c):04x}")
     html = (ITT / "index.html").read_text(encoding="utf-8")
     beszur = f"<script>window.ESG_ADAT = {adat};</script>\n"
     jel = "<script>"

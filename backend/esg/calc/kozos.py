@@ -30,10 +30,16 @@ def szam(v: Any) -> Optional[float]:
     if v is None or isinstance(v, bool):
         return None
     if isinstance(v, (int, float)):
-        return float(v)
+        try:
+            x = float(v)
+        except OverflowError:
+            return None
+        return x if math.isfinite(x) else None
     s = str(v).strip()
+    if len(s) > 64:  # számcella ennél sosem hosszabb; a hosszú szöveg a regexet lassítaná
+        return None
     # mértékegység-utótag a cellában: "375 500 Ft", "40 óra", "6 nap", "1 175 kg" -> csak a szám
-    s = re.sub(r"\s*(ft|huf|óra|ora|nap|kg|tonna|t|db|fő|fo|kwh|m3|m³|liter|l|%)\.?$", "", s, flags=re.I)
+    s = re.sub(r"(ft|huf|óra|ora|nap|kg|tonna|t|db|fő|fo|kwh|m3|m³|liter|l|%)\.?$", "", s, flags=re.I).rstrip()
     s = re.sub(r"[\s\u00a0\u202f]", "", s)
     if not s:
         return None

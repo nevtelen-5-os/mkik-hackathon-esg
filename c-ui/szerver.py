@@ -130,7 +130,16 @@ class Kezelo(BaseHTTPRequestHandler):
     def _json(self, adat, kod: int = 200) -> None:
         self._kuld(kod, json.dumps(adat, ensure_ascii=False).encode("utf-8"), "application/json; charset=utf-8")
 
+    timeout = 30  # nyitva hagyott, törzs nélküli kapcsolat ne fogja a szálat
+
     def _vedett(self, fn) -> None:
+        host = (self.headers.get("Host") or "").rsplit(":", 1)[0].strip("[]").lower()
+        if host not in ("127.0.0.1", "localhost", "::1"):  # DNS-újrakötés ellen
+            self._json({"hiba": "Csak helyi címről érhető el."}, 403)
+            return
+        if self.command == "POST" and "application/json" not in (self.headers.get("Content-Type") or ""):
+            self._json({"hiba": "A kérés típusa application/json legyen."}, 415)
+            return
         try:
             fn()
         except Hiba as e:
@@ -139,7 +148,7 @@ class Kezelo(BaseHTTPRequestHandler):
             pass
         except Exception as e:  # a pult soha ne adjon stacktrace-t a böngészőnek
             self.log_error("Belső hiba: %r", e)
-            self._json({"hiba": f"A számítás nem sikerült: {type(e).__name__}: {e}"}, 500)
+            self._json({"hiba": "A számítás nem sikerült (részletek a pult konzolján)."}, 500)
 
     def do_GET(self) -> None:
         ut = self.path.split("?", 1)[0]
@@ -167,7 +176,7 @@ class Kezelo(BaseHTTPRequestHandler):
                 hossz = int(self.headers.get("Content-Length") or 0)
             except ValueError:
                 raise Hiba("Hibás Content-Length.")
-            if hossz > MAX_TORZS:
+            if hossz < 0 or hossz > MAX_TORZS:
                 raise Hiba("Túl nagy kérés.", 413)
             try:
                 keres = json.loads(self.rfile.read(hossz).decode("utf-8") or "{}")

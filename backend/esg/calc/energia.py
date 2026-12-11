@@ -133,7 +133,7 @@ def megujulo_arany(t: Tetel) -> float:
     a megjegyzésbe teszi ("A vételezett villamos energia 50%-a megújuló..."); különben igazolt = 1, nem igazolt = 0."""
     if not t.megujulo_igazolt:
         return 0.0
-    m = re.search(r"(\d+(?:[.,]\d+)?)\s*%-a\s+megújuló", " ".join(x for x in (t.megjegyzes, t.forras.szoveg) if x))
+    m = re.search(r"(\d+(?:[.,]\d+)?)\s*%-a\s+megújuló", " ".join(x for x in (t.megjegyzes, t.forras.szoveg) if x)[:500])
     return min(max(float(m.group(1).replace(",", ".")) / 100, 0.0), 1.0) if m else 1.0
 
 
@@ -204,7 +204,10 @@ def valasz_szam(egyeb: Optional[dict], kulcs: str, viz: bool = False) -> Optiona
         return None
     v = egyeb[kulcs]
     if isinstance(v, (int, float)) and not isinstance(v, bool):
-        return float(v) if v >= 0 else None
+        x = szam(v)
+        return x if x is not None and 0 <= x <= 1e12 else None
+    if len(str(v)) > 64:  # számválasz ennél sosem hosszabb; a hosszú szöveg a regexet lassítaná
+        return None
     m = re.fullmatch(r"\s*([\d\s  .,]+?)\s*(kwh|mwh|mj|gj|m3|m³)?\s*", str(v), re.I)
     x = szam(m.group(1)) if m else None
     if x is None or x < 0 or not math.isfinite(x) or x > 1e12:
