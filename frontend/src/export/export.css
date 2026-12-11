@@ -1,0 +1,23 @@
+.exp { position: relative; display: inline-block; }
+.exp-gomb svg { margin-left: -2px; opacity: .85; }
+.exp-menu {
+  position: absolute; top: calc(100% + 6px); right: 0; z-index: 40; min-width: 256px;
+  padding: 5px; background: rgba(255,255,255,.96);
+  backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border: 1px solid var(--line); border-radius: var(--radius-sm); box-shadow: var(--shadow);
+  animation: exp-be .14s var(--ease);
+  transform-origin: top right;
+}
+@keyframes exp-be { from { opacity: 0; transform: scale(.97) translateY(-2px); } to { opacity: 1; transform: none; } }
+.exp-pont {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 1px; width: 100%;
+  border: 0; background: transparent; text-align: left; cursor: pointer;
+  padding: 7px 10px; border-radius: 7px;
+}
+.exp-pont:hover, .exp-pont:focus-visible { background: var(--accent); color: #fff; outline: none; }
+.exp-pont:hover .exp-al, .exp-pont:focus-visible .exp-al { color: rgba(255,255,255,.8); }
+.exp-pont:hover .exp-figy, .exp-pont:focus-visible .exp-figy { background: rgba(255,255,255,.2); color: #fff; }
+.exp-cim { font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 8px; }
+.exp-al { font-size: 11px; color: var(--text-2); }
+.exp-figy { font-size: 10px; font-weight: 600; color: var(--warn); background: var(--warn-soft); border-radius: 980px; padding: 1px 6px; }
+.exp-sep { height: 1px; background: var(--line); margin: 4px 8px; }

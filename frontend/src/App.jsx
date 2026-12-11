@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import mezoKatalogus from './demo/mezok.json'
 import Feltoltes from './screens/Feltoltes.jsx'
 import Ellenorzes from './screens/Ellenorzes.jsx'
@@ -20,6 +20,8 @@ export default function App() {
   const [valaszok, setValaszok] = useState({})
   // Nyitott forrás: { mezoId, forras } vagy null
   const [forras, setForras] = useState(null)
+
+  useEffect(() => { window.scrollTo(0, 0) }, [lepes])
 
   const mezok = mezoKatalogus.mezok
   const ertekek = useMemo(() => ({ ...(eredmeny?.ertekek ?? {}), ...javitasok }), [eredmeny, javitasok])
