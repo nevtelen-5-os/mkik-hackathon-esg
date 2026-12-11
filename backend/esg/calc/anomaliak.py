@@ -11,7 +11,7 @@ from datetime import date
 
 from ..katalogus import anomalia_kodok
 from ..models import Forras, Kerdes, Tablazat, Tetel, Valaszok
-from .energia import _hiany_idoszakok, kwh, uzemanyag_fajta, villamos_fajta
+from .energia import _hiany_idoszakok, kwh, meroallas_potlas, uzemanyag_fajta, valasz_szam, villamos_fajta
 from .kozos import (TARGYEV, atnyulik, datum, ervenyes_szamlak, napok, norm, osszesito_sor, oszlop, sor_forras,
                     szam, tablak)
 from .munkaero import dolgozok_beolvas, minimalber_alatt
@@ -49,22 +49,32 @@ def elemez(tetelek: list[Tetel], tablazatok: list[Tablazat], valaszok: Valaszok 
         "távhő": [t for t in tetelek if t.tipus == "tavho"],
         "víz": [t for t in tetelek if t.tipus == "viz"],
     }
+    if not sorok["villamos energia"] and not any(t.tipus == "villamos_energia" for t in tetelek):
+        out.append(Talalat("HIANYZO_SZAMLA", "Nincs egyetlen villamosenergia-számla sem, ezért a villamosenergia-"
+                           "fogyasztás (E01) 0. Töltse fel a számlákat, vagy erősítse meg, hogy nincs hálózati áram.", [],
+                           Kerdes(kulcs="egyeb.villamos_nincs_szamla", tipus="szoveg",
+                                  kerdes="Nem találtunk villamosenergia-számlát. Van a cégnek hálózati árama? "
+                                         "Ha igen, töltse fel a számlákat.")))
     for nev, lst in sorok.items():
         szamlak = ervenyes_szamlak(lst)
         for elo, kov, tol, ig in _hiany_idoszakok(szamlak):
             if tol.year > TARGYEV or ig.year < TARGYEV:
                 continue
             kulcs = f"hianyzo_{ROVID[nev]}_{tol.year}_{tol.month:02d}"
-            potolhato = (elo >= 0 and kov >= 0 and szamlak[elo].meroallas_zaro is not None
-                         and szamlak[kov].meroallas_nyito is not None)
+            # ugyanaz a szabály dönt, mint a számolásban (energia.meroallas_potlas, energia.valasz_szam)
+            potolhato = (elo >= 0 and kov >= 0
+                         and meroallas_potlas(szamlak[elo], szamlak[kov], viz=(nev == "víz")) is not None)
+            valaszolt = valasz_szam(valaszok.egyeb if valaszok else None, kulcs, viz=(nev == "víz")) is not None
             leiras = (f"Hiányzik a(z) {nev} számlája: {tol.isoformat()} – {ig.isoformat()}. "
-                      + ("A mennyiséget a szomszédos számlák mérőállásaiból pótoltuk."
-                         if potolhato else "Mérőállásból nem pótolható – adja meg a mennyiséget vagy töltse fel a számlát."))
+                      + ("A mennyiséget a szomszédos számlák mérőállásaiból pótoltuk." if potolhato
+                         else "A mennyiséget a cégvezető válaszából pótoltuk." if valaszolt
+                         else "Mérőállásból nem pótolható: adja meg a mennyiséget (kWh, víznél m³) vagy töltse fel a számlát."))
             fr = [szamlak[i].forras for i in (elo, kov) if i >= 0]
             out.append(Talalat("HIANYZO_SZAMLA", leiras, fr,
-                               Kerdes(kulcs=f"egyeb.{kulcs}", tipus="szoveg",
+                               None if potolhato else Kerdes(kulcs=f"egyeb.{kulcs}", tipus="szoveg",
                                       kerdes=f"Hiányzik a(z) {nev} számlája ({tol.isoformat()} – {ig.isoformat()}). "
-                                             "Mi történt vele? Ha megvan, töltse fel.")))
+                                             "Ha megvan, töltse fel; ha nincs, írja be a mennyiséget "
+                                             f"({'m³' if nev == 'víz' else 'kWh'}), például: 6500.")))
 
     # IDOSZAK_ATNYULIK
     for t in tetelek:
@@ -126,7 +136,9 @@ def elemez(tetelek: list[Tetel], tablazatok: list[Tablazat], valaszok: Valaszok 
     # FLOTTA_VALTOZAS – tankolt rendszám nincs a flottalistán (év közben eladott / új jármű)
     flotta = set()
     for tb in tablak(tablazatok, "flotta"):
-        c = oszlop(tb, "rendszám", "rendszam", "azonosító") or tb.fejlec[0]
+        c = oszlop(tb, "rendszám", "rendszam", "azonosító") or (tb.fejlec[0] if tb.fejlec else None)
+        if c is None:
+            continue
         for s in tb.sorok:
             v = s.ertekek.get(c)
             if v:
@@ -143,6 +155,19 @@ def elemez(tetelek: list[Tetel], tablazatok: list[Tablazat], valaszok: Valaszok 
                                Kerdes(kulcs=f"egyeb.flotta_{norm(rsz)}", tipus="szoveg",
                                       kerdes=f"A(z) {rsz} jármű tankolt a cégkártyával, de nincs a flottalistán. "
                                              "Mi történt vele (eladták, új, bérelt)?")))
+        # új jármű: rajta van a listán, de csak év közben kezdett tankolni (első tárgyévi tankolása > 60 nappal a cégé után)
+        napok_rsz: dict[str, list] = {}
+        for t in tetelek:
+            d = datum(t.datum or t.idoszak_tol) if t.tipus == "uzemanyag" and t.rendszam else None
+            if d is not None and d.year == TARGYEV:
+                napok_rsz.setdefault(_rendszam(t.rendszam), []).append((d, t))
+        if napok_rsz and not ismeretlen:
+            elso_ceg = min(min(d for d, _ in v) for v in napok_rsz.values())
+            for rsz, v in sorted(napok_rsz.items()):
+                d0, t0 = min(v, key=lambda x: x[0])
+                if rsz in flotta and (d0 - elso_ceg).days > 60:
+                    out.append(Talalat("FLOTTA_VALTOZAS", f"{t0.rendszam}: az első tankolás {d0.isoformat()}, év közben "
+                                       "került a flottába (új jármű). A tankolásai beszámítanak.", [t0.forras]))
 
     # MERTEKEGYSEG_*
     for t in tetelek:
@@ -155,14 +180,12 @@ def elemez(tetelek: list[Tetel], tablazatok: list[Tablazat], valaszok: Valaszok 
                                f"({t.mennyiseg:g} palack × {t.palack_kg or 11.5:g} kg).", [t.forras]))
         if t.tipus == "hulladek" and t.egyseg == "t":
             out.append(Talalat("MERTEKEGYSEG_TONNA", f"{t.forras.fajl}: hulladék tonnában.", [t.forras]))
-    for tb in tablak(tablazatok, "hulladek"):
-        c = oszlop(tb, "mértékegység", "mertekegyseg", "egység")
-        if not c:
-            continue
-        ton = [s for s in tb.sorok if norm(s.ertekek.get(c)) in {"t", "tonna"}]
+    if tablak(tablazatok, "hulladek"):
+        from .hulladek import hulladek_sorok  # ugyanaz a tonna-felismerés, mint a számolásban (oszlop, cella, fejléc)
+        ton = [h for h in hulladek_sorok([], tablazatok) if h.tonnaban_adott]
         if ton:
-            out.append(Talalat("MERTEKEGYSEG_TONNA", f"{tb.fajl}: {len(ton)} hulladéktétel tonnában, a többi kg-ban "
-                               "– egységesen tonnára váltva.", [sor_forras(tb, s.sor) for s in ton[:5]]))
+            out.append(Talalat("MERTEKEGYSEG_TONNA", f"{ton[0].forras.fajl}: {len(ton)} hulladéktétel tonnában, a többi "
+                               "kg-ban – egységesen tonnára váltva.", [h.forras for h in ton[:5]]))
 
     # MINIMALBER_ALATT
     alatt = minimalber_alatt(dolgozok_beolvas(tablazatok))
@@ -185,7 +208,11 @@ def kerdesek(tetelek: list[Tetel], tablazatok: list[Tablazat], valaszok: Valaszo
     for a in elemez(tetelek, tablazatok, valaszok):
         if a.kerdes and a.kerdes.kulcs not in latott:
             kulcs = a.kerdes.kulcs.split(".", 1)[1]
-            if kulcs not in valaszok.egyeb:
+            if kulcs.startswith("hianyzo_"):
+                megvalaszolt = valasz_szam(valaszok.egyeb, kulcs, viz=kulcs.startswith("hianyzo_viz_")) is not None
+            else:
+                megvalaszolt = kulcs in valaszok.egyeb
+            if not megvalaszolt:
                 out.append(a.kerdes)
             latott.add(a.kerdes.kulcs)
     return out

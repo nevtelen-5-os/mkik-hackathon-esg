@@ -1,0 +1,14 @@
+{
+  "alap": "http://127.0.0.1:8861",
+  "felhasznalok": 100, "korok": 5, "szunet_ms": [50, 250],
+  "fejlecek": { "content-type": "application/json" },
+  "lepesek": [
+    { "nev": "állapot", "metodus": "GET", "ut": "/api/futtatas/d9ec7d0e2522", "vart": [200] },
+    { "nev": "C újraszámolás válaszokkal", "metodus": "POST", "ut": "/api/futtatas/d9ec7d0e2522/valaszok",
+      "torzs": { "kornyezetvedelmi_szabalyzat": false, "munkavedelmi_szabalyzat": true, "egyeb": { "hianyzo_villamos_2025_05": "{{i}}-{{kor}}" } }, "vart": [200] },
+    { "nev": "kimenet.json", "metodus": "GET", "ut": "/api/futtatas/d9ec7d0e2522/kimenet.json", "vart": [200] },
+    { "nev": "kimenet.csv", "metodus": "GET", "ut": "/api/futtatas/d9ec7d0e2522/kimenet.csv", "vart": [200] },
+    { "nev": "jelentés", "metodus": "GET", "ut": "/api/futtatas/d9ec7d0e2522/jelentes", "vart": [200] }
+  ],
+  "kuszob": { "hibaarany": 0.01, "p95_ms": 2000 }
+}

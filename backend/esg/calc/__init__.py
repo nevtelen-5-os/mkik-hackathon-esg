@@ -5,6 +5,8 @@ Minden mezőhöz: érték + képlet + források (Gyujto.beallit). Közbenső ér
 """
 from __future__ import annotations
 
+import math
+
 from typing import Optional
 
 from ..katalogus import ceg_azonosito, mezok
@@ -25,12 +27,14 @@ def szamol(
     Sorrend: válasz-/cégadat-mezők (T, P, C) -> energia+ÜHG (E, G) -> víz+hulladék (V, H) -> munkaerő (M, S, J)
     -> anomáliák. Minden almodul a közös Gyujto-ba ír; a hiányzó mező típus szerinti 0/False marad.
     """
+    tetelek = [t for t in tetelek if math.isfinite(t.mennyiseg)
+               and (t.hoertek_mj_m3 is None or math.isfinite(t.hoertek_mj_m3))]
     valaszok = valaszok or Valaszok()
     tablazatok = tablazatok or []
     g = Gyujto()
     valaszmezok.szamol(g, cegadatok, valaszok)
     energia.szamol(g, tetelek, tablazatok, cegadatok, valaszok)
-    hulladek.szamol(g, tetelek, tablazatok)
+    hulladek.szamol(g, tetelek, tablazatok, valaszok)
     munkaero.szamol(g, tablazatok)
     anom = anomaliak.felismer(tetelek, tablazatok, valaszok)
     return Kimenet(
