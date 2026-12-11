@@ -80,6 +80,8 @@
   document.addEventListener('securitypolicyviolation', function (e) {
     var uri = e.blockedURI || '';
     if (/^(blob|data)/i.test(uri) || uri === 'inline' || uri === 'eval' || uri === 'wasm-eval') return;
+    // the browser's own loaders (Firefox FaviconLoader etc.) are not the page sending data
+    if (/^(resource|chrome|about):/i.test(e.sourceFile || '')) return;
     signalBlocked(uri || e.violatedDirective, e.violatedDirective || 'CSP');
   });
   // defense in depth: wrap egress APIs so even a CSP-less browser cannot send
